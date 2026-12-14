@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "updated_at": "2026-12-15",
+    "source": "Notion DB 2 + Pulso RWE",
+    "instagram_url": "https://www.instagram.com/dr.lucasgonzalezg/"
+  },
+  "deliverables": [
+    {
+      "id": "PMID:43173026",
+      "category": "evidencia",
+      "code": "PMID:43173026",
+      "date": "2026-12-15",
+      "badge_es": "Heart · Dic 2026 · Dual LinkedIn (EN) + Instagram (ES)",
+      "badge_en": "Heart · Dec 2026 · Dual LinkedIn (EN) + Instagram (ES)",
+      "title_es": "Estatinas (LLT) y Antihipertensivos (AHT): Discontinuación al Año en Atención Primaria",
+      "title_en": "Statins (LLT) & Antihypertensives (AHT): 1-Year Primary Care Discontinuation",
+      "summary_es": "Revisión sistemática sobre 6.533 registros tamizados y 45 estudios observacionales (29 en terapia hipolipemiante y 16 en antihipertensivos) midiendo brechas de prescripción o dispensación al primer año.",
+      "summary_en": "Systematic review screening 6,533 records to synthesize 45 observational primary care studies (29 LLT, 16 AHT) assessing 1-year prescribing and dispensing discontinuation gaps.",
+      "bias_es": "Heterogeneidad relevante por indicación clínica (prevención primaria vs. secundaria), tiempo de seguimiento, definición operativa de períodos de gracia (60 vs. 90 días) y reporte inconsistente por edad.",
+      "bias_en": "Substantial heterogeneity across clinical indication (primary vs. secondary prevention), follow-up length, grace-period definitions (60 vs. 90 days), and inconsistent age stratification.",
+      "bars": [
+        {
+          "label_es": "Hipolipemiantes (LLT · 29 estudios)",
+          "label_en": "Lipid-Lowering Therapy (LLT · 29 studies)",
+          "pct": 35.5
+        },
+        {
+          "label_es": "Antihipertensivos (AHT · 16 estudios)",
+          "label_en": "Antihypertensives (AHT · 16 studies)",
+          "pct": 47.0
+        }
+      ],
+      "citation": "Parker SR et al. Heart. 2026 Dec 11. doi:10.1136/heartjnl-2026-328743. PMID: 43173026.",
+      "links": [
+        {
+          "label_es": "PDF LinkedIn (EN)",
+          "label_en": "LinkedIn PDF (EN)",
+          "url": "https://drive.google.com/file/d/11AVtttl0xyw0-EfEOHxMauxWJxnaFFlL/view",
+          "primary": true
+        },
+        {
+          "label_es": "PDF Instagram (ES)",
+          "label_en": "Instagram PDF (ES)",
+          "url": "https://drive.google.com/file/d/1PRbkcbGu7khSchWAbxdhQCRmeRlfILO5/view",
+          "primary": false
+        },
+        {
+          "label_es": "Ver en Instagram (@dr.lucasgonzalezg)",
+          "label_en": "View on Instagram (@dr.lucasgonzalezg)",
+          "url": "https://www.instagram.com/dr.lucasgonzalezg/",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "id": "NCT00344513",
+      "category": "evidencia",
+      "code": "NCT00344513",
+      "date": "2026-12-10",
+      "badge_es": "Registro Clínico · LinkedIn PDF (EN)",
+      "badge_en": "Clinical Registry · LinkedIn PDF (EN)",
+      "title_es": "OPTIMIZE-HF: Iniciación Intrahospitalaria de Terapia Dirigida por Guías (GDMT)",
+      "title_en": "OPTIMIZE-HF: Inpatient Initiation of Guideline-Directed Medical Therapy (GDMT)",
+      "summary_es": "Evaluación del registro multicéntrico hospitalario y programa de mejora de calidad al alta en insuficiencia cardíaca para reducir la inercia terapéutica entre hospitalización y consulta ambulatoria.",
+      "summary_en": "Assessment of multicenter hospital registry workflows and discharge quality-improvement protocols in heart failure to mitigate post-discharge clinical inertia.",
+      "bias_es": "Participación voluntaria no aleatorizada de instituciones participantes y confusión residual no medida frente a ensayos clínicos aleatorizados fase III.",
+      "bias_en": "Non-randomized site participation and unmeasured confounding limiting direct causal inference compared with phase III randomized trials.",
+      "bars": [],
+      "citation": "OPTIMIZE-HF Program. ClinicalTrials.gov Identifier: NCT00344513.",
+      "links": [
+        {
+          "label_es": "PDF LinkedIn (EN)",
+          "label_en": "LinkedIn PDF (EN)",
+          "url": "https://drive.google.com/file/d/1geteiPiHvSNlxWdDAD7d2jCSGWF57_fx/view?usp=drivesdk",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "id": "PMID:43126253",
+      "category": "evidencia",
+      "code": "PMID:43126253",
+      "date": "2026-12-04",
+      "badge_es": "Diabetes Res Clin Pract · Serie Instagram (ES)",
+      "badge_en": "Diabetes Res Clin Pract · Instagram Series (ES)",
+      "title_es": "Tirzepatide vs. arGLP-1 en DM2 y ERC: Emulación de Ensayo Objetivo en TriNetX (n=19.694)",
+      "title_en": "Tirzepatide vs. GLP-1 RA in T2D & CKD: Target Trial Emulation in TriNetX (n=19,694)",
+      "summary_es": "Cohorte global TriNetX (2021–2024) con emparejamiento 1:1 por puntaje de propensión (9.847 pacientes/brazo): MAKE HR 0,76 (IC 95%: 0,69–0,83), eventos renales HR 0,86 (0,76–0,97) y mortalidad total HR 0,69 (0,62–0,77).",
+      "summary_en": "Global TriNetX network (2021–2024) with 1:1 propensity score matching (9,847 per arm): MAKE HR 0.76 (95% CI: 0.69–0.83), renal events HR 0.86 (0.76–0.97), all-cause mortality HR 0.69 (0.62–0.77).",
+      "bias_es": "Aun con comparador activo y emparejamiento 1:1, en redes EHR persiste confusión residual no medida (acceso económico, titulación de dosis y adherencia real), por lo que los hallazgos son asociativos.",
+      "bias_en": "Despite active comparator design and 1:1 propensity matching, unmeasured confounding persists in EHR networks (drug access, dose titration, real adherence), making findings associative.",
+      "bars": [],
+      "citation": "Huang TS, Chang HH et al. Diabetes Res Clin Pract. 2026 Dec 2:113699. PMID: 43126253.",
+      "links": [
+        {
+          "label_es": "Ver publicación en Instagram (@dr.lucasgonzalezg)",
+          "label_en": "View post on Instagram (@dr.lucasgonzalezg)",
+          "url": "https://www.instagram.com/dr.lucasgonzalezg/",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "id": "ICH-M14",
+      "category": "evidencia",
+      "code": "ICH M14",
+      "date": "2026-12-03",
+      "badge_es": "Estándar Regulatorio RWD · Serie Instagram (ES)",
+      "badge_en": "Regulatory RWD Standard · Instagram Series (ES)",
+      "title_es": "ICH M14 (Step 4 Sep 2025 / EMA Step 5 Mar 2026): Seguridad Farmacoepidemiológica con RWD",
+      "title_en": "ICH M14 (Step 4 Sep 2025 / EMA Step 5 Mar 2026): Pharmacoepidemiologic Safety with RWD",
+      "summary_es": "Síntesis técnica de los requisitos armonizados FDA/EMA/PMDA para estudios no intervencionales de seguridad: evaluación iterativa de factibilidad, data fitness-for-use y transportabilidad regulatoria.",
+      "summary_en": "Technical synthesis of harmonized FDA/EMA/PMDA non-interventional safety study expectations: iterative feasibility evaluation, data fitness-for-use, and regulatory transportability.",
+      "bias_es": "Ningún ajuste estadístico posterior corrige una exposición mal documentada o desenlaces mal codificados en la historia clínica origen; exige pre-especificación previa al análisis y plan explícito de datos faltantes.",
+      "bias_en": "Post-hoc statistical adjustment cannot rescue poorly captured exposure or outcome coding in source EHR; demands upfront protocol pre-specification and missing-data sensitivity plans.",
+      "bars": [],
+      "citation": "ICH M14 Guideline (Step 4, 04 Sep 2025); EMA/CHMP/ICH/155061/2024 (Step 5, effective 18 Mar 2026).",
+      "links": [
+        {
+          "label_es": "Ver síntesis en Instagram (@dr.lucasgonzalezg)",
+          "label_en": "View series on Instagram (@dr.lucasgonzalezg)",
+          "url": "https://www.instagram.com/dr.lucasgonzalezg/",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "id": "BLINDADA-V2",
+      "category": "ingenieria",
+      "code": "CERO-PHI v2.0",
+      "date": "2026-12-14",
+      "badge_es": "Ingeniería Clínica Portable · Respaldo S2",
+      "badge_en": "Portable Clinical Engineering · S2 Proof",
+      "title_es": "Historia Clínica Blindada v2.0 — Demo Offline con Caso Sintético Cero PHI",
+      "title_en": "Historia Clínica Blindada v2.0 — Standalone Offline Zero-PHI Demo",
+      "summary_es": "Prototipo funcional autónomo en tres capas desacopladas de laboratorio local: normaliza analitos, verifica 6 exámenes mínimos ambulatorios, calcula deltas longitudinales, estadifica CKM 2026 / KDIGO / CKD-EPI (2009 y 2021) y bloquea en tiempo real cualquier dato identificable.",
+      "summary_en": "Self-contained LIS-agnostic 3-layer clinical engine: harmonizes lab analytes, audits minimum chronic panel coverage, computes longitudinal deltas, runs CKM 2026 / KDIGO / CKD-EPI (2009 & 2021), and enforces live Anti-PHI blocking.",
+      "bias_es": "Archivo descargable único autocontenido con carga automática de caso sintético ficticio; sin credenciales institucionales, sin servidores locales y sin exposición de carpetas internas.",
+      "bias_en": "Single standalone downloadable HTML file pre-loaded with synthetic non-PHI demo data; zero institutional credentials, zero server setup, and no internal folder access.",
+      "bars": [],
+      "layerInspector": true,
+      "citation": "Contrato Canónico v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Demo Sintético Cero PHI.",
+      "links": [
+        {
+          "label_es": "Descargar Demo Offline (.html)",
+          "label_en": "Download Offline Demo (.html)",
+          "url": "https://drive.google.com/uc?export=download&id=1uwazuWMtYUyJ8nX4S1sKUIa4L4Cp8hxU",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "id": "SIM-LATAM-CV",
+      "category": "metodologia",
+      "code": "SIM-RWE-01",
+      "date": "2026-10-29",
+      "is_simulation": true,
+      "badge_es": "SIMULACIÓN TÉCNICA ILUSTRATIVA · EJEMPLO CONCEPTUAL NO FACTURADO",
+      "badge_en": "ILLUSTRATIVE TECHNICAL SIMULATION · CONCEPTUAL METHODOLOGY CASE",
+      "title_es": "Diagnóstico de Sesgos en Efectividad Comparativa Cardiometabólica (iSGLT2 vs. iDPP4)",
+      "title_en": "Bias Diagnostics in Cardiometabolic Comparative Effectiveness (SGLT2i vs. DPP4i)",
+      "summary_es": "Escenario modelo LATAM sobre extracción EHR hipotética en DM2 de alto riesgo CV: demuestra cómo un criterio médico clínico corrige baches de dispensación por demoras EPS (>15d), confusión por peor TFG basal en iSGLT2 y error de tiempo inmortal al intensificar manejo.",
+      "summary_en": "Conceptual LATAM EHR scenario in high-CV-risk T2D: illustrates how clinical criteria distinguish payer authorization delays from true non-persistence, adjust for baseline eGFR channeling in SGLT2i starters, and anchor therapy intensification index dates.",
+      "bias_es": "Intervención metodológica aplicada: sensibilidad de PDC en ventanas de 30 / 60 / 90 días, pre-especificación de puntaje de propensión (TFG basal, HbA1c, diuréticos) y normalización auditable de unidades de laboratorio.",
+      "bias_en": "Methodological protocol: PDC sensitivity across 30/60/90-day grace periods, propensity-score pre-specification (baseline eGFR, HbA1c, diuretics), and auditable unit standardization.",
+      "bars": [],
+      "citation": "Caso conceptual ilustrativo reestructurado del Dossier original B2B (29 oct 2026).",
+      "links": []
+    }
+  ]
+}

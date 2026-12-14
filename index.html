@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulso RWE — Dossier Técnico y Portafolio B2B (2026)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      .print-break { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10 min-w-0">
+
+    <!-- DOCUMENT MASTHEAD -->
+    <header class="border-b border-[var(--border)] pb-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1 min-w-0">
+        <p class="font-mono text-xs tracking-wider uppercase text-[var(--primary)]">PULSO RWE // DOSSIER TÉCNICO B2B · REV. 2026</p>
+        <p class="text-xs text-[var(--muted-foreground)]" data-i18n="header_sub">Lucas Felipe González García, MD · Manizales, Colombia · Operación remota LATAM / Global</p>
+      </div>
+
+      <div class="no-print flex flex-wrap items-center gap-3 text-xs">
+        <nav class="hidden md:flex items-center gap-4 text-[var(--muted-foreground)] mr-2">
+          <a href="#servicios" class="hover:text-[var(--foreground)] underline-offset-4 hover:underline" data-i18n="nav_srv">01 Servicios</a>
+          <a href="#entregables" class="hover:text-[var(--foreground)] underline-offset-4 hover:underline" data-i18n="nav_del">02 Entregables</a>
+          <a href="#respaldo" class="hover:text-[var(--foreground)] underline-offset-4 hover:underline" data-i18n="nav_cv">03 Respaldo y Alcance</a>
+        </nav>
+
+        <div class="inline-flex border border-[var(--border)] bg-[var(--card)]">
+          <button id="btn-lang-es" onclick="setLang('es')" class="px-2.5 py-1 font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">ES</button>
+          <button id="btn-lang-en" onclick="setLang('en')" class="px-2.5 py-1 font-mono font-semibold text-[var(--muted-foreground)]">EN</button>
+        </div>
+
+        <div class="inline-flex border border-[var(--border)] bg-[var(--card)]">
+          <button id="btn-cur-usd" onclick="setCur('USD')" class="px-2.5 py-1 font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">USD</button>
+          <button id="btn-cur-cop" onclick="setCur('COP')" class="px-2.5 py-1 font-mono font-semibold text-[var(--muted-foreground)]">COP</button>
+        </div>
+
+        <button onclick="window.print()" class="px-3 py-1 border border-[var(--border)] bg-[var(--card)] font-semibold hover:border-[var(--primary)]" data-i18n="btn_print">
+          Imprimir / PDF
+        </button>
+      </div>
+    </header>
+
+    <!-- ASYMMETRIC OPENING: THESIS (7 COLS) + CLINICAL FACT SHEET LEDGER (5 COLS) -->
+    <section class="print-break grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-b border-[var(--border)] pb-8">
+      <div class="lg:col-span-7 space-y-5 min-w-0">
+        <p class="font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)]" data-i18n="hero_kicker">
+          PRÁCTICA MÉDICA AMBULATORIA · EVIDENCIA EN VIDA REAL · MEDICAL WRITING B2B
+        </p>
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight leading-tight" data-i18n="hero_title">
+          Evidencia en vida real (RWE), auditoría clínica de cohortes y documentación médica B2B
+        </h1>
+        <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed max-w-2xl" data-i18n="hero_desc">
+          Puente médico directo entre la consulta externa cardiometabólica y los requerimientos metodológicos de Medical Affairs, agencias HEOR/MedComms, CROs y equipos de salud digital. Cada entrega parte de criterio clínico en primera línea, evaluación explícita de sesgos observacionales y cumplimiento estricto de privacidad Cero PHI.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1 text-xs">
+          <a href="https://docs.google.com/presentation/d/1Yl8sje4m8Iv6E3H5W_6z4PEHrmg_JXUNLoyxwgeNj1A/edit" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold" data-i18n="cta_slides">
+            Ver Dossier Ejecutivo (9 Slides)
+          </a>
+          <a href="https://drive.google.com/file/d/1EWXJHZzPtnmg9X2uko6dRsloiY3IrBye/view" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 border border-[var(--border)] bg-[var(--card)] font-semibold hover:border-[var(--primary)]" data-i18n="cta_pdf">
+            Descargar Dossier PDF (2026)
+          </a>
+          <a href="#servicios" class="px-4 py-2.5 border border-[var(--border)] bg-[var(--background)] font-semibold hover:border-[var(--primary)]" data-i18n="cta_quote">
+            Configurar solicitud de alcance
+          </a>
+        </div>
+      </div>
+
+      <!-- Clinical Specification Ledger (No generic icon cards) -->
+      <aside class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] p-5 min-w-0">
+        <div class="flex items-center justify-between border-b border-[var(--border)] pb-3 mb-3">
+          <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-[var(--primary)]" data-i18n="spec_title">Ficha Técnica Verificada</h2>
+          <span class="font-mono text-xs text-[var(--muted-foreground)]">GROUND TRUTH CV</span>
+        </div>
+        <dl class="divide-y divide-[var(--border)] text-xs">
+          <div class="py-2.5 grid grid-cols-12 gap-2">
+            <dt class="col-span-4 text-[var(--muted-foreground)] font-semibold" data-i18n="spec_1k">Titular</dt>
+            <dd class="col-span-8 font-semibold">Lucas Felipe González García, MD</dd>
+          </div>
+          <div class="py-2.5 grid grid-cols-12 gap-2">
+            <dt class="col-span-4 text-[var(--muted-foreground)] font-semibold" data-i18n="spec_2k">Grado</dt>
+            <dd class="col-span-8" data-i18n="spec_2v">Médico General, U. de Manizales (Excelencia 2023-1/2, 2024-1)</dd>
+          </div>
+          <div class="py-2.5 grid grid-cols-12 gap-2">
+            <dt class="col-span-4 text-[var(--muted-foreground)] font-semibold" data-i18n="spec_3k">Ejercicio actual</dt>
+            <dd class="col-span-8" data-i18n="spec_3v">Médico General SSO · Líder RCV (Nueva EPS) y TB</dd>
+          </div>
+          <div class="py-2.5 grid grid-cols-12 gap-2">
+            <dt class="col-span-4 text-[var(--muted-foreground)] font-semibold" data-i18n="spec_4k">Tamizaje HCE</dt>
+            <dd class="col-span-8 tabular-nums" data-i18n="spec_4v">600+ historias (400+ SES–HUC + 200+ archivo 10 años)</dd>
+          </div>
+          <div class="py-2.5 grid grid-cols-12 gap-2">
+            <dt class="col-span-4 text-[var(--muted-foreground)] font-semibold" data-i18n="spec_5k">Investigación</dt>
+            <dd class="col-span-8" data-i18n="spec_5v">DELFIN (U. Guadalajara), SiMeNutrO, Medical Genomics, 3 ponencias</dd>
+          </div>
+          <div class="py-2.5 grid grid-cols-12 gap-2">
+            <dt class="col-span-4 text-[var(--muted-foreground)] font-semibold" data-i18n="spec_6k">Idiomas / Canales</dt>
+            <dd class="col-span-8" data-i18n="spec_6v">Español nativo · Inglés B2 · LinkedIn, X, Instagram</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- SECTION 01: SERVICE LEDGER & DIRECT EMAIL SCOPE DISPATCH -->
+    <section id="servicios" class="print-break space-y-5">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-3">
+        <div>
+          <p class="font-mono text-xs text-[var(--primary)]">01 // CATÁLOGO MODULAR & COTIZADOR DIRECTO</p>
+          <h2 class="text-xl font-bold" data-i18n="srv_title">Servicios RWE, Tarifas Exactas (TRM ~$4.300) y Solicitud por Email</h2>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]" data-i18n="srv_terms">Proyectos cerrados: 50% al inicio / 50% contra entrega · Retainers: pago anticipado</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Service Specification Rows -->
+        <div class="lg:col-span-8 border border-[var(--border)] bg-[var(--card)] divide-y divide-[var(--border)] min-w-0">
+          <!-- S1 -->
+          <label class="p-4 flex items-start justify-between gap-4 cursor-pointer hover:bg-[var(--background)]">
+            <div class="flex items-start gap-3 min-w-0">
+              <input type="checkbox" class="srv-check mt-1 accent-[var(--primary)]" data-code="S1" data-usd="800" onchange="recalcBudget()" checked />
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-xs px-1.5 py-0.5 border border-[var(--border)] font-bold">S1</span>
+                  <span class="text-sm font-bold" data-i18n="s1_name">Dossier RWE — Radar y Síntesis Crítica de Evidencia</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]" data-i18n="s1_desc">Búsqueda sistemática en PubMed, ClinicalTrials.gov y guías clínicas (KDIGO, AHA, ESC, ICH M14); matriz de sesgos observacionales y validez externa. Plazo: 5–7 días hábiles.</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-mono text-sm font-bold tabular-nums price-tag" data-usd="800">$800 USD</p>
+              <p class="text-xs text-[var(--muted-foreground)]">Fixed-fee</p>
+            </div>
+          </label>
+
+          <!-- S2a -->
+          <label class="p-4 flex items-start justify-between gap-4 cursor-pointer hover:bg-[var(--background)]">
+            <div class="flex items-start gap-3 min-w-0">
+              <input type="checkbox" class="srv-check mt-1 accent-[var(--primary)]" data-code="S2a" data-usd="625" onchange="recalcBudget()" />
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-xs px-1.5 py-0.5 border border-[var(--border)] font-bold">S2a</span>
+                  <span class="text-sm font-bold" data-i18n="s2a_name">Diseño de Matriz I/E + Diccionario de Variables Clínicas</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]" data-i18n="s2a_desc">Definición clínica de criterios de inclusión/exclusión, armonización de unidades de laboratorio y reglas de limpieza documental Cero PHI. Plazo: 5–10 días hábiles.</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-mono text-sm font-bold tabular-nums price-tag" data-usd="625">$625 USD</p>
+              <p class="text-xs text-[var(--muted-foreground)]">Fixed-fee</p>
+            </div>
+          </label>
+
+          <!-- S2b -->
+          <div class="p-4 flex flex-wrap items-start justify-between gap-4 hover:bg-[var(--background)]">
+            <label class="flex items-start gap-3 min-w-0 flex-1 cursor-pointer">
+              <input type="checkbox" class="srv-check mt-1 accent-[var(--primary)]" data-code="S2b" data-usd="475" onchange="recalcBudget()" />
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-xs px-1.5 py-0.5 border border-[var(--border)] font-bold">S2b</span>
+                  <span class="text-sm font-bold" data-i18n="s2b_name">Auditoría / Extracción Clínica (por lote de 100 HCE)</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]" data-i18n="s2b_desc">Revisión documental por lote de 100 historias anonimizadas o entorno institucional autorizado (opción por hora: $22 USD/h · $94.600 COP/h). Combinar S2a + S2b aplica descuento automático de $100 USD en el primer lote.</p>
+              </div>
+            </label>
+            <div class="flex items-center gap-3 shrink-0">
+              <label class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5">
+                <span data-i18n="lots_lbl">Lotes:</span>
+                <input id="qty-s2b" type="number" min="1" max="20" value="1" onchange="recalcBudget()" class="w-14 px-2 py-1 border border-[var(--border)] bg-[var(--background)] font-mono text-xs text-center" />
+              </label>
+              <div class="text-right">
+                <p class="font-mono text-sm font-bold tabular-nums price-tag" data-usd="475">$475 USD</p>
+                <p class="text-xs text-[var(--muted-foreground)]">/ 100 HCE</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- S3 Pieza -->
+          <div class="p-4 flex flex-wrap items-start justify-between gap-4 hover:bg-[var(--background)]">
+            <label class="flex items-start gap-3 min-w-0 flex-1 cursor-pointer">
+              <input type="checkbox" class="srv-check mt-1 accent-[var(--primary)]" data-code="S3" data-usd="185" onchange="recalcBudget()" />
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-xs px-1.5 py-0.5 border border-[var(--border)] font-bold">S3</span>
+                  <span class="text-sm font-bold" data-i18n="s3_name">Paquete Contenido B2B (Análisis + Carrusel LI EN / IG ES + Hilo X)</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]" data-i18n="s3_desc">Síntesis crítica de publicación verificable (PMID/NCT) con PDF técnico LinkedIn (EN), carrusel visual en español para Instagram e hilo analítico en X. Plazo: 3–4 días hábiles.</p>
+              </div>
+            </label>
+            <div class="flex items-center gap-3 shrink-0">
+              <label class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5">
+                <span data-i18n="pcs_lbl">Piezas:</span>
+                <input id="qty-s3" type="number" min="1" max="12" value="1" onchange="recalcBudget()" class="w-14 px-2 py-1 border border-[var(--border)] bg-[var(--background)] font-mono text-xs text-center" />
+              </label>
+              <div class="text-right">
+                <p class="font-mono text-sm font-bold tabular-nums price-tag" data-usd="185">$185 USD</p>
+                <p class="text-xs text-[var(--muted-foreground)]">/ pieza</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- S3 Retainer -->
+          <label class="p-4 flex items-start justify-between gap-4 cursor-pointer hover:bg-[var(--background)]">
+            <div class="flex items-start gap-3 min-w-0">
+              <input type="checkbox" class="srv-check mt-1 accent-[var(--primary)]" data-code="RET" data-usd="675" onchange="recalcBudget()" />
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-xs px-1.5 py-0.5 border border-[var(--border)] font-bold">RET</span>
+                  <span class="text-sm font-bold" data-i18n="ret_name">Retainer Mensual Contenido B2B (4 piezas/mes EN/ES)</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]" data-i18n="ret_desc">Cobertura editorial semanal continua con citas auditables a $168,75 USD/pieza (~9% de ahorro frente a entregas individuales).</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-mono text-sm font-bold tabular-nums price-tag" data-usd="675">$675 USD</p>
+              <p class="text-xs text-[var(--muted-foreground)]">/ mes</p>
+            </div>
+          </label>
+        </div>
+
+        <!-- Direct Email Quote Box -->
+        <div class="lg:col-span-4 border border-[var(--border)] bg-[var(--card)] p-5 space-y-4 min-w-0">
+          <div class="border-b border-[var(--border)] pb-2 flex items-center justify-between">
+            <p class="font-mono text-xs font-bold uppercase text-[var(--primary)]" data-i18n="quote_title">Solicitud de Alcance</p>
+            <span class="font-mono text-xs text-[var(--muted-foreground)]">EMAIL DIRECTO</span>
+          </div>
+
+          <div id="quote-lines" class="space-y-1.5 text-xs text-[var(--muted-foreground)] border-b border-[var(--border)] pb-3"></div>
+
+          <div id="combo-badge" class="hidden p-2.5 border border-[var(--primary)] bg-[var(--background)] text-xs font-semibold text-[var(--primary)]" data-i18n="combo_msg">
+            Combo Cohorte (S2a + 1er lote S2b) aplicado: descuento de $100 USD ($430.000 COP).
+          </div>
+
+          <div class="space-y-1">
+            <p class="text-xs text-[var(--muted-foreground)]" data-i18n="quote_total_lbl">Total Estimado:</p>
+            <p id="quote-total-primary" class="font-mono text-2xl font-bold tabular-nums">$800 USD</p>
+            <p id="quote-total-secondary" class="font-mono text-xs text-[var(--muted-foreground)]">$3.440.000 COP (ref. TRM $4.300)</p>
+            <p id="quote-split" class="text-xs text-[var(--muted-foreground)] pt-1">$400 USD inicio / $400 USD entrega</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="client-context" class="block text-xs font-semibold" data-i18n="ctx_label">Organización / área terapéutica (opcional):</label>
+            <input id="client-context" type="text" oninput="recalcBudget()" placeholder="Ej. Medical Affairs DM2 / Agencia HEOR" class="w-full px-3 py-2 border border-[var(--border)] bg-[var(--background)] text-xs" />
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <a id="quote-mailto-btn" href="mailto:lucasfegonz@gmail.com" class="block w-full text-center py-2.5 px-4 bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">
+              Enviar solicitud por email
+            </a>
+            <p class="text-xs text-[var(--muted-foreground)]" data-i18n="mailto_dest">
+              Abre tu cliente de correo hacia <span class="font-mono">lucasfegonz@gmail.com</span> con el desglose prellenado.
+            </p>
+          </div>
+
+          <details class="border-t border-[var(--border)] pt-2 text-xs">
+            <summary class="cursor-pointer font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]" data-i18n="email_preview_lbl">Ver texto del mensaje generado</summary>
+            <pre id="quote-email-preview" class="mt-2 p-2.5 border border-[var(--border)] bg-[var(--background)] text-xs font-mono whitespace-pre-wrap break-words"></pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: AUTO-SYNCED DELIVERABLES GALLERY -->
+    <section id="entregables" class="print-break space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-3">
+        <div>
+          <p class="font-mono text-xs text-[var(--primary)]">02 // GALERÍA DE ENTREGABLES REALES Y CAPACIDAD TÉCNICA</p>
+          <h2 class="text-xl font-bold" data-i18n="gal_title">Archivo de Entregables Verificables (Actualización Automática)</h2>
+        </div>
+        <span id="gal-sync-meta" class="font-mono text-xs text-[var(--muted-foreground)]">Sync: 2026-12-14</span>
+      </div>
+
+      <!-- Filter Strip -->
+      <div class="no-print flex flex-wrap items-center gap-2 text-xs">
+        <button onclick="setFilter('all', this)" class="flt-btn px-3 py-1.5 border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold" data-i18n="flt_all">Todos</button>
+        <button onclick="setFilter('evidencia', this)" class="flt-btn px-3 py-1.5 border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] font-semibold" data-i18n="flt_evi">Evidencia y Carruseles B2B</button>
+        <button onclick="setFilter('ingenieria', this)" class="flt-btn px-3 py-1.5 border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] font-semibold" data-i18n="flt_ing">Ingeniería Cero PHI</button>
+        <button onclick="setFilter('metodologia', this)" class="flt-btn px-3 py-1.5 border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] font-semibold" data-i18n="flt_met">Simulación Metodológica</button>
+      </div>
+
+      <!-- Master-Detail Deliverable Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 border border-[var(--border)] bg-[var(--card)] min-w-0">
+        <!-- Left Master Index -->
+        <div id="deliv-list" class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[var(--border)] divide-y divide-[var(--border)] min-w-0"></div>
+
+        <!-- Right Detail View -->
+        <div id="deliv-detail" class="lg:col-span-8 p-6 space-y-5 min-w-0"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: VERIFIED TRACK RECORD & GOVERNANCE -->
+    <section id="respaldo" class="print-break grid grid-cols-1 lg:grid-cols-12 gap-6 border-t border-[var(--border)] pt-8">
+      <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] p-6 space-y-4 min-w-0">
+        <div class="border-b border-[var(--border)] pb-2">
+          <p class="font-mono text-xs text-[var(--primary)]">03A // TRAYECTORIA AUDITADA (00_GROUND_TRUTH_CV.md)</p>
+          <h2 class="text-lg font-bold" data-i18n="cv_title">Experiencia Clínica, Investigación y Ponencias</h2>
+        </div>
+        <ul class="text-xs space-y-2.5 text-[var(--muted-foreground)] leading-relaxed">
+          <li data-i18n="cv_1"><strong class="text-[var(--foreground)]">Médico General SSO (Feb 2026 – Presente):</strong> IPS Clínica Roque Armando López E.U. — consulta externa ambulatoria/rural, liderazgo de programas de Riesgo Cardiovascular (Nueva EPS) y Tuberculosis.</li>
+          <li data-i18n="cv_2"><strong class="text-[var(--foreground)]">Tamizaje Hospitalario SES–HUC (400+ HCE):</strong> Búsqueda intrahospitalaria piso a piso y selección de cerca de 300 pacientes elegibles junto al equipo de Epidemiología Hospitalaria.</li>
+          <li data-i18n="cv_3"><strong class="text-[var(--foreground)]">Archivo Retrospectivo 10 Años (200+ HCE):</strong> Revisión página por página y estructuración de cohorte en colaboración entre Universidad de Manizales e Instituto Nacional de Medicina Legal.</li>
+          <li data-i18n="cv_4"><strong class="text-[var(--foreground)]">Investigación & Ponencias:</strong> Pasantía internacional DELFIN (Universidad de Guadalajara, modelo murino de obesidad), semillero SiMeNutrO y fundador de Medical Genomics; Presidente de Investigación IMIG UM; 3 ponencias (DELFIN 2023, RREDSI 2023 y 2025); certificaciones ACLS/BLS AHA, Dengue OPS y SENA.</li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] p-6 space-y-4 min-w-0">
+        <div class="border-b border-[var(--border)] pb-2">
+          <p class="font-mono text-xs text-[var(--primary)]">03B // FRONTERA ÉTICA Y PROTOCOLO OPERATIVO</p>
+          <h2 class="text-lg font-bold" data-i18n="eth_title">Alcance Regulatorio & Onboarding en 4 Etapas</h2>
+        </div>
+        <div class="text-xs space-y-2 text-[var(--muted-foreground)] leading-relaxed">
+          <p data-i18n="eth_1"><strong class="text-[var(--foreground)]">Sin rol de CRO ni centro investigador:</strong> no ejecuta monitoreo clínico presencial patrocinado ni radica expedientes regulatorios ante INVIMA, FDA o EMA.</p>
+          <p data-i18n="eth_2"><strong class="text-[var(--foreground)]">Cero PHI fuera de convenio:</strong> toda curaduría bajo S2 opera únicamente con datos anonimizados o dentro de infraestructura institucional autorizada.</p>
+          <p data-i18n="eth_3"><strong class="text-[var(--foreground)]">Estado real de certificaciones:</strong> formación ICH-GCP actualmente en curso; no se declara como certificación emitida hasta obtener el diploma oficial.</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 border-t border-[var(--border)] text-xs">
+          <div class="p-3 border border-[var(--border)] bg-[var(--background)]">
+            <p class="font-mono font-bold text-[var(--primary)]">01 · Discovery</p>
+            <p class="text-[var(--muted-foreground)]" data-i18n="step_1">15 min alcance e idioma</p>
+          </div>
+          <div class="p-3 border border-[var(--border)] bg-[var(--background)]">
+            <p class="font-mono font-bold text-[var(--primary)]">02 · Propuesta</p>
+            <p class="text-[var(--muted-foreground)]" data-i18n="step_2">Tarifa fija y Cero PHI</p>
+          </div>
+          <div class="p-3 border border-[var(--border)] bg-[var(--background)]">
+            <p class="font-mono font-bold text-[var(--primary)]">03 · Ejecución</p>
+            <p class="text-[var(--muted-foreground)]" data-i18n="step_3">PMID/NCT y auditoría</p>
+          </div>
+          <div class="p-3 border border-[var(--border)] bg-[var(--background)]">
+            <p class="font-mono font-bold text-[var(--primary)]">04 · Entrega</p>
+            <p class="text-[var(--muted-foreground)]" data-i18n="step_4">Dossier o PDF listo</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER CONTACT -->
+    <footer class="border-t border-[var(--border)] pt-5 pb-4 flex flex-wrap items-center justify-between gap-4 text-xs">
+      <div class="space-y-0.5">
+        <p class="font-bold">Pulso RWE · Lucas Felipe González García, MD</p>
+        <p class="text-[var(--muted-foreground)]">Manizales, Colombia · Remoto LATAM & Global</p>
+      </div>
+      <div class="no-print flex flex-wrap items-center gap-3">
+        <a href="mailto:lucasfegonz@gmail.com" class="px-3 py-1.5 border border-[var(--border)] bg-[var(--card)] font-mono hover:border-[var(--primary)]">lucasfegonz@gmail.com</a>
+        <a href="tel:+573504256487" class="px-3 py-1.5 border border-[var(--border)] bg-[var(--card)] font-mono hover:border-[var(--primary)]">+57 350 425 6487</a>
+        <a href="https://www.linkedin.com/in/drlucasgonzalez" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 border border-[var(--border)] bg-[var(--card)] font-semibold hover:border-[var(--primary)]">LinkedIn</a>
+        <a href="https://www.instagram.com/dr.lucasgonzalezg/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Instagram (@dr.lucasgonzalezg)</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    /* DELIVERABLES_DATA_START */
+    const DELIVERABLES_META = {
+      "updated_at": "2026-12-15",
+      "source": "Notion DB 2 + Pulso RWE",
+      "instagram_url": "https://www.instagram.com/dr.lucasgonzalezg/"
+};
+    const DELIVERABLES_CATALOG = [
+      {
+            "id": "PMID:43173026",
+            "category": "evidencia",
+            "code": "PMID:43173026",
+            "date": "2026-12-15",
+            "badge_es": "Heart · Dic 2026 · Dual LinkedIn (EN) + Instagram (ES)",
+            "badge_en": "Heart · Dec 2026 · Dual LinkedIn (EN) + Instagram (ES)",
+            "title_es": "Estatinas (LLT) y Antihipertensivos (AHT): Discontinuación al Año en Atención Primaria",
+            "title_en": "Statins (LLT) & Antihypertensives (AHT): 1-Year Primary Care Discontinuation",
+            "summary_es": "Revisión sistemática sobre 6.533 registros tamizados y 45 estudios observacionales (29 en terapia hipolipemiante y 16 en antihipertensivos) midiendo brechas de prescripción o dispensación al primer año.",
+            "summary_en": "Systematic review screening 6,533 records to synthesize 45 observational primary care studies (29 LLT, 16 AHT) assessing 1-year prescribing and dispensing discontinuation gaps.",
+            "bias_es": "Heterogeneidad relevante por indicación clínica (prevención primaria vs. secundaria), tiempo de seguimiento, definición operativa de períodos de gracia (60 vs. 90 días) y reporte inconsistente por edad.",
+            "bias_en": "Substantial heterogeneity across clinical indication (primary vs. secondary prevention), follow-up length, grace-period definitions (60 vs. 90 days), and inconsistent age stratification.",
+            "bars": [
+                  {
+                        "label_es": "Hipolipemiantes (LLT · 29 estudios)",
+                        "label_en": "Lipid-Lowering Therapy (LLT · 29 studies)",
+                        "pct": 35.5
+                  },
+                  {
+                        "label_es": "Antihipertensivos (AHT · 16 estudios)",
+                        "label_en": "Antihypertensives (AHT · 16 studies)",
+                        "pct": 47.0
+                  }
+            ],
+            "citation": "Parker SR et al. Heart. 2026 Dec 11. doi:10.1136/heartjnl-2026-328743. PMID: 43173026.",
+            "links": [
+                  {
+                        "label_es": "PDF LinkedIn (EN)",
+                        "label_en": "LinkedIn PDF (EN)",
+                        "url": "https://drive.google.com/file/d/11AVtttl0xyw0-EfEOHxMauxWJxnaFFlL/view",
+                        "primary": true
+                  },
+                  {
+                        "label_es": "PDF Instagram (ES)",
+                        "label_en": "Instagram PDF (ES)",
+                        "url": "https://drive.google.com/file/d/1PRbkcbGu7khSchWAbxdhQCRmeRlfILO5/view",
+                        "primary": false
+                  },
+                  {
+                        "label_es": "Ver en Instagram (@dr.lucasgonzalezg)",
+                        "label_en": "View on Instagram (@dr.lucasgonzalezg)",
+                        "url": "https://www.instagram.com/dr.lucasgonzalezg/",
+                        "primary": false
+                  }
+            ]
+      },
+      {
+            "id": "NCT00344513",
+            "category": "evidencia",
+            "code": "NCT00344513",
+            "date": "2026-12-10",
+            "badge_es": "Registro Clínico · LinkedIn PDF (EN)",
+            "badge_en": "Clinical Registry · LinkedIn PDF (EN)",
+            "title_es": "OPTIMIZE-HF: Iniciación Intrahospitalaria de Terapia Dirigida por Guías (GDMT)",
+            "title_en": "OPTIMIZE-HF: Inpatient Initiation of Guideline-Directed Medical Therapy (GDMT)",
+            "summary_es": "Evaluación del registro multicéntrico hospitalario y programa de mejora de calidad al alta en insuficiencia cardíaca para reducir la inercia terapéutica entre hospitalización y consulta ambulatoria.",
+            "summary_en": "Assessment of multicenter hospital registry workflows and discharge quality-improvement protocols in heart failure to mitigate post-discharge clinical inertia.",
+            "bias_es": "Participación voluntaria no aleatorizada de instituciones participantes y confusión residual no medida frente a ensayos clínicos aleatorizados fase III.",
+            "bias_en": "Non-randomized site participation and unmeasured confounding limiting direct causal inference compared with phase III randomized trials.",
+            "bars": [],
+            "citation": "OPTIMIZE-HF Program. ClinicalTrials.gov Identifier: NCT00344513.",
+            "links": [
+                  {
+                        "label_es": "PDF LinkedIn (EN)",
+                        "label_en": "LinkedIn PDF (EN)",
+                        "url": "https://drive.google.com/file/d/1geteiPiHvSNlxWdDAD7d2jCSGWF57_fx/view?usp=drivesdk",
+                        "primary": true
+                  }
+            ]
+      },
+      {
+            "id": "PMID:43126253",
+            "category": "evidencia",
+            "code": "PMID:43126253",
+            "date": "2026-12-04",
+            "badge_es": "Diabetes Res Clin Pract · Serie Instagram (ES)",
+            "badge_en": "Diabetes Res Clin Pract · Instagram Series (ES)",
+            "title_es": "Tirzepatide vs. arGLP-1 en DM2 y ERC: Emulación de Ensayo Objetivo en TriNetX (n=19.694)",
+            "title_en": "Tirzepatide vs. GLP-1 RA in T2D & CKD: Target Trial Emulation in TriNetX (n=19,694)",
+            "summary_es": "Cohorte global TriNetX (2021–2024) con emparejamiento 1:1 por puntaje de propensión (9.847 pacientes/brazo): MAKE HR 0,76 (IC 95%: 0,69–0,83), eventos renales HR 0,86 (0,76–0,97) y mortalidad total HR 0,69 (0,62–0,77).",
+            "summary_en": "Global TriNetX network (2021–2024) with 1:1 propensity score matching (9,847 per arm): MAKE HR 0.76 (95% CI: 0.69–0.83), renal events HR 0.86 (0.76–0.97), all-cause mortality HR 0.69 (0.62–0.77).",
+            "bias_es": "Aun con comparador activo y emparejamiento 1:1, en redes EHR persiste confusión residual no medida (acceso económico, titulación de dosis y adherencia real), por lo que los hallazgos son asociativos.",
+            "bias_en": "Despite active comparator design and 1:1 propensity matching, unmeasured confounding persists in EHR networks (drug access, dose titration, real adherence), making findings associative.",
+            "bars": [],
+            "citation": "Huang TS, Chang HH et al. Diabetes Res Clin Pract. 2026 Dec 2:113699. PMID: 43126253.",
+            "links": [
+                  {
+                        "label_es": "Ver publicación en Instagram (@dr.lucasgonzalezg)",
+                        "label_en": "View post on Instagram (@dr.lucasgonzalezg)",
+                        "url": "https://www.instagram.com/dr.lucasgonzalezg/",
+                        "primary": true
+                  }
+            ]
+      },
+      {
+            "id": "ICH-M14",
+            "category": "evidencia",
+            "code": "ICH M14",
+            "date": "2026-12-03",
+            "badge_es": "Estándar Regulatorio RWD · Serie Instagram (ES)",
+            "badge_en": "Regulatory RWD Standard · Instagram Series (ES)",
+            "title_es": "ICH M14 (Step 4 Sep 2025 / EMA Step 5 Mar 2026): Seguridad Farmacoepidemiológica con RWD",
+            "title_en": "ICH M14 (Step 4 Sep 2025 / EMA Step 5 Mar 2026): Pharmacoepidemiologic Safety with RWD",
+            "summary_es": "Síntesis técnica de los requisitos armonizados FDA/EMA/PMDA para estudios no intervencionales de seguridad: evaluación iterativa de factibilidad, data fitness-for-use y transportabilidad regulatoria.",
+            "summary_en": "Technical synthesis of harmonized FDA/EMA/PMDA non-interventional safety study expectations: iterative feasibility evaluation, data fitness-for-use, and regulatory transportability.",
+            "bias_es": "Ningún ajuste estadístico posterior corrige una exposición mal documentada o desenlaces mal codificados en la historia clínica origen; exige pre-especificación previa al análisis y plan explícito de datos faltantes.",
+            "bias_en": "Post-hoc statistical adjustment cannot rescue poorly captured exposure or outcome coding in source EHR; demands upfront protocol pre-specification and missing-data sensitivity plans.",
+            "bars": [],
+            "citation": "ICH M14 Guideline (Step 4, 04 Sep 2025); EMA/CHMP/ICH/155061/2024 (Step 5, effective 18 Mar 2026).",
+            "links": [
+                  {
+                        "label_es": "Ver síntesis en Instagram (@dr.lucasgonzalezg)",
+                        "label_en": "View series on Instagram (@dr.lucasgonzalezg)",
+                        "url": "https://www.instagram.com/dr.lucasgonzalezg/",
+                        "primary": true
+                  }
+            ]
+      },
+      {
+            "id": "BLINDADA-V2",
+            "category": "ingenieria",
+            "code": "CERO-PHI v2.0",
+            "date": "2026-12-14",
+            "badge_es": "Ingeniería Clínica Portable · Respaldo S2",
+            "badge_en": "Portable Clinical Engineering · S2 Proof",
+            "title_es": "Historia Clínica Blindada v2.0 — Demo Offline con Caso Sintético Cero PHI",
+            "title_en": "Historia Clínica Blindada v2.0 — Standalone Offline Zero-PHI Demo",
+            "summary_es": "Prototipo funcional autónomo en tres capas desacopladas de laboratorio local: normaliza analitos, verifica 6 exámenes mínimos ambulatorios, calcula deltas longitudinales, estadifica CKM 2026 / KDIGO / CKD-EPI (2009 y 2021) y bloquea en tiempo real cualquier dato identificable.",
+            "summary_en": "Self-contained LIS-agnostic 3-layer clinical engine: harmonizes lab analytes, audits minimum chronic panel coverage, computes longitudinal deltas, runs CKM 2026 / KDIGO / CKD-EPI (2009 & 2021), and enforces live Anti-PHI blocking.",
+            "bias_es": "Archivo descargable único autocontenido con carga automática de caso sintético ficticio; sin credenciales institucionales, sin servidores locales y sin exposición de carpetas internas.",
+            "bias_en": "Single standalone downloadable HTML file pre-loaded with synthetic non-PHI demo data; zero institutional credentials, zero server setup, and no internal folder access.",
+            "bars": [],
+            "layerInspector": true,
+            "citation": "Contrato Canónico v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Demo Sintético Cero PHI.",
+            "links": [
+                  {
+                        "label_es": "Descargar Demo Offline (.html)",
+                        "label_en": "Download Offline Demo (.html)",
+                        "url": "https://drive.google.com/uc?export=download&id=1uwazuWMtYUyJ8nX4S1sKUIa4L4Cp8hxU",
+                        "primary": true
+                  }
+            ]
+      },
+      {
+            "id": "SIM-LATAM-CV",
+            "category": "metodologia",
+            "code": "SIM-RWE-01",
+            "date": "2026-10-29",
+            "is_simulation": true,
+            "badge_es": "SIMULACIÓN TÉCNICA ILUSTRATIVA · EJEMPLO CONCEPTUAL NO FACTURADO",
+            "badge_en": "ILLUSTRATIVE TECHNICAL SIMULATION · CONCEPTUAL METHODOLOGY CASE",
+            "title_es": "Diagnóstico de Sesgos en Efectividad Comparativa Cardiometabólica (iSGLT2 vs. iDPP4)",
+            "title_en": "Bias Diagnostics in Cardiometabolic Comparative Effectiveness (SGLT2i vs. DPP4i)",
+            "summary_es": "Escenario modelo LATAM sobre extracción EHR hipotética en DM2 de alto riesgo CV: demuestra cómo un criterio médico clínico corrige baches de dispensación por demoras EPS (>15d), confusión por peor TFG basal en iSGLT2 y error de tiempo inmortal al intensificar manejo.",
+            "summary_en": "Conceptual LATAM EHR scenario in high-CV-risk T2D: illustrates how clinical criteria distinguish payer authorization delays from true non-persistence, adjust for baseline eGFR channeling in SGLT2i starters, and anchor therapy intensification index dates.",
+            "bias_es": "Intervención metodológica aplicada: sensibilidad de PDC en ventanas de 30 / 60 / 90 días, pre-especificación de puntaje de propensión (TFG basal, HbA1c, diuréticos) y normalización auditable de unidades de laboratorio.",
+            "bias_en": "Methodological protocol: PDC sensitivity across 30/60/90-day grace periods, propensity-score pre-specification (baseline eGFR, HbA1c, diuretics), and auditable unit standardization.",
+            "bars": [],
+            "citation": "Caso conceptual ilustrativo reestructurado del Dossier original B2B (29 oct 2026).",
+            "links": []
+      }
+];
+    /* DELIVERABLES_DATA_END */
+
+    const TRM = 4300;
+    let currentLang = 'es';
+    let currentCur = 'USD';
+    let currentFilter = 'all';
+    let activeDelivId = DELIVERABLES_CATALOG.length ? DELIVERABLES_CATALOG[0].id : null;
+    let activeLayer = 1;
+
+    const I18N = {
+      es: {
+        header_sub: "Lucas Felipe González García, MD · Manizales, Colombia · Operación remota LATAM / Global",
+        nav_srv: "01 Servicios",
+        nav_del: "02 Entregables",
+        nav_cv: "03 Respaldo y Alcance",
+        btn_print: "Imprimir / PDF",
+        hero_kicker: "PRÁCTICA MÉDICA AMBULATORIA · EVIDENCIA EN VIDA REAL · MEDICAL WRITING B2B",
+        hero_title: "Evidencia en vida real (RWE), auditoría clínica de cohortes y documentación médica B2B",
+        hero_desc: "Puente médico directo entre la consulta externa cardiometabólica y los requerimientos metodológicos de Medical Affairs, agencias HEOR/MedComms, CROs y equipos de salud digital. Cada entrega parte de criterio clínico en primera línea, evaluación explícita de sesgos observacionales y cumplimiento estricto de privacidad Cero PHI.",
+        cta_slides: "Ver Dossier Ejecutivo (9 Slides)",
+        cta_pdf: "Descargar Dossier PDF (2026)",
+        cta_quote: "Configurar solicitud de alcance",
+        spec_title: "Ficha Técnica Verificada",
+        spec_1k: "Titular",
+        spec_2k: "Grado",
+        spec_2v: "Médico General, U. de Manizales (Excelencia 2023-1/2, 2024-1)",
+        spec_3k: "Ejercicio actual",
+        spec_3v: "Médico General SSO · Líder RCV (Nueva EPS) y TB",
+        spec_4k: "Tamizaje HCE",
+        spec_4v: "600+ historias (400+ SES–HUC + 200+ archivo 10 años)",
+        spec_5k: "Investigación",
+        spec_5v: "DELFIN (U. Guadalajara), SiMeNutrO, Medical Genomics, 3 ponencias",
+        spec_6k: "Idiomas / Canales",
+        spec_6v: "Español nativo · Inglés B2 · LinkedIn, X, Instagram",
+        srv_title: "Servicios RWE, Tarifas Exactas (TRM ~$4.300) y Solicitud por Email",
+        srv_terms: "Proyectos cerrados: 50% al inicio / 50% contra entrega · Retainers: pago anticipado",
+        s1_name: "Dossier RWE — Radar y Síntesis Crítica de Evidencia",
+        s1_desc: "Búsqueda sistemática en PubMed, ClinicalTrials.gov y guías clínicas (KDIGO, AHA, ESC, ICH M14); matriz de sesgos observacionales y validez externa. Plazo: 5–7 días hábiles.",
+        s2a_name: "Diseño de Matriz I/E + Diccionario de Variables Clínicas",
+        s2a_desc: "Definición clínica de criterios de inclusión/exclusión, armonización de unidades de laboratorio y reglas de limpieza documental Cero PHI. Plazo: 5–10 días hábiles.",
+        s2b_name: "Auditoría / Extracción Clínica (por lote de 100 HCE)",
+        s2b_desc: "Revisión documental por lote de 100 historias anonimizadas o entorno institucional autorizado (opción por hora: $22 USD/h · $94.600 COP/h). Combinar S2a + S2b aplica descuento automático de $100 USD en el primer lote.",
+        s3_name: "Paquete Contenido B2B (Análisis + Carrusel LI EN / IG ES + Hilo X)",
+        s3_desc: "Síntesis crítica de publicación verificable (PMID/NCT) con PDF técnico LinkedIn (EN), carrusel visual en español para Instagram e hilo analítico en X. Plazo: 3–4 días hábiles.",
+        ret_name: "Retainer Mensual Contenido B2B (4 piezas/mes EN/ES)",
+        ret_desc: "Cobertura editorial semanal continua con citas auditables a $168,75 USD/pieza (~9% de ahorro frente a entregas individuales).",
+        lots_lbl: "Lotes:",
+        pcs_lbl: "Piezas:",
+        quote_title: "Solicitud de Alcance",
+        combo_msg: "Combo Cohorte (S2a + 1er lote S2b) aplicado: descuento de $100 USD ($430.000 COP).",
+        quote_total_lbl: "Total Estimado:",
+        ctx_label: "Organización / área terapéutica (opcional):",
+        mailto_dest: "Abre tu cliente de correo hacia lucasfegonz@gmail.com con el desglose prellenado.",
+        email_preview_lbl: "Ver texto del mensaje generado",
+        gal_title: "Archivo de Entregables Verificables (Actualización Automática)",
+        flt_all: "Todos",
+        flt_evi: "Evidencia y Carruseles B2B",
+        flt_ing: "Ingeniería Cero PHI",
+        flt_met: "Simulación Metodológica",
+        cv_title: "Experiencia Clínica, Investigación y Ponencias",
+        eth_title: "Alcance Regulatorio & Onboarding en 4 Etapas",
+        step_1: "15 min alcance e idioma",
+        step_2: "Tarifa fija y Cero PHI",
+        step_3: "PMID/NCT y auditoría",
+        step_4: "Dossier o PDF listo"
+      },
+      en: {
+        header_sub: "Lucas Felipe González García, MD · Manizales, Colombia · Remote LATAM / Global",
+        nav_srv: "01 Services",
+        nav_del: "02 Deliverables",
+        nav_cv: "03 Credentials & Scope",
+        btn_print: "Print / PDF",
+        hero_kicker: "OUTPATIENT CLINICAL PRACTICE · REAL-WORLD EVIDENCE · B2B MEDICAL WRITING",
+        hero_title: "Real-world evidence (RWE) synthesis, clinical cohort auditing, and B2B medical writing",
+        hero_desc: "Direct physician bridge between front-line outpatient cardiometabolic care and the methodological needs of Medical Affairs, HEOR/MedComms agencies, CROs, and digital health teams. Built on primary care judgment, explicit observational bias auditing, and strict Zero-PHI governance.",
+        cta_slides: "View Executive Dossier (9 Slides)",
+        cta_pdf: "Download PDF Dossier (2026)",
+        cta_quote: "Configure email scope request",
+        spec_title: "Verified Clinical Fact Sheet",
+        spec_1k: "Lead Physician",
+        spec_2k: "Degree",
+        spec_2v: "MD General Physician, U. de Manizales (Academic Honors 2023-1/2, 2024-1)",
+        spec_3k: "Active Practice",
+        spec_3v: "Outpatient MD (SSO) · CVR (Nueva EPS) & TB Program Lead",
+        spec_4k: "Chart Screening",
+        spec_4v: "600+ charts (400+ SES–HUC + 200+ 10-yr retrospective archive)",
+        spec_5k: "Research",
+        spec_5v: "DELFIN (U. of Guadalajara), SiMeNutrO, Medical Genomics, 3 presentations",
+        spec_6k: "Languages / Channels",
+        spec_6v: "Native Spanish · English B2 · LinkedIn, X, Instagram",
+        srv_title: "RWE Services, Fixed Average Rates (FX ~4,300 COP) & Direct Email Dispatch",
+        srv_terms: "Fixed-fee milestones: 50% upfront / 50% upon delivery · Monthly retainers upfront",
+        s1_name: "RWE Dossier — Literature Radar & Critical Evidence Synthesis",
+        s1_desc: "Structured search across PubMed, ClinicalTrials.gov, and guidelines (KDIGO, AHA, ESC, ICH M14); bias matrix & external validity review. Turnaround: 5–7 business days.",
+        s2a_name: "I/E Eligibility Matrix + Clinical Data Dictionary Design",
+        s2a_desc: "Biologically plausible eligibility criteria, analyte unit harmonization, and Zero-PHI data-cleaning rules. Turnaround: 5–10 business days.",
+        s2b_name: "Clinical Chart Audit / Variable Extraction (per 100-chart batch)",
+        s2b_desc: "Systematic chart review across de-identified datasets or authorized institutional workflows (hourly option: $22 USD/h). Combining S2a + S2b automatically applies a $100 USD discount on batch 1.",
+        s3_name: "Dual B2B Content Pack (Critique + LI EN / IG ES Carousels + X Thread)",
+        s3_desc: "Critical appraisal of a verifiable PMID/NCT source rendered as an English LinkedIn technical PDF, Spanish visual Instagram carousel, and X thread. Turnaround: 3–4 business days.",
+        ret_name: "Monthly B2B Editorial Retainer (4 bilingual pieces/month)",
+        ret_desc: "Continuous weekly scientific writing cadence at $168.75 USD/piece (~9% savings over single-piece engagements).",
+        lots_lbl: "Batches:",
+        pcs_lbl: "Pieces:",
+        quote_title: "Scope Request",
+        combo_msg: "Cohort Bundle (S2a + Batch 1 S2b) applied: $100 USD ($430,000 COP) savings.",
+        quote_total_lbl: "Estimated Total:",
+        ctx_label: "Organization / therapeutic area (optional):",
+        mailto_dest: "Opens your email client to lucasfegonz@gmail.com with the scope pre-filled.",
+        email_preview_lbl: "Preview drafted email text",
+        gal_title: "Verified Deliverables Archive (Auto-Synced)",
+        flt_all: "All",
+        flt_evi: "Evidence & B2B Carousels",
+        flt_ing: "Zero-PHI Engineering",
+        flt_met: "Methodology Simulation",
+        cv_title: "Clinical Experience, Research & Scientific Presentations",
+        eth_title: "Regulatory Boundaries & 4-Stage B2B Onboarding",
+        step_1: "15-min scope alignment",
+        step_2: "Fixed rate & Zero-PHI",
+        step_3: "PMID/NCT & bias audit",
+        step_4: "Ready dossier or PDF"
+      }
+    };
+
+    const LAYERS = {
+      1: {
+        title_es: "Capa 1 · Adaptadores Intercambiables (adapters/)",
+        title_en: "Layer 1 · Swappable Ingestion Adapters (adapters/)",
+        body_es: "Desacopla el motor clínico de cualquier proveedor institucional único. Permite leer exportaciones CSV/Excel, PDF/OCR de laboratorios externos, flujos JSON/HL7-FHIR o casos sintéticos sin reescribir la lógica médica.",
+        body_en: "Decouples the clinical engine from any single institutional vendor, supporting CSV/Excel exports, external lab PDF/OCR, JSON/HL7-FHIR payloads, or synthetic test cases without touching core logic.",
+        code: "adapters/ -> [CSV | Excel | PDF/OCR | JSON | FHIR] -> Canonical Input"
+      },
+      2: {
+        title_es: "Capa 2 · Contrato Canónico JSON (v1.0.0)",
+        title_en: "Layer 2 · Canonical JSON Contract (v1.0.0)",
+        body_es: "Estandariza nombres de analitos, sinónimos locales, unidades clínicas, ventanas de vigencia (<6 meses) y referencia anonimizada del caso (Cero PHI) antes del procesamiento clínico.",
+        body_en: "Standardizes lab analyte keys, local synonyms, clinical units, validity windows (<6 months), and de-identified case references (Zero PHI) prior to clinical evaluation.",
+        code: '{ "schema_version": "1.0.0", "patient_ref": "DEMO-ANON-01", "orders": [...] }'
+      },
+      3: {
+        title_es: "Capa 3 · Motor Clínico Blindado + Validador Anti-PHI",
+        title_en: "Layer 3 · Clinical Rules Engine + Live Anti-PHI Blocker",
+        body_es: "Genera deltas longitudinales, auditoría pre-cierre HCE, estadificación CKM 2026, mapa de riesgo KDIGO y TFGe CKD-EPI (2009 y 2021). Ejecuta validación Anti-PHI en vivo previa a cualquier exportación JSON.",
+        body_en: "Computes longitudinal deltas, pre-closure HCE audit flags, CKM 2026 staging, KDIGO risk mapping, and CKD-EPI eGFR (2009 & 2021), running live Anti-PHI sanitization before JSON export.",
+        code: "Deltas -> CKM 2026 + CKD-EPI 2021 + KDIGO -> validateBlindadaOutput() [0 PHI]"
+      }
+    };
+
+    function fmtMoney(usd) {
+      if (currentCur === 'USD') {
+        const s = Number.isInteger(usd) ? usd.toLocaleString('en-US') : usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return `$${s} USD`;
+      }
+      return `$${Math.round(usd * TRM).toLocaleString('es-CO')} COP`;
+    }
+
+    function fmtAltMoney(usd) {
+      return currentCur === 'USD'
+        ? `$${Math.round(usd * TRM).toLocaleString('es-CO')} COP (ref. TRM $4.300)`
+        : `$${usd.toLocaleString('en-US')} USD`;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const esBtn = document.getElementById('btn-lang-es');
+      const enBtn = document.getElementById('btn-lang-en');
+      esBtn.className = lang === 'es' ? 'px-2.5 py-1 font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]' : 'px-2.5 py-1 font-mono font-semibold text-[var(--muted-foreground)]';
+      enBtn.className = lang === 'en' ? 'px-2.5 py-1 font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]' : 'px-2.5 py-1 font-mono font-semibold text-[var(--muted-foreground)]';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
+      });
+      recalcBudget();
+      renderGalleryList();
+      renderGalleryDetail();
+    }
+
+    function setCur(cur) {
+      currentCur = cur;
+      const uBtn = document.getElementById('btn-cur-usd');
+      const cBtn = document.getElementById('btn-cur-cop');
+      uBtn.className = cur === 'USD' ? 'px-2.5 py-1 font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]' : 'px-2.5 py-1 font-mono font-semibold text-[var(--muted-foreground)]';
+      cBtn.className = cur === 'COP' ? 'px-2.5 py-1 font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]' : 'px-2.5 py-1 font-mono font-semibold text-[var(--muted-foreground)]';
+      document.querySelectorAll('.price-tag').forEach(el => {
+        el.textContent = fmtMoney(parseFloat(el.getAttribute('data-usd')));
+      });
+      recalcBudget();
+    }
+
+    function recalcBudget() {
+      const checks = Array.from(document.querySelectorAll('.srv-check'));
+      const active = new Set();
+      let totalUsd = 0;
+      const lines = [];
+
+      const qtyS2b = Math.max(1, parseInt(document.getElementById('qty-s2b').value || '1', 10));
+      const qtyS3 = Math.max(1, parseInt(document.getElementById('qty-s3').value || '1', 10));
+
+      checks.forEach(ch => {
+        if (!ch.checked) return;
+        const code = ch.getAttribute('data-code');
+        active.add(code);
+        const base = parseFloat(ch.getAttribute('data-usd'));
+        if (code === 'S2b') {
+          const sub = base * qtyS2b;
+          totalUsd += sub;
+          lines.push({ label: `S2b · ${currentLang === 'es' ? 'Auditoría' : 'Audit'} (x${qtyS2b} ${currentLang === 'es' ? 'lote' : 'batch'}${qtyS2b > 1 ? (currentLang === 'es' ? 's' : 'es') : ''})`, usd: sub });
+        } else if (code === 'S3') {
+          const sub = base * qtyS3;
+          totalUsd += sub;
+          lines.push({ label: `S3 · ${currentLang === 'es' ? 'Contenido B2B' : 'B2B Content'} (x${qtyS3})`, usd: sub });
+        } else {
+          totalUsd += base;
+          const lblMap = {
+            S1: 'S1 · Dossier RWE',
+            S2a: currentLang === 'es' ? 'S2a · Matriz I/E + Diccionario' : 'S2a · I/E Matrix + Dictionary',
+            RET: currentLang === 'es' ? 'RET · Retainer 4 piezas/mes' : 'RET · Monthly Retainer (4 pieces)'
+          };
+          lines.push({ label: lblMap[code], usd: base });
+        }
+      });
+
+      const hasCombo = active.has('S2a') && active.has('S2b');
+      const comboBadge = document.getElementById('combo-badge');
+      if (hasCombo) {
+        totalUsd -= 100;
+        comboBadge.classList.remove('hidden');
+      } else {
+        comboBadge.classList.add('hidden');
+      }
+
+      const linesEl = document.getElementById('quote-lines');
+      if (lines.length === 0) {
+        linesEl.innerHTML = `<p>${currentLang === 'es' ? 'Selecciona al menos un servicio para armar la solicitud.' : 'Select at least one service to prepare the email request.'}</p>`;
+      } else {
+        linesEl.innerHTML = lines.map(l => `<div class="flex justify-between gap-2"><span>${l.label}</span><span class="font-mono font-semibold">${fmtMoney(l.usd)}</span></div>`).join('')
+          + (hasCombo ? `<div class="flex justify-between gap-2 text-[var(--primary)] font-semibold"><span>Combo S2a + S2b</span><span class="font-mono">-${fmtMoney(100)}</span></div>` : '');
+      }
+
+      document.getElementById('quote-total-primary').textContent = fmtMoney(totalUsd);
+      document.getElementById('quote-total-secondary').textContent = fmtAltMoney(totalUsd);
+      const half = totalUsd / 2;
+      const splitStr = currentLang === 'es'
+        ? `${fmtMoney(half)} inicio / ${fmtMoney(half)} entrega`
+        : `${fmtMoney(half)} upfront / ${fmtMoney(half)} delivery`;
+      document.getElementById('quote-split').textContent = splitStr;
+
+      // Update mailto: href & preview cleanly
+      const ctxVal = (document.getElementById('client-context').value || '').trim();
+      const subject = currentLang === 'es'
+        ? `Solicitud de Alcance Pulso RWE — ${lines.map(x => x.label.split(' · ')[0]).join(' + ') || 'Consulta B2B'}`
+        : `Pulso RWE Scope Request — ${lines.map(x => x.label.split(' · ')[0]).join(' + ') || 'B2B Inquiry'}`;
+
+      const bodyLines = currentLang === 'es' ? [
+        "Hola Dr. Lucas González,",
+        "",
+        "Solicito cotización formal y cronograma de inicio para el siguiente alcance en Pulso RWE:",
+        ...(ctxVal ? [`- Organización / Área terapéutica: ${ctxVal}`] : []),
+        ...(lines.length ? lines.map(l => `- ${l.label}: ${fmtMoney(l.usd)}`) : ["- Pendiente definir módulo en llamada de discovery (15 min)"]),
+        ...(hasCombo ? [`- Descuento Combo S2a + S2b aplicado: -${fmtMoney(100)}`] : []),
+        `- Inversión estimada (${currentCur}): ${fmtMoney(totalUsd)} (${fmtAltMoney(totalUsd)})`,
+        `- Hitos estándar (50% / 50%): ${splitStr}`,
+        "",
+        "Quedo atento a tu disponibilidad para un discovery de 15 minutos."
+      ] : [
+        "Hello Dr. Lucas González,",
+        "",
+        "I would like to request a formal scope proposal and timeline for the following Pulso RWE services:",
+        ...(ctxVal ? [`- Organization / Therapeutic Area: ${ctxVal}`] : []),
+        ...(lines.length ? lines.map(l => `- ${l.label}: ${fmtMoney(l.usd)}`) : ["- To be scoped in a 15-min discovery call"]),
+        ...(hasCombo ? [`- Cohort Bundle S2a + S2b applied: -${fmtMoney(100)}`] : []),
+        `- Estimated budget (${currentCur}): ${fmtMoney(totalUsd)} (${fmtAltMoney(totalUsd)})`,
+        `- Standard milestones (50% / 50%): ${splitStr}`,
+        "",
+        "Please let me know your availability for a brief 15-minute alignment call."
+      ];
+      const bodyStr = bodyLines.join("\n");
+      const mailBtn = document.getElementById('quote-mailto-btn');
+      mailBtn.href = `mailto:lucasfegonz@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyStr)}`;
+      mailBtn.textContent = currentLang === 'es' ? 'Enviar solicitud por email (lucasfegonz@gmail.com)' : 'Send scope request by email (lucasfegonz@gmail.com)';
+      document.getElementById('quote-email-preview').textContent = `Para: lucasfegonz@gmail.com\nAsunto: ${subject}\n\n${bodyStr}`;
+    }
+
+    function setFilter(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll('.flt-btn').forEach(b => {
+        b.className = 'flt-btn px-3 py-1.5 border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] font-semibold';
+      });
+      btn.className = 'flt-btn px-3 py-1.5 border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold';
+      const filtered = getFilteredDeliverables();
+      if (filtered.length && !filtered.some(d => d.id === activeDelivId)) {
+        activeDelivId = filtered[0].id;
+      }
+      renderGalleryList();
+      renderGalleryDetail();
+    }
+
+    function getFilteredDeliverables() {
+      return currentFilter === 'all'
+        ? DELIVERABLES_CATALOG
+        : DELIVERABLES_CATALOG.filter(item => item.category === currentFilter);
+    }
+
+    function selectDeliv(id) {
+      activeDelivId = id;
+      renderGalleryList();
+      renderGalleryDetail();
+    }
+
+    function renderGalleryList() {
+      const items = getFilteredDeliverables();
+      const metaEl = document.getElementById('gal-sync-meta');
+      metaEl.textContent = `${DELIVERABLES_META.source} · Sync: ${DELIVERABLES_META.updated_at} (${DELIVERABLES_CATALOG.length})`;
+      const listEl = document.getElementById('deliv-list');
+      listEl.innerHTML = items.map(item => {
+        const isAct = item.id === activeDelivId;
+        const title = currentLang === 'en' ? (item.title_en || item.title_es) : item.title_es;
+        const rowCls = isAct
+          ? 'w-full text-left p-4 bg-[var(--background)] border-l-4 border-l-[var(--primary)] block'
+          : 'w-full text-left p-4 hover:bg-[var(--background)] block';
+        return `<button onclick="selectDeliv('${item.id}')" class="${rowCls}">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-mono text-xs font-bold text-[var(--primary)]">${item.code}</span>
+            <span class="font-mono text-xs text-[var(--muted-foreground)]">${item.date}</span>
+          </div>
+          <p class="text-xs font-semibold leading-snug text-[var(--foreground)]">${title}</p>
+        </button>`;
+      }).join('');
+    }
+
+    function selectLayer(num) {
+      activeLayer = num;
+      renderGalleryDetail();
+    }
+
+    function renderGalleryDetail() {
+      const item = DELIVERABLES_CATALOG.find(d => d.id === activeDelivId) || DELIVERABLES_CATALOG[0];
+      if (!item) return;
+      const dEl = document.getElementById('deliv-detail');
+      const badge = currentLang === 'en' ? (item.badge_en || item.badge_es) : item.badge_es;
+      const title = currentLang === 'en' ? (item.title_en || item.title_es) : item.title_es;
+      const summary = currentLang === 'en' ? (item.summary_en || item.summary_es) : item.summary_es;
+      const bias = currentLang === 'en' ? (item.bias_en || item.bias_es) : item.bias_es;
+
+      const simBanner = item.is_simulation
+        ? `<div class="p-3 border border-[var(--warning)] bg-[var(--background)] text-xs font-mono font-bold text-[var(--warning)]">${badge}</div>`
+        : `<div class="flex flex-wrap items-center gap-2 text-xs">
+             <span class="font-mono px-2 py-0.5 border border-[var(--border)] bg-[var(--background)] font-semibold">${item.code}</span>
+             <span class="text-[var(--muted-foreground)] font-semibold">${badge}</span>
+           </div>`;
+
+      const barsHtml = (item.bars && item.bars.length)
+        ? `<div class="p-4 border border-[var(--border)] bg-[var(--background)] space-y-3">
+             <p class="font-mono text-xs font-bold uppercase text-[var(--primary)]">${currentLang === 'en' ? 'Observed 1-Year Discontinuation' : 'Discontinuación Observada a 1 Año'}</p>
+             ${item.bars.map((b, i) => `
+               <div class="space-y-1">
+                 <div class="flex justify-between text-xs font-semibold">
+                   <span>${currentLang === 'en' ? (b.label_en || b.label_es) : b.label_es}</span>
+                   <span class="font-mono tabular-nums font-bold">${b.pct}%</span>
+                 </div>
+                 <div class="w-full h-2.5 bg-[var(--card)] border border-[var(--border)]">
+                   <div class="h-full ${i === 0 ? 'bg-[var(--primary)]' : 'bg-[var(--foreground)]'}" style="width:${Math.min(100, Math.max(0, b.pct))}%;"></div>
+                 </div>
+               </div>`).join('')}
+           </div>`
+        : '';
+
+      const layerHtml = item.layerInspector
+        ? `<div class="p-4 border border-[var(--border)] bg-[var(--background)] space-y-3">
+             <div class="flex flex-wrap gap-2 text-xs">
+               ${[1, 2, 3].map(n => `<button onclick="selectLayer(${n})" class="px-3 py-1 border ${activeLayer === n ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]'} font-mono font-semibold">${currentLang === 'en' ? 'Layer ' + n : 'Capa ' + n}</button>`).join('')}
+             </div>
+             <p class="text-xs font-bold text-[var(--primary)]">${currentLang === 'en' ? LAYERS[activeLayer].title_en : LAYERS[activeLayer].title_es}</p>
+             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${currentLang === 'en' ? LAYERS[activeLayer].body_en : LAYERS[activeLayer].body_es}</p>
+             <pre class="p-2.5 border border-[var(--border)] bg-[var(--card)] font-mono text-xs overflow-x-auto">${LAYERS[activeLayer].code}</pre>
+           </div>`
+        : '';
+
+      const linksHtml = (item.links && item.links.length)
+        ? `<div class="flex flex-wrap gap-2 pt-1">
+             ${item.links.map(lk => `<a href="${lk.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 text-xs font-semibold ${lk.primary ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]'}">${currentLang === 'en' ? (lk.label_en || lk.label_es) : lk.label_es}</a>`).join('')}
+           </div>`
+        : '';
+
+      dEl.innerHTML = `
+        ${simBanner}
+        <h3 class="text-lg font-bold leading-snug">${title}</h3>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${summary}</p>
+        ${barsHtml}
+        ${layerHtml}
+        <div class="p-3.5 border border-[var(--border)] bg-[var(--background)] text-xs space-y-1">
+          <p class="font-bold">${currentLang === 'en' ? 'Methodological Critique & Operational Boundaries:' : 'Lectura Crítica y Límites Metodológicos:'}</p>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">${bias}</p>
+        </div>
+        ${linksHtml}
+        <p class="text-xs font-mono text-[var(--muted-foreground)] border-t border-[var(--border)] pt-3">${item.citation}</p>
+      `;
+    }
+
+    recalcBudget();
+    renderGalleryList();
+    renderGalleryDetail();
+  </script>
+</body>
+</html>
