@@ -132,7 +132,7 @@
       "badge_es": "Ingeniería Clínica Portable · Respaldo S2",
       "badge_en": "Portable Clinical Engineering · S2 Proof",
       "title_es": "Historia Clínica Blindada v2.0 — Demo Offline con Caso Sintético Cero PHI",
-      "title_en": "Historia Clínica Blindada v2.0 — Standalone Offline Zero-PHI Demo",
+      "title_en": "Shielded Clinical Record v2.0 — Standalone Offline Zero-PHI Demo",
       "summary_es": "Prototipo funcional autónomo en tres capas desacopladas de laboratorio local: normaliza analitos, verifica 6 exámenes mínimos ambulatorios, calcula deltas longitudinales, estadifica CKM 2026 / KDIGO / CKD-EPI (2009 y 2021) y bloquea en tiempo real cualquier dato identificable.",
       "summary_en": "Self-contained LIS-agnostic 3-layer clinical engine: harmonizes lab analytes, audits minimum chronic panel coverage, computes longitudinal deltas, runs CKM 2026 / KDIGO / CKD-EPI (2009 & 2021), and enforces live Anti-PHI blocking.",
       "bias_es": "Archivo descargable único autocontenido con carga automática de caso sintético ficticio; sin credenciales institucionales, sin servidores locales y sin exposición de carpetas internas.",
@@ -140,6 +140,7 @@
       "bars": [],
       "layerInspector": true,
       "citation": "Contrato Canónico v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Demo Sintético Cero PHI.",
+      "citation_en": "Canonical Contract v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Synthetic Zero-PHI Demo.",
       "links": [
         {
           "label_es": "Descargar Demo Offline (.html)",
@@ -165,6 +166,7 @@
       "bias_en": "Methodological protocol: PDC sensitivity across 30/60/90-day grace periods, propensity-score pre-specification (baseline eGFR, HbA1c, diuretics), and auditable unit standardization.",
       "bars": [],
       "citation": "Caso conceptual ilustrativo reestructurado del Dossier original B2B (29 oct 2026).",
+      "citation_en": "Illustrative conceptual case restructured from the original B2B Dossier (Oct 29, 2026).",
       "links": []
     }
   ]

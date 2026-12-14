@@ -1431,6 +1431,7 @@
       }
       .quote-card { position: static; }
       .mobile-back-btn { display: inline-flex; }
+      #deliv-detail { scroll-margin-top: 120px; }
     }
     @media (max-width: 900px) {
       .desktop-nav { display: none; }
@@ -2113,7 +2114,7 @@
             "badge_es": "Ingeniería Clínica Portable · Respaldo S2",
             "badge_en": "Portable Clinical Engineering · S2 Proof",
             "title_es": "Historia Clínica Blindada v2.0 — Demo Offline con Caso Sintético Cero PHI",
-            "title_en": "Historia Clínica Blindada v2.0 — Standalone Offline Zero-PHI Demo",
+            "title_en": "Shielded Clinical Record v2.0 — Standalone Offline Zero-PHI Demo",
             "summary_es": "Prototipo funcional autónomo en tres capas desacopladas de laboratorio local: normaliza analitos, verifica 6 exámenes mínimos ambulatorios, calcula deltas longitudinales, estadifica CKM 2026 / KDIGO / CKD-EPI (2009 y 2021) y bloquea en tiempo real cualquier dato identificable.",
             "summary_en": "Self-contained LIS-agnostic 3-layer clinical engine: harmonizes lab analytes, audits minimum chronic panel coverage, computes longitudinal deltas, runs CKM 2026 / KDIGO / CKD-EPI (2009 & 2021), and enforces live Anti-PHI blocking.",
             "bias_es": "Archivo descargable único autocontenido con carga automática de caso sintético ficticio; sin credenciales institucionales, sin servidores locales y sin exposición de carpetas internas.",
@@ -2121,6 +2122,7 @@
             "bars": [],
             "layerInspector": true,
             "citation": "Contrato Canónico v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Demo Sintético Cero PHI.",
+            "citation_en": "Canonical Contract v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Synthetic Zero-PHI Demo.",
             "links": [
                   {
                         "label_es": "Descargar Demo Offline (.html)",
@@ -2146,6 +2148,7 @@
             "bias_en": "Methodological protocol: PDC sensitivity across 30/60/90-day grace periods, propensity-score pre-specification (baseline eGFR, HbA1c, diuretics), and auditable unit standardization.",
             "bars": [],
             "citation": "Caso conceptual ilustrativo reestructurado del Dossier original B2B (29 oct 2026).",
+            "citation_en": "Illustrative conceptual case restructured from the original B2B Dossier (Oct 29, 2026).",
             "links": []
       }
 ];
@@ -2364,7 +2367,7 @@
         cv_3: "<strong>Archivo Retrospectivo 10 Años (200+ HCE):</strong> Revisión página por página y estructuración de cohorte en colaboración entre Universidad de Manizales e Instituto Nacional de Medicina Legal.",
         cv_4: "<strong>Investigación &amp; Ponencias:</strong> Pasantía internacional DELFIN (Universidad de Guadalajara, modelo murino de obesidad), semillero SiMeNutrO y fundador de Medical Genomics; Presidente de Investigación IMIG UM; 3 ponencias (DELFIN 2023, RREDSI 2023 y 2025); certificaciones ACLS/BLS AHA, Dengue OPS y SENA.",
         eth_eyebrow: "03B // FRONTERA ÉTICA Y PROTOCOLO OPERATIVO",
-        eth_title: "Alcance Regulatorio &amp; Onboarding en 4 Etapas",
+        eth_title: "Alcance Regulatorio & Onboarding en 4 Etapas",
         eth_1: "<strong>Sin rol de CRO ni centro investigador:</strong> no ejecuta monitoreo clínico presencial patrocinado ni radica expedientes regulatorios ante INVIMA, FDA o EMA.",
         eth_2: "<strong>Cero PHI fuera de convenio:</strong> toda curaduría bajo S2 opera únicamente con datos anonimizados o dentro de infraestructura institucional autorizada.",
         eth_3: "<strong>Estado real de certificaciones:</strong> formación ICH-GCP actualmente en curso; no se declara como certificación emitida hasta obtener el diploma oficial.",
@@ -2469,7 +2472,7 @@
         cv_3: "<strong>10-Year Retrospective Archive (200+ charts):</strong> Page-by-page clinical audit and cohort structuring in a University of Manizales &amp; National Institute of Legal Medicine study.",
         cv_4: "<strong>Research &amp; Presentations:</strong> International DELFIN internship (University of Guadalajara, murine obesity model), SiMeNutrO &amp; founder of Medical Genomics; IMIG UM Research Chair; 3 oral presentations (DELFIN 2023, RREDSI 2023 &amp; 2025); ACLS/BLS AHA, PAHO Dengue, and SENA certifications.",
         eth_eyebrow: "03B // REGULATORY BOUNDARIES & WORKFLOW",
-        eth_title: "Regulatory Scope &amp; 4-Stage B2B Onboarding",
+        eth_title: "Regulatory Scope & 4-Stage B2B Onboarding",
         eth_1: "<strong>Non-CRO &amp; non-investigational site scope:</strong> no sponsored on-site clinical trial monitoring and no regulatory dossier submissions to INVIMA, FDA, or EMA.",
         eth_2: "<strong>Zero PHI outside formal agreements:</strong> all S2 data curation runs strictly on de-identified records or inside authorized institutional infrastructure.",
         eth_3: "<strong>Accurate certification status:</strong> ICH-GCP training is currently in progress and is never presented as completed prior to official diploma issuance.",
@@ -3172,7 +3175,7 @@
           <p class="critique-body">${escHtml(bias)}</p>
         </div>
         ${linksHtml}
-        <p class="detail-citation">${escHtml(item.citation)}</p>
+        <p class="detail-citation">${escHtml(currentLang === 'en' ? (item.citation_en || item.citation) : item.citation)}</p>
       `;
     }
 
