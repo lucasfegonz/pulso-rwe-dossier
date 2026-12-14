@@ -1431,11 +1431,12 @@
       }
       .quote-card { position: static; }
       .mobile-back-btn { display: inline-flex; }
-      #deliv-detail { scroll-margin-top: 120px; }
+      #deliv-detail { scroll-margin-top: 180px; }
     }
     @media (max-width: 900px) {
       .desktop-nav { display: none; }
       .mobile-subnav { display: flex; }
+      section[id] { scroll-margin-top: 176px; }
     }
     @media (max-width: 640px) {
       .header-inner { padding: 10px 16px; }
@@ -2941,19 +2942,25 @@
       });
     }
 
+    function scrollElClearHeader(el) {
+      if (!el) return;
+      const hdr = document.querySelector('.site-header');
+      const hdrH = hdr ? hdr.getBoundingClientRect().height : 164;
+      const top = el.getBoundingClientRect().top + window.scrollY - (hdrH + 14);
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+
     function selectDeliv(id, fromTap) {
       activeDelivId = id;
       renderGalleryList();
       renderGalleryDetail();
       if (fromTap && window.innerWidth < 1024) {
-        const det = document.getElementById('deliv-detail');
-        if (det) det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollElClearHeader(document.getElementById('deliv-detail'));
       }
     }
 
     function scrollBackToIndex() {
-      const lst = document.getElementById('deliv-list');
-      if (lst) lst.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollElClearHeader(document.getElementById('deliv-list'));
     }
 
     function onListKeyDown(e) {
