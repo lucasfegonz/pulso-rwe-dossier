@@ -36,7 +36,9 @@ SUMMARY_PREFIX = "Resumen Semanal Automático — Pharma OS"
 
 
 def notion_request(method: str, path: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
-    tok = os.environ.get("NOTION_TOKEN", "").strip()
+    tok = os.environ.get("NOTION_TOKEN", "").strip().strip('"').strip("'")
+    if tok.lower().startswith("bearer "):
+        tok = tok[7:].strip()
     if not tok:
         raise RuntimeError("Missing NOTION_TOKEN environment variable.")
     headers = {
