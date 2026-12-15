@@ -358,7 +358,7 @@ def parse_page_for_portfolio(page: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def cmd_sync_portfolio(repo_root: Path) -> None:
+def build_portfolio_payload() -> dict[str, Any]:
     pages = query_all_db(
         EDITORIAL_DB_ID,
         {
@@ -381,7 +381,7 @@ def cmd_sync_portfolio(repo_root: Path) -> None:
     today_str = max([e.get("date", "2026-12-14") for e in catalog] + ["2026-12-14"])
     meta = {
         "updated_at": today_str,
-        "source": "Notion DB 2 + Pulso RWE (GitHub Actions)",
+        "source": "Notion DB 2 + Pulso RWE",
         "instagram_url": INSTAGRAM_PROFILE_URL,
     }
     payload = {"meta": meta, "deliverables": catalog}
@@ -390,11 +390,14 @@ def cmd_sync_portfolio(repo_root: Path) -> None:
     assert "canva.com" not in serialized.lower(), "Blocked: Canva URL leaked into catalog."
     assert "drive/folders" not in serialized.lower(), "Blocked: Drive folder link leaked into catalog."
 
-    json_path = repo_root / "pulso_rwe_deliverables.json"
-    html_path = repo_root / "index.html"
-    json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {
+        "meta": meta,
+        "deliverables": catalog,
+        "live_count": len(live_entries),
+    }
 
-    html_txt = html_path.read_text(encoding="utf-8")
+
+def inject_portfolio_html(html_txt: str, meta: dict[str, Any], catalog: list[dict[str, Any]]) -> str:
     marker_re = re.compile(r"/\* DELIVERABLES_DATA_START \*/[\s\S]*?/\* DELIVERABLES_DATA_END \*/")
     assert marker_re.search(html_txt), "Missing DELIVERABLES_DATA markers in index.html"
     injected = (
@@ -415,9 +418,24 @@ def cmd_sync_portfolio(repo_root: Path) -> None:
     finally:
         if os.path.exists(js_tmp):
             os.remove(js_tmp)
+    return updated_html
 
+
+def cmd_sync_portfolio(repo_root: Path) -> None:
+    res = build_portfolio_payload()
+    meta = res["meta"]
+    catalog = res["deliverables"]
+    live_count = res["live_count"]
+    payload = {"meta": meta, "deliverables": catalog}
+
+    json_path = repo_root / "pulso_rwe_deliverables.json"
+    html_path = repo_root / "index.html"
+    json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    html_txt = html_path.read_text(encoding="utf-8")
+    updated_html = inject_portfolio_html(html_txt, meta, catalog)
     html_path.write_text(updated_html, encoding="utf-8")
-    print(f"OK sync-portfolio: {len(catalog)} entregables ({len(live_entries)} vivos de Notion).")
+    print(f"OK sync-portfolio: {len(catalog)} entregables ({live_count} vivos de Notion).")
 
 
 def cmd_weekly_summary() -> None:
@@ -444,7 +462,7 @@ def cmd_weekly_summary() -> None:
         if prio and estado != "Hecho":
             st["prio_sem"] += 1
 
-    # 2. Editorial + Banco de Temas
+    # 2. Editorial + Banco de Temas (solo activos)
     ed_counts: dict[str, int] = {}
     for row in editorial:
         est = get_page_prop_text(row.get("properties", {}).get("Estado_Aprobacion", {})) or "Borrador"
@@ -453,20 +471,25 @@ def cmd_weekly_summary() -> None:
     tema_counts: dict[str, int] = {}
     for row in temas:
         est = get_page_prop_text(row.get("properties", {}).get("Estado", {})) or "Idea"
+        if est == "Descartado":
+            continue
         tema_counts[est] = tema_counts.get(est, 0) + 1
 
-    # 3. CRM
+    # 3. CRM (bruto y ponderado en oportunidades activas)
     crm_pipes: dict[str, dict[str, Any]] = {}
     for row in crm:
         p = row.get("properties", {})
         pipe = get_page_prop_text(p.get("Pipeline", {})) or "General"
         etapa = get_page_prop_text(p.get("Etapa", {})) or "Identificado"
         val = p.get("Valor_Estimado_USD", {}).get("number") or 0
-        cp = crm_pipes.setdefault(pipe, {"n": 0, "usd": 0.0, "activas": 0})
+        prob = p.get("Probabilidad_Pct", {}).get("number")
+        cp = crm_pipes.setdefault(pipe, {"n": 0, "usd": 0.0, "usd_pond": 0.0, "activas": 0})
         cp["n"] += 1
-        cp["usd"] += float(val)
         if etapa not in {"Descartado", "Ganado / Oferta"}:
             cp["activas"] += 1
+            fval = float(val)
+            cp["usd"] += fval
+            cp["usd_pond"] += fval * (float(prob) if prob is not None else 0.0)
 
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines = [f"{SUMMARY_PREFIX} (Actualizado: {now_str})"]
@@ -478,10 +501,17 @@ def cmd_weekly_summary() -> None:
         )
 
     ed_str = ", ".join(f"{k}:{v}" for k, v in sorted(ed_counts.items())) or "sin lotes"
-    tm_str = ", ".join(f"{k}:{v}" for k, v in sorted(tema_counts.items())) or "sin temas"
-    lines.append(f"• Pipeline Editorial (DB2): {ed_str} | Banco de Temas: {tm_str}")
+    tm_str = ", ".join(f"{k}:{v}" for k, v in sorted(tema_counts.items())) or "sin temas activos"
+    lines.append(f"• Pipeline Editorial (DB2): {ed_str} | Banco de Temas activos: {tm_str}")
 
-    crm_parts = [f"{k} ({v['activas']} activas, ${int(v['usd'])} USD)" for k, v in sorted(crm_pipes.items())]
+    crm_parts: list[str] = []
+    for k, v in sorted(crm_pipes.items()):
+        if v["usd"] == 0:
+            crm_parts.append(f"{k} ({v['activas']} activas)")
+        else:
+            crm_parts.append(
+                f"{k} ({v['activas']} activas · ${int(round(v['usd']))} USD bruto / ${int(round(v['usd_pond']))} USD pond.)"
+            )
     lines.append("• CRM (DB3): " + (" · ".join(crm_parts) or "sin registros"))
 
     summary_text = "\n".join(lines)[:1950]

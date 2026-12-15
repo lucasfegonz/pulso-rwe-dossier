@@ -6,12 +6,23 @@ on:
     - cron: "0 11 * * *"
   workflow_dispatch:
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
   sync-portfolio:
     runs-on: ubuntu-latest
+    outputs:
+      updated: ${{ steps.commit.outputs.updated }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,13 +43,47 @@ jobs:
         run: python3 .github/scripts/notion_sync.py sync-portfolio
 
       - name: Commit and push if updated
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git diff --quiet index.html pulso_rwe_deliverables.json; then
             echo "No portfolio changes detected."
+            echo "updated=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git add index.html pulso_rwe_deliverables.json
           git commit -m "chore(sync): daily Notion DB2 portfolio update"
           git push
+          echo "updated=true" >> "$GITHUB_OUTPUT"
+
+  deploy-pages:
+    needs: sync-portfolio
+    if: needs.sync-portfolio.outputs.updated == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Stage and audit public site
+        run: |
+          mkdir -p _site
+          cp index.html pulso_rwe_deliverables.json _site/
+          ! grep -qiE "canva\.com|drive/folders" _site/index.html _site/pulso_rwe_deliverables.json
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
