@@ -1,15 +1,21 @@
-name: Publicar en GitHub Pages
+name: Deploy Pulso RWE Pages
 
 on:
   push:
-    branches:
-      - main # Cambia 'main' si tu rama principal se llama distinto
-  workflow_dispatch: # Permite lanzarlo manualmente desde la pestaña Actions
+    branches: ["main"]
+    paths:
+      - "index.html"
+      - "pulso_rwe_deliverables.json"
+      - ".github/workflows/pages.yaml"
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
 permissions:
-  contents: read   # Leer el código del repo
-  pages: write     # Permiso para desplegar en GitHub Pages
-  id-token: write  # Necesario para la autenticación OIDC de GitHub Pages
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: "pages"
@@ -17,31 +23,28 @@ concurrency:
 
 jobs:
   deploy:
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - name: Descargar código
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Si tu proyecto requiere instalar dependencias y compilar, hazlo aquí.
-      # Ejemplo:
-      # - name: Instalar y compilar
-      #   run: |
-      #     npm ci
-      #     npm run build
-
-      - name: Preparar carpeta de salida
+      - name: Stage and audit public site
         run: |
-          mkdir -p dist
-          echo "<h1>Sitio desplegado</h1>" > dist/index.html
+          mkdir -p _site
+          cp index.html pulso_rwe_deliverables.json _site/
+          ! grep -qiE "canva\.com|drive/folders" _site/index.html _site/pulso_rwe_deliverables.json
 
-      - name: Subir artefacto de Pages
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
 
-      - name: Desplegar a GitHub Pages
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
