@@ -1,0 +1,47 @@
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches:
+      - main # Cambia 'main' si tu rama principal se llama distinto
+  workflow_dispatch: # Permite lanzarlo manualmente desde la pestaña Actions
+
+permissions:
+  contents: read   # Leer el código del repo
+  pages: write     # Permiso para desplegar en GitHub Pages
+  id-token: write  # Necesario para la autenticación OIDC de GitHub Pages
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      # Si tu proyecto requiere instalar dependencias y compilar, hazlo aquí.
+      # Ejemplo:
+      # - name: Instalar y compilar
+      #   run: |
+      #     npm ci
+      #     npm run build
+
+      - name: Preparar carpeta de salida
+        run: |
+          mkdir -p dist
+          echo "<h1>Sitio desplegado</h1>" > dist/index.html
+
+      - name: Subir artefacto de Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Desplegar a GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
