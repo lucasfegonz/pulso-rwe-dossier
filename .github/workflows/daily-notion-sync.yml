@@ -1,0 +1,44 @@
+name: Daily Notion -> Portfolio Sync
+
+on:
+  schedule:
+    # 06:00 AM COT (11:00 UTC) daily
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-portfolio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync deliverables from Notion DB2
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python3 .github/scripts/notion_sync.py sync-portfolio
+
+      - name: Commit and push if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet index.html pulso_rwe_deliverables.json; then
+            echo "No portfolio changes detected."
+            exit 0
+          fi
+          git add index.html pulso_rwe_deliverables.json
+          git commit -m "chore(sync): daily Notion DB2 portfolio update"
+          git push
