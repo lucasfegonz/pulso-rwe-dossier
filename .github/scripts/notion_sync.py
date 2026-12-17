@@ -220,20 +220,20 @@ def _static_tail_entries() -> list[dict[str, Any]]:
         {
             "id": "BLINDADA-V2",
             "category": "ingenieria",
-            "code": "CERO-PHI v2.0",
+            "code": "DEMO-SINT v2.0",
             "date": "2026-12-14",
-            "badge_es": "Ingeniería Clínica Portable · Respaldo S2",
-            "badge_en": "Portable Clinical Engineering · S2 Proof",
-            "title_es": "Historia Clínica Blindada v2.0 — Demo Offline con Caso Sintético Cero PHI",
-            "title_en": "Shielded Clinical Record v2.0 — Standalone Offline Zero-PHI Demo",
-            "summary_es": "Prototipo funcional autónomo en tres capas desacopladas de laboratorio local: normaliza analitos, verifica 6 exámenes mínimos ambulatorios, calcula deltas longitudinales, estadifica CKM 2026 / KDIGO / CKD-EPI (2009 y 2021) y bloquea en tiempo real cualquier dato identificable.",
-            "summary_en": "Self-contained LIS-agnostic 3-layer clinical engine: harmonizes lab analytes, audits minimum chronic panel coverage, computes longitudinal deltas, runs CKM 2026 / KDIGO / CKD-EPI (2009 & 2021), and enforces live Anti-PHI blocking.",
-            "bias_es": "Archivo descargable único autocontenido con carga automática de caso sintético ficticio; sin credenciales institucionales, sin servidores locales y sin exposición de carpetas internas.",
-            "bias_en": "Single standalone downloadable HTML file pre-loaded with synthetic non-PHI demo data; zero institutional credentials, zero server setup, and no internal folder access.",
+            "badge_es": "Arquitectura Clínica · Demo con Caso Sintético",
+            "badge_en": "Clinical Architecture · Synthetic Case Demo",
+            "title_es": "Historia Clínica Blindada v2.0 — Demo Offline con Caso Sintético",
+            "title_en": "Shielded Clinical Record v2.0 — Standalone Offline Synthetic Demo",
+            "summary_es": "Prototipo funcional en tres capas desacopladas de laboratorio local: normaliza analitos, verifica 6 exámenes mínimos ambulatorios, calcula deltas longitudinales, estadifica CKM 2026 / KDIGO / CKD-EPI (2009 y 2021) e incluye un filtro demostrativo que bloquea campos identificables en exportación local (orientado a minimización de datos bajo Ley 1581; [PENDIENTE: revisión jurídica]).",
+            "summary_en": "Self-contained LIS-agnostic 3-layer prototype: harmonizes lab analytes, audits minimum chronic panel coverage, computes longitudinal deltas, runs CKM 2026 / KDIGO / CKD-EPI (2009 & 2021), and includes a local identifier-blocking filter on synthetic data (aligned with data minimization; [PENDING: legal review]).",
+            "bias_es": "Archivo descargable autocontenido precargado con un caso ficticio sintético; sin credenciales institucionales, sin servidores locales y sin afirmación de certificación legal verificada.",
+            "bias_en": "Standalone downloadable HTML file pre-loaded with a synthetic fictitious case; no institutional credentials, no local server setup, and no claim of verified legal certification.",
             "bars": [],
             "layerInspector": True,
-            "citation": "Contrato Canónico v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Demo Sintético Cero PHI.",
-            "citation_en": "Canonical Contract v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Synthetic Zero-PHI Demo.",
+            "citation": "Contrato Canónico v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Demo con caso sintético.",
+            "citation_en": "Canonical Contract v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Synthetic case demo.",
             "links": [
                 {"label_es": "Descargar Demo Offline (.html)", "label_en": "Download Offline Demo (.html)", "url": f"https://drive.google.com/uc?export=download&id={DEMO_BLINDADA_DRIVE_ID}", "primary": True}
             ],
@@ -253,8 +253,8 @@ def _static_tail_entries() -> list[dict[str, Any]]:
             "bias_es": "Intervención metodológica aplicada: sensibilidad de PDC en ventanas de 30 / 60 / 90 días, pre-especificación de puntaje de propensión (TFG basal, HbA1c, diuréticos) y normalización auditable de unidades de laboratorio.",
             "bias_en": "Methodological protocol: PDC sensitivity across 30/60/90-day grace periods, propensity-score pre-specification (baseline eGFR, HbA1c, diuretics), and auditable unit standardization.",
             "bars": [],
-            "citation": "Caso conceptual ilustrativo reestructurado del Dossier original B2B (29 oct 2026).",
-            "citation_en": "Illustrative conceptual case restructured from the original B2B Dossier (Oct 29, 2026).",
+            "citation": "Escenario metodológico conceptual con datos hipotéticos (sin datos de pacientes).",
+            "citation_en": "Conceptual methodological scenario using hypothetical data (no patient data).",
             "links": [],
         },
     ]
@@ -378,10 +378,10 @@ def build_portfolio_payload() -> dict[str, Any]:
         if static_item["id"] not in seen_ids:
             catalog.append(static_item)
 
-    today_str = max([e.get("date", "2026-12-14") for e in catalog] + ["2026-12-14"])
+    today_str = max([e.get("date", "2026-12-17") for e in catalog] + ["2026-12-17"])
     meta = {
         "updated_at": today_str,
-        "source": "Notion DB 2 + Pulso RWE",
+        "source": "Pulso RWE · Archivo público verificable",
         "instagram_url": INSTAGRAM_PROFILE_URL,
     }
     payload = {"meta": meta, "deliverables": catalog}
@@ -389,6 +389,8 @@ def build_portfolio_payload() -> dict[str, Any]:
     serialized = json.dumps(payload, ensure_ascii=False)
     assert "canva.com" not in serialized.lower(), "Blocked: Canva URL leaked into catalog."
     assert "drive/folders" not in serialized.lower(), "Blocked: Drive folder link leaked into catalog."
+    assert "00_ground_truth" not in serialized.lower(), "Blocked: internal filename leaked into catalog."
+    assert "notion db" not in serialized.lower(), "Blocked: internal Notion DB reference leaked into catalog."
 
     return {
         "meta": meta,

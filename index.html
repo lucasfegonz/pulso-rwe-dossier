@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pulso RWE — Dossier Técnico y Portafolio B2B (2026)</title>
-  <meta name="description" content="Evidencia en vida real (RWE), auditoría clínica de cohortes con privacidad Cero PHI y redacción médica B2B para Medical Affairs, HEOR y CROs. Dr. Lucas Felipe González García, MD." />
+  <title>Pulso RWE — Evidencia Cardiometabólica y Dossier B2B (2026)</title>
+  <meta name="description" content="Médico que convierte evidencia cardiometabólica en decisiones para equipos médicos en LATAM: agencias de comunicación médica, startups de salud, grupos de investigación y equipos médicos regionales. Síntesis crítica, diseño de criterios y variables, y contenido científico." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2311222B'/%3E%3Crect x='2' y='2' width='4' height='28' rx='1' fill='%230F6E68'/%3E%3Ctext x='9' y='21' font-family='monospace' font-size='13' font-weight='700' fill='%23F7F5F0'%3EPR%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1421,6 +1421,238 @@
       gap: 10px;
     }
 
+    /* Editorial Additions: Pending Markers, TRM Bar, Pilot Banner, Addon Divider, Samples & Legal Box */
+    .pending-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      margin-left: 3px;
+      border-radius: 3px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      vertical-align: baseline;
+      line-height: 1.4;
+    }
+    .trm-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+    }
+    .trm-readout {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+    .trm-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .trm-input {
+      width: 104px;
+      padding: 4px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      background: var(--bg-canvas);
+    }
+    .pilot-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px 24px;
+    }
+    .pilot-copy {
+      flex: 1 1 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pilot-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pilot-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .pilot-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+    .pilot-meta-list strong { color: var(--ink-primary); }
+    .pilot-side {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .pilot-price {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .ledger-group-head {
+      padding: 9px 18px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+    .addon-divider {
+      padding: 10px 18px;
+      background: var(--warn-bg);
+      border-top: 1px solid var(--warn-border);
+      border-bottom: 1px solid var(--warn-border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--warn-ink);
+    }
+    .srv-cond-note {
+      margin-top: 6px;
+      padding: 8px 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      color: var(--warn-ink);
+      line-height: 1.45;
+    }
+    .samples-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .sample-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .sample-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sample-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-top: 4px;
+    }
+    .sample-sub {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+    .sample-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .sample-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 620px;
+    }
+    .sample-table th {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .sample-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-secondary);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .sample-table tr:last-child td { border-bottom: 0; }
+    .sample-table td strong { color: var(--ink-primary); }
+    .sample-sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 6px;
+    }
+    .legal-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 3px solid var(--warn-ink);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-primary);
+      line-height: 1.55;
+    }
+    .legal-box-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--warn-ink);
+    }
+
     /* Responsive Breakpoints */
     @media (max-width: 1024px) {
       .hero-grid,
@@ -1449,13 +1681,14 @@
         align-items: center;
       }
       .srv-price-box { text-align: right; min-width: 0; }
+      .pilot-side { width: 100%; align-items: flex-start; }
       .bias-cols { grid-template-columns: 1fr; }
       .kpi-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .kpi-band-cell:nth-child(2) { border-right: 0; }
       .kpi-band-cell:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
       .stepper-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .spec-row { grid-template-columns: 1fr; gap: 2px; }
-      .deliv-detail { padding: 16px; }
+      .deliv-detail, .sample-card { padding: 16px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1464,8 +1697,11 @@
     @media print {
       .no-print { display: none !important; }
       .site-header { position: static; }
-      .page-shell { padding: 0; }
+      .page-shell { padding: 0; gap: 24px; }
       .quote-card { position: static; }
+      .sample-card, .panel-card, .pilot-banner, .spec-card { break-inside: avoid; }
+      .sample-table-wrap { overflow: visible; }
+      .sample-table { min-width: 0; font-size: 11px; }
       body { background: #FFFFFF; }
     }
   </style>
@@ -1479,15 +1715,16 @@
         <span class="brand-bar" aria-hidden="true"></span>
         <div style="min-width:0;">
           <p class="brand-title" data-i18n="brand_kicker">PULSO RWE // DOSSIER TÉCNICO B2B · REV. 2026</p>
-          <p class="brand-sub" data-i18n="header_sub">Lucas Felipe González García, MD · Manizales, Colombia · Operación remota LATAM / Global</p>
+          <p class="brand-sub" data-i18n="header_sub">Lucas Felipe González García, MD · Manizales, Colombia · Operación remota LATAM</p>
         </div>
       </div>
 
       <div class="header-controls no-print">
         <nav class="desktop-nav" aria-label="Navegación principal">
           <a href="#servicios" class="nav-link" data-section="servicios" data-i18n="nav_srv">01 Servicios</a>
-          <a href="#entregables" class="nav-link" data-section="entregables" data-i18n="nav_del">02 Entregables</a>
-          <a href="#respaldo" class="nav-link" data-section="respaldo" data-i18n="nav_cv">03 Respaldo</a>
+          <a href="#muestras" class="nav-link" data-section="muestras" data-i18n="nav_smp">02 Muestras</a>
+          <a href="#entregables" class="nav-link" data-section="entregables" data-i18n="nav_del">03 Archivo</a>
+          <a href="#respaldo" class="nav-link" data-section="respaldo" data-i18n="nav_cv">04 Respaldo</a>
         </nav>
 
         <div class="seg-group" role="group" aria-label="Idioma">
@@ -1509,8 +1746,9 @@
 
     <nav class="mobile-subnav no-print" aria-label="Navegación rápida">
       <a href="#servicios" class="nav-link" data-section="servicios" data-i18n="nav_srv">01 Servicios</a>
-      <a href="#entregables" class="nav-link" data-section="entregables" data-i18n="nav_del">02 Entregables</a>
-      <a href="#respaldo" class="nav-link" data-section="respaldo" data-i18n="nav_cv">03 Respaldo</a>
+      <a href="#muestras" class="nav-link" data-section="muestras" data-i18n="nav_smp">02 Muestras</a>
+      <a href="#entregables" class="nav-link" data-section="entregables" data-i18n="nav_del">03 Archivo</a>
+      <a href="#respaldo" class="nav-link" data-section="respaldo" data-i18n="nav_cv">04 Respaldo</a>
     </nav>
 
     <div class="read-progress-track no-print" aria-hidden="true">
@@ -1523,18 +1761,19 @@
     <!-- ASYMMETRIC OPENING (7 COLS) + CLINICAL SPEC LEDGER (5 COLS) -->
     <section class="hero-grid">
       <div class="hero-col-left">
-        <p class="eyebrow" data-i18n="hero_kicker">PRÁCTICA MÉDICA AMBULATORIA · EVIDENCIA EN VIDA REAL · MEDICAL WRITING B2B</p>
-        <h1 class="hero-title" data-i18n="hero_title">Evidencia en vida real (RWE), auditoría clínica de cohortes y documentación médica B2B</h1>
-        <p class="hero-desc" data-i18n="hero_desc">Puente médico directo entre la consulta externa cardiometabólica y los requerimientos metodológicos de Medical Affairs, agencias HEOR/MedComms, CROs y equipos de salud digital. Cada entrega parte de criterio clínico en primera línea, evaluación explícita de sesgos observacionales y cumplimiento estricto de privacidad Cero PHI.</p>
+        <p class="eyebrow" data-i18n="hero_kicker">EVIDENCIA CARDIOMETABÓLICA · CRITERIO MÉDICO · LATAM</p>
+        <h1 class="hero-title" data-i18n="hero_title">Médico que convierte evidencia cardiometabólica en decisiones para equipos médicos en LATAM</h1>
+        <p class="hero-desc" data-i18n="hero_desc">Consultoría médica técnica dirigida a agencias de comunicación médica, startups de salud, grupos de investigación y equipos médicos regionales. Combina experiencia clínica ambulatoria en riesgo cardiometabólico, lectura crítica de sesgos en publicaciones y registros, diseño de variables y manejo prudente de información sujeto a revisión jurídica.</p>
 
         <!-- Interactive Buyer Profile Lens -->
         <div class="lens-box no-print">
           <div class="lens-header">
-            <span class="lens-label" data-i18n="lens_kicker">Enfoque por perfil</span>
+            <span class="lens-label" data-i18n="lens_kicker">Público principal</span>
             <div class="lens-tabs" role="tablist" aria-label="Perfil comprador">
-              <button type="button" role="tab" id="lens-btn-ma" class="lens-tab is-active" onclick="selectLens('ma')" data-i18n="lens_ma_btn">Medical Affairs</button>
-              <button type="button" role="tab" id="lens-btn-heor" class="lens-tab" onclick="selectLens('heor')" data-i18n="lens_heor_btn">HEOR / MedComms</button>
-              <button type="button" role="tab" id="lens-btn-health" class="lens-tab" onclick="selectLens('health')" data-i18n="lens_health_btn">Salud Digital / CRO</button>
+              <button type="button" role="tab" id="lens-btn-medcomms" class="lens-tab is-active" onclick="selectLens('medcomms')" data-i18n="lens_medcomms_btn">Agencias MedComms</button>
+              <button type="button" role="tab" id="lens-btn-startups" class="lens-tab" onclick="selectLens('startups')" data-i18n="lens_startups_btn">Startups de salud</button>
+              <button type="button" role="tab" id="lens-btn-research" class="lens-tab" onclick="selectLens('research')" data-i18n="lens_research_btn">Grupos de investigación</button>
+              <button type="button" role="tab" id="lens-btn-regional" class="lens-tab" onclick="selectLens('regional')" data-i18n="lens_regional_btn">Equipos regionales</button>
             </div>
           </div>
           <div class="lens-body">
@@ -1555,15 +1794,15 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span data-i18n="cta_pdf">Descargar Dossier PDF (2026)</span>
           </a>
-          <a href="#servicios" class="btn btn-secondary" data-i18n="cta_quote">Configurar solicitud de alcance</a>
+          <a href="#servicios" class="btn btn-secondary" data-i18n="cta_quote">Configurar cotización y alcance</a>
         </div>
       </div>
 
       <!-- Verified Clinical Fact Sheet Ledger -->
       <aside class="spec-card">
         <div class="spec-card-bar">
-          <h2 class="spec-card-title" data-i18n="spec_title">Ficha Técnica Verificada</h2>
-          <span class="spec-phi-badge" data-i18n="spec_badge">CERO PHI</span>
+          <h2 class="spec-card-title" data-i18n="spec_title">Ficha Técnica y Límites Visibles</h2>
+          <span class="spec-phi-badge" data-i18n="spec_badge">NO ES CRO · ICH-GCP EN CURSO</span>
         </div>
         <dl class="spec-dl">
           <div class="spec-row">
@@ -1572,41 +1811,41 @@
           </div>
           <div class="spec-row">
             <dt class="spec-dt" data-i18n="spec_2k">Grado</dt>
-            <dd class="spec-dd" data-i18n="spec_2v">Médico General, U. de Manizales (Excelencia 2023-1/2, 2024-1)</dd>
+            <dd class="spec-dd" data-i18n="spec_2v">Médico General, Universidad de Manizales <span class="pending-tag">[PENDIENTE: autorización escrita]</span> (Excelencia 2023-1/2, 2024-1)</dd>
           </div>
           <div class="spec-row">
             <dt class="spec-dt" data-i18n="spec_3k">Ejercicio actual</dt>
-            <dd class="spec-dd" data-i18n="spec_3v">Médico General SSO · Líder RCV (Nueva EPS) y TB</dd>
+            <dd class="spec-dd" data-i18n="spec_3v">Médico General SSO · Programas RCV (Nueva EPS <span class="pending-tag">[PENDIENTE: autorización escrita]</span>) y TB</dd>
           </div>
           <div class="spec-row">
-            <dt class="spec-dt" data-i18n="spec_4k">Tamizaje HCE</dt>
-            <dd class="spec-dd tabular" data-i18n="spec_4v">600+ historias (400+ SES–HUC + 200+ archivo 10 años)</dd>
+            <dt class="spec-dt" data-i18n="spec_4k">Tamizaje hospitalario</dt>
+            <dd class="spec-dd tabular" data-i18n="spec_4v">400+ historias revisadas para elegibilidad (~300 elegibles; manuscrito en revisión, no publicado) — SES–HUC <span class="pending-tag">[PENDIENTE: autorización escrita]</span></dd>
           </div>
           <div class="spec-row">
-            <dt class="spec-dt" data-i18n="spec_5k">Investigación</dt>
-            <dd class="spec-dd" data-i18n="spec_5v">DELFIN (U. Guadalajara), SiMeNutrO, Medical Genomics, 3 ponencias</dd>
+            <dt class="spec-dt" data-i18n="spec_5k">Archivo retrospectivo</dt>
+            <dd class="spec-dd tabular" data-i18n="spec_5v">200+ historias en archivo de 10 años (base interna, no publicada) — U. de Manizales <span class="pending-tag">[PENDIENTE: autorización escrita]</span> y Medicina Legal <span class="pending-tag">[PENDIENTE: autorización escrita]</span></dd>
           </div>
           <div class="spec-row">
-            <dt class="spec-dt" data-i18n="spec_6k">Idiomas / Canales</dt>
-            <dd class="spec-dd" data-i18n="spec_6v">Español nativo · Inglés B2 · LinkedIn, X, Instagram</dd>
+            <dt class="spec-dt" data-i18n="spec_6k">Investigación y límites</dt>
+            <dd class="spec-dd" data-i18n="spec_6v">DELFIN (U. de Guadalajara <span class="pending-tag">[PENDIENTE: autorización escrita]</span>), SiMeNutrO, Medical Genomics, 3 ponencias · Inglés B2 · No es CRO · ICH-GCP en curso</dd>
           </div>
         </dl>
         <div class="spec-kpis">
           <div class="kpi-cell">
-            <p class="kpi-val tabular">600+</p>
-            <p class="kpi-lbl" data-i18n="kpi_hce">Historias clínicas tamizadas</p>
-          </div>
-          <div class="kpi-cell">
-            <p class="kpi-val tabular">~300</p>
-            <p class="kpi-lbl" data-i18n="kpi_elig">Elegibles en cohorte SES–HUC</p>
+            <p class="kpi-val tabular">400+</p>
+            <p class="kpi-lbl" data-i18n="kpi_hosp">Tamizaje hospitalario (no publicado)</p>
           </div>
           <div class="kpi-cell">
             <p class="kpi-val tabular">200+</p>
-            <p class="kpi-lbl" data-i18n="kpi_arch">Archivo retrospectivo 10 años</p>
+            <p class="kpi-lbl" data-i18n="kpi_arch">Archivo retrospectivo 10 años (no publicado)</p>
           </div>
           <div class="kpi-cell">
-            <p class="kpi-val tabular">0 PHI</p>
-            <p class="kpi-lbl" data-i18n="kpi_phi">Protocolo documental estricto</p>
+            <p class="kpi-val tabular">3</p>
+            <p class="kpi-lbl" data-i18n="kpi_pon">Ponencias académicas verificables</p>
+          </div>
+          <div class="kpi-cell">
+            <p class="kpi-val tabular" data-i18n="kpi_gcp_val">En curso</p>
+            <p class="kpi-lbl" data-i18n="kpi_gcp">Formación ICH-GCP (no certificada)</p>
           </div>
         </div>
       </aside>
@@ -1616,24 +1855,91 @@
     <section id="servicios" class="sec-stack">
       <div class="sec-head">
         <div>
-          <p class="eyebrow" data-i18n="srv_eyebrow">01 // CATÁLOGO MODULAR &amp; COTIZADOR DIRECTO</p>
-          <h2 class="sec-title" data-i18n="srv_title">Servicios RWE, Tarifas Exactas (TRM ~$4.300) y Solicitud por Email</h2>
+          <p class="eyebrow" data-i18n="srv_eyebrow">01 // OFERTA MODULAR &amp; COTIZADOR DIRECTO</p>
+          <h2 class="sec-title" data-i18n="srv_title">Servicios, Tarifas de Referencia en USD y Cotizador</h2>
         </div>
-        <p class="sec-note" data-i18n="srv_terms">Proyectos cerrados: 50% al inicio / 50% contra entrega · Retainers: pago anticipado</p>
+        <p class="sec-note" data-i18n="srv_terms">Tarifas de referencia en USD · COP calculado con la TRM del día de la cotización · Proyectos cerrados: 50% inicio / 50% entrega</p>
+      </div>
+
+      <!-- Daily TRM Reference Strip (Visible on Screen & Print) -->
+      <div class="trm-bar">
+        <p id="trm-readout" class="trm-readout tabular"></p>
+        <div class="trm-controls no-print">
+          <label for="trm-input" data-i18n="trm_input_lbl">TRM (COP/USD):</label>
+          <input id="trm-input" type="number" step="0.01" min="1000" max="15000" value="3476.11" oninput="onTrmInput()" class="trm-input tabular" />
+          <button type="button" onclick="resetOfficialTrm()" class="btn btn-secondary btn-sm" data-i18n="trm_reset_btn">Restaurar TRM SFC</button>
+        </div>
+      </div>
+
+      <!-- Pilot Offer Highlight: USD 300 -->
+      <div class="pilot-banner">
+        <div class="pilot-copy">
+          <div class="pilot-title-row">
+            <span class="srv-code">PILOTO P0</span>
+            <h3 class="pilot-title" data-i18n="pilot_banner_title">Oferta Piloto de Entrada — Validación Metodológica Acotada</h3>
+          </div>
+          <div class="pilot-meta-list">
+            <p data-i18n="pilot_scope"><strong>Alcance:</strong> 1 entregable acotado elaborado únicamente con fuentes públicas o borradores sin datos de pacientes: (a) mini-síntesis crítica de 1 pregunta cardiometabólica con 3–5 referencias verificables (PMID/NCT), tabla comparativa y matriz de sesgos (2–3 páginas, ES o EN), o (b) revisión de 1 borrador de criterios I/E y hasta 15 variables clínicas propuestas.</p>
+            <p data-i18n="pilot_eta"><strong>Plazo de referencia:</strong> 3–4 días hábiles desde confirmación del alcance.</p>
+            <p data-i18n="pilot_excl"><strong>Exclusiones explícitas:</strong> no incluye extracción ni acceso a historias clínicas, no incluye datos personales de pacientes, no incluye análisis bioestadístico primario ni ejecución de código sobre bases reales, y no cubre actividades de CRO, comité de ética ni radicación regulatoria (INVIMA/FDA/EMA).</p>
+          </div>
+        </div>
+        <div class="pilot-side">
+          <div style="text-align:right;">
+            <p class="pilot-price tabular price-tag" data-usd="300">$300 USD</p>
+            <p class="srv-unit" data-i18n="unit_ref">Tarifa de referencia</p>
+          </div>
+          <button type="button" class="btn btn-accent btn-sm no-print" onclick="applyPreset('pilot300')" data-i18n="pilot_cta">Seleccionar piloto en cotizador →</button>
+        </div>
       </div>
 
       <!-- Quick Scenario Presets -->
       <div class="preset-strip no-print">
         <span class="preset-lbl" data-i18n="presets_lbl">Escenarios rápidos:</span>
-        <button type="button" id="preset-pilot" class="preset-btn" onclick="applyPreset('pilot')" data-preset="pilot"></button>
+        <button type="button" id="preset-pilot300" class="preset-btn" onclick="applyPreset('pilot300')" data-preset="pilot300"></button>
         <button type="button" id="preset-dossier" class="preset-btn is-active" onclick="applyPreset('dossier')" data-preset="dossier"></button>
-        <button type="button" id="preset-combo" class="preset-btn" onclick="applyPreset('combo')" data-preset="combo"></button>
+        <button type="button" id="preset-design" class="preset-btn" onclick="applyPreset('design')" data-preset="design"></button>
+        <button type="button" id="preset-content" class="preset-btn" onclick="applyPreset('content')" data-preset="content"></button>
         <button type="button" id="preset-retainer" class="preset-btn" onclick="applyPreset('retainer')" data-preset="retainer"></button>
+        <button type="button" id="preset-combo" class="preset-btn" onclick="applyPreset('combo')" data-preset="combo"></button>
       </div>
 
       <div class="services-grid">
         <!-- Left: Modular Service Ledger -->
         <div class="service-ledger">
+
+          <div class="ledger-group-head" data-i18n="grp_pilot">Oferta piloto de entrada (solo fuentes públicas / sin datos de pacientes)</div>
+
+          <!-- P0: Pilot USD 300 -->
+          <div class="srv-item" data-srv-row="P0">
+            <div class="srv-top">
+              <label class="srv-check-wrap">
+                <input type="checkbox" class="srv-check" data-code="P0" data-usd="300" onchange="recalcBudget()" />
+                <span class="custom-cb" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div class="srv-main">
+                  <div class="srv-title-row">
+                    <span class="srv-code">P0</span>
+                    <span class="srv-name" data-i18n="p0_name">Piloto Acotado (Mini-Síntesis Pública o Revisión I/E)</span>
+                  </div>
+                  <p class="srv-desc" data-i18n="p0_desc">1 pregunta cardiometabólica con 3–5 citas PMID/NCT y sesgos, o revisión de 1 matriz I/E (hasta 15 variables). Plazo: 3–4 días hábiles. Excluye HCE, datos personales, bioestadística primaria y funciones de CRO.</p>
+                </div>
+              </label>
+              <div class="srv-right">
+                <div class="srv-price-box">
+                  <p class="srv-price tabular price-tag" data-usd="300">$300 USD</p>
+                  <p class="srv-unit" data-i18n="unit_ref">Tarifa de referencia</p>
+                </div>
+              </div>
+            </div>
+            <div class="srv-scope-row no-print">
+              <button type="button" class="scope-toggle-btn" onclick="toggleScopeDetail('P0')" aria-expanded="false" id="btn-scope-P0" data-i18n="scope_toggle">Ver alcance y exclusiones</button>
+              <div class="scope-drawer" id="scope-P0"></div>
+            </div>
+          </div>
+
+          <div class="ledger-group-head" data-i18n="grp_main">Tres ofertas principales (tarifas de referencia en USD)</div>
 
           <!-- S1 -->
           <div class="srv-item is-selected" data-srv-row="S1">
@@ -1646,15 +1952,15 @@
                 <div class="srv-main">
                   <div class="srv-title-row">
                     <span class="srv-code">S1</span>
-                    <span class="srv-name" data-i18n="s1_name">Dossier RWE — Radar y Síntesis Crítica de Evidencia</span>
+                    <span class="srv-name" data-i18n="s1_name">Síntesis Crítica de Evidencia</span>
                   </div>
-                  <p class="srv-desc" data-i18n="s1_desc">Búsqueda sistemática en PubMed, ClinicalTrials.gov y guías clínicas (KDIGO, AHA, ESC, ICH M14); matriz de sesgos observacionales y validez externa. Plazo: 5–7 días hábiles.</p>
+                  <p class="srv-desc" data-i18n="s1_desc">Búsqueda estructurada en PubMed, ClinicalTrials.gov y guías clínicas (KDIGO, AHA, ESC, ICH M14); matriz de sesgos observacionales y validez externa en LATAM. Plazo: 5–7 días hábiles.</p>
                 </div>
               </label>
               <div class="srv-right">
                 <div class="srv-price-box">
                   <p class="srv-price tabular price-tag" data-usd="800">$800 USD</p>
-                  <p class="srv-unit" data-i18n="unit_fixed">Tarifa fija</p>
+                  <p class="srv-unit" data-i18n="unit_ref">Tarifa de referencia</p>
                 </div>
               </div>
             </div>
@@ -1675,58 +1981,21 @@
                 <div class="srv-main">
                   <div class="srv-title-row">
                     <span class="srv-code">S2a</span>
-                    <span class="srv-name" data-i18n="s2a_name">Diseño de Matriz I/E + Diccionario de Variables Clínicas</span>
+                    <span class="srv-name" data-i18n="s2a_name">Diseño de Criterios y Variables</span>
                   </div>
-                  <p class="srv-desc" data-i18n="s2a_desc">Definición clínica de criterios de inclusión/exclusión, armonización de unidades de laboratorio y reglas de limpieza documental Cero PHI. Plazo: 5–10 días hábiles.</p>
+                  <p class="srv-desc" data-i18n="s2a_desc">Definición clínica de criterios de inclusión/exclusión, diccionario de variables, armonización de unidades de laboratorio y reglas de minimización de datos (sujeto a revisión jurídica). Plazo: 5–10 días hábiles.</p>
                 </div>
               </label>
               <div class="srv-right">
                 <div class="srv-price-box">
                   <p class="srv-price tabular price-tag" data-usd="625">$625 USD</p>
-                  <p class="srv-unit" data-i18n="unit_fixed">Tarifa fija</p>
+                  <p class="srv-unit" data-i18n="unit_ref">Tarifa de referencia</p>
                 </div>
               </div>
             </div>
             <div class="srv-scope-row no-print">
               <button type="button" class="scope-toggle-btn" onclick="toggleScopeDetail('S2a')" aria-expanded="false" id="btn-scope-S2a" data-i18n="scope_toggle">Ver alcance y entregables</button>
               <div class="scope-drawer" id="scope-S2a"></div>
-            </div>
-          </div>
-
-          <!-- S2b -->
-          <div class="srv-item" data-srv-row="S2b">
-            <div class="srv-top">
-              <label class="srv-check-wrap">
-                <input type="checkbox" class="srv-check" data-code="S2b" data-usd="475" onchange="recalcBudget()" />
-                <span class="custom-cb" aria-hidden="true">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>
-                <div class="srv-main">
-                  <div class="srv-title-row">
-                    <span class="srv-code">S2b</span>
-                    <span class="srv-name" data-i18n="s2b_name">Auditoría / Extracción Clínica (por lote de 100 HCE)</span>
-                  </div>
-                  <p class="srv-desc" data-i18n="s2b_desc">Revisión documental por lote de 100 historias anonimizadas o entorno institucional autorizado (opción por hora: $22 USD/h · $94.600 COP/h). Combinar S2a + S2b aplica descuento automático de $100 USD en el primer lote.</p>
-                </div>
-              </label>
-              <div class="srv-right">
-                <div class="qty-wrap no-print">
-                  <span class="qty-lbl" data-i18n="lots_lbl">Lotes</span>
-                  <div class="stepper">
-                    <button type="button" class="step-btn" onclick="stepQty('s2b', -1)" aria-label="Disminuir lotes">−</button>
-                    <input id="qty-s2b" type="number" min="1" max="20" value="1" onchange="recalcBudget()" class="step-input" aria-label="Cantidad de lotes S2b" />
-                    <button type="button" class="step-btn" onclick="stepQty('s2b', 1)" aria-label="Aumentar lotes">+</button>
-                  </div>
-                </div>
-                <div class="srv-price-box">
-                  <p class="srv-price tabular price-tag" data-usd="475">$475 USD</p>
-                  <p class="srv-unit" data-i18n="unit_batch">/ 100 HCE</p>
-                </div>
-              </div>
-            </div>
-            <div class="srv-scope-row no-print">
-              <button type="button" class="scope-toggle-btn" onclick="toggleScopeDetail('S2b')" aria-expanded="false" id="btn-scope-S2b" data-i18n="scope_toggle">Ver alcance y entregables</button>
-              <div class="scope-drawer" id="scope-S2b"></div>
             </div>
           </div>
 
@@ -1741,9 +2010,9 @@
                 <div class="srv-main">
                   <div class="srv-title-row">
                     <span class="srv-code">S3</span>
-                    <span class="srv-name" data-i18n="s3_name">Paquete Contenido B2B (Análisis + Carrusel LI EN / IG ES + Hilo X)</span>
+                    <span class="srv-name" data-i18n="s3_name">Contenido Científico (por pieza)</span>
                   </div>
-                  <p class="srv-desc" data-i18n="s3_desc">Síntesis crítica de publicación verificable (PMID/NCT) con PDF técnico LinkedIn (EN), carrusel visual en español para Instagram e hilo analítico en X. Plazo: 3–4 días hábiles.</p>
+                  <p class="srv-desc" data-i18n="s3_desc">Lectura crítica de publicación verificable (PMID/NCT) adaptada a documento técnico en inglés (LinkedIn), carrusel visual en español (Instagram) e hilo analítico en X. Plazo: 3–4 días hábiles.</p>
                 </div>
               </label>
               <div class="srv-right">
@@ -1778,9 +2047,9 @@
                 <div class="srv-main">
                   <div class="srv-title-row">
                     <span class="srv-code">RET</span>
-                    <span class="srv-name" data-i18n="ret_name">Retainer Mensual Contenido B2B (4 piezas/mes EN/ES)</span>
+                    <span class="srv-name" data-i18n="ret_name">Contenido Científico Mensual (4 piezas/mes EN/ES)</span>
                   </div>
-                  <p class="srv-desc" data-i18n="ret_desc">Cobertura editorial semanal continua con citas auditables a $168,75 USD/pieza (~9% de ahorro frente a entregas individuales).</p>
+                  <p class="srv-desc" data-i18n="ret_desc">Cobertura editorial semanal con citas verificables (PMID/NCT) a $168,75 USD/pieza (~9% de ahorro frente a piezas individuales).</p>
                 </div>
               </label>
               <div class="srv-right">
@@ -1796,31 +2065,74 @@
             </div>
           </div>
 
+          <div class="addon-divider" data-i18n="grp_addon">Servicio adicional condicionado · Solo bajo convenio institucional y aprobación ética</div>
+
+          <!-- S2b (Additional Service) -->
+          <div class="srv-item" data-srv-row="S2b">
+            <div class="srv-top">
+              <label class="srv-check-wrap">
+                <input type="checkbox" class="srv-check" data-code="S2b" data-usd="475" onchange="recalcBudget()" />
+                <span class="custom-cb" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div class="srv-main">
+                  <div class="srv-title-row">
+                    <span class="srv-code">S2b</span>
+                    <span class="srv-name" data-i18n="s2b_name">Servicio adicional: Extracción de Historias Clínicas (por lote de 100 HCE)</span>
+                  </div>
+                  <p class="srv-desc" data-i18n="s2b_desc">Revisión documental por lote de 100 historias (referencia por hora: $22 USD/h). Combinar Diseño de criterios y variables (S2a) + Extracción adicional (S2b) aplica un descuento combinado de $100 USD en el primer lote.</p>
+                  <div class="srv-cond-note" data-i18n="s2b_cond"><strong>Condición obligatoria:</strong> disponible únicamente bajo convenio institucional escrito, autorización expresa del responsable de los datos y aprobación vigente de comité de ética.</div>
+                </div>
+              </label>
+              <div class="srv-right">
+                <div class="qty-wrap no-print">
+                  <span class="qty-lbl" data-i18n="lots_lbl">Lotes</span>
+                  <div class="stepper">
+                    <button type="button" class="step-btn" onclick="stepQty('s2b', -1)" aria-label="Disminuir lotes">−</button>
+                    <input id="qty-s2b" type="number" min="1" max="20" value="1" onchange="recalcBudget()" class="step-input" aria-label="Cantidad de lotes S2b" />
+                    <button type="button" class="step-btn" onclick="stepQty('s2b', 1)" aria-label="Aumentar lotes">+</button>
+                  </div>
+                </div>
+                <div class="srv-price-box">
+                  <p class="srv-price tabular price-tag" data-usd="475">$475 USD</p>
+                  <p class="srv-unit" data-i18n="unit_batch">/ 100 HCE</p>
+                </div>
+              </div>
+            </div>
+            <div class="srv-scope-row no-print">
+              <button type="button" class="scope-toggle-btn" onclick="toggleScopeDetail('S2b')" aria-expanded="false" id="btn-scope-S2b" data-i18n="scope_toggle">Ver alcance y requisitos</button>
+              <div class="scope-drawer" id="scope-S2b"></div>
+            </div>
+          </div>
+
         </div>
 
         <!-- Right: Sticky Direct Email Quoter -->
         <aside id="quote-card" class="quote-card">
           <div class="quote-head">
-            <p class="quote-title" data-i18n="quote_title">Solicitud de Alcance</p>
-            <span class="quote-tag" data-i18n="quote_tag">EMAIL DIRECTO</span>
+            <p class="quote-title" data-i18n="quote_title">Cotización de Referencia</p>
+            <span class="quote-tag" data-i18n="quote_tag">USD / TRM DEL DÍA</span>
           </div>
 
           <div id="quote-lines" class="quote-lines"></div>
 
-          <div id="combo-badge" class="notice-box notice-accent" style="display:none;" data-i18n="combo_msg">
-            Combo Cohorte (S2a + 1er lote S2b) aplicado: descuento de $100 USD ($430.000 COP).
+          <div id="combo-badge" class="notice-box notice-accent" style="display:none;"></div>
+
+          <div id="s2b-cond-warn" class="notice-box notice-warn" style="display:none;" data-i18n="s2b_quote_warn">
+            La extracción adicional (S2b) solo se ejecuta tras firma de convenio institucional, autorización del responsable de datos y aprobación vigente de comité de ética.
           </div>
 
           <div id="ret-overlap-warn" class="notice-box notice-warn" style="display:none;">
-            <span data-i18n="ret_overlap_msg">Has marcado S3 individual junto al Retainer mensual (que ya cubre 4 piezas/mes a $168,75 USD c/u).</span>
-            <button type="button" class="warn-action-btn" onclick="keepOnlyRetainer()" data-i18n="ret_overlap_btn">Usar solo Retainer</button>
+            <span data-i18n="ret_overlap_msg">Has marcado Contenido por pieza (S3) junto al Plan mensual (RET, 4 piezas/mes a $168,75 USD c/u).</span>
+            <button type="button" class="warn-action-btn" onclick="keepOnlyRetainer()" data-i18n="ret_overlap_btn">Usar solo Plan mensual</button>
           </div>
 
           <div class="quote-totals">
-            <p class="quote-total-lbl" data-i18n="quote_total_lbl">Total Estimado:</p>
+            <p class="quote-total-lbl" data-i18n="quote_total_lbl">Total de Referencia:</p>
             <p id="quote-total-primary" class="quote-total-primary tabular">$800 USD</p>
             <p id="quote-total-secondary" class="quote-total-secondary tabular"></p>
             <div class="quote-meta-grid">
+              <p id="quote-trm-date-line" class="tabular"></p>
               <p id="quote-split" class="tabular"></p>
               <p id="quote-eta"></p>
             </div>
@@ -1828,7 +2140,7 @@
 
           <div class="field-grp no-print">
             <label for="client-context" class="field-lbl" data-i18n="ctx_label">Organización / área terapéutica (opcional):</label>
-            <input id="client-context" type="text" oninput="recalcBudget()" placeholder="Ej. Medical Affairs DM2 / Agencia HEOR" class="field-input" />
+            <input id="client-context" type="text" oninput="recalcBudget()" placeholder="Ej. Agencia MedComms / Startup salud / Equipo médico" class="field-input" />
           </div>
 
           <div class="field-grp no-print">
@@ -1848,7 +2160,7 @@
             <a id="quote-gmail-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=lucasfegonz@gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
               <span data-i18n="btn_gmail">Abrir borrador en Gmail Web ↗</span>
             </a>
-            <p class="mailto-hint" data-i18n="mailto_dest">Abre tu cliente de correo hacia lucasfegonz@gmail.com con el desglose prellenado.</p>
+            <p class="mailto-hint" data-i18n="mailto_dest">Abre tu cliente de correo hacia lucasfegonz@gmail.com con la fecha, TRM del día y desglose prellenado.</p>
           </div>
 
           <details class="email-details no-print">
@@ -1863,12 +2175,25 @@
       </div>
     </section>
 
-    <!-- SECTION 02: VERIFIABLE DELIVERABLES ARCHIVE -->
+    <!-- SECTION 02: VERIFIED PUBLIC-SOURCE SAMPLES (2 DELIVERABLES) -->
+    <section id="muestras" class="sec-stack">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-i18n="smp_eyebrow">02 // MUESTRAS VERIFICABLES DE TRABAJO (SOLO FUENTES PÚBLICAS)</p>
+          <h2 class="sec-title" data-i18n="smp_title">Dos Entregables de Muestra: Síntesis Crítica y Matriz de Variables</h2>
+        </div>
+        <p class="sec-note" data-i18n="smp_note">Elaborados exclusivamente con registros públicos verificados (PubMed y ClinicalTrials.gov), sin datos de pacientes.</p>
+      </div>
+
+      <div id="samples-container" class="samples-grid"></div>
+    </section>
+
+    <!-- SECTION 03: VERIFIABLE DELIVERABLES ARCHIVE -->
     <section id="entregables" class="sec-stack">
       <div class="sec-head">
         <div>
-          <p class="eyebrow" data-i18n="gal_eyebrow">02 // GALERÍA DE ENTREGABLES REALES Y CAPACIDAD TÉCNICA</p>
-          <h2 class="sec-title" data-i18n="gal_title">Archivo de Entregables Verificables (Actualización Automática)</h2>
+          <p class="eyebrow" data-i18n="gal_eyebrow">03 // ARCHIVO DE PUBLICACIONES, PROTOTIPOS Y SIMULACIONES</p>
+          <h2 class="sec-title" data-i18n="gal_title">Portafolio Técnico Verificable</h2>
         </div>
         <span id="gal-sync-meta" class="mono sec-note"></span>
       </div>
@@ -1884,7 +2209,9 @@
         <div class="search-box">
           <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input id="deliv-search" type="search" oninput="onSearchDeliverables()" placeholder="Buscar PMID, NCT o tema..." class="search-input" aria-label="Buscar entregables" />
-          <button type="button" id="search-clear-btn" onclick="clearSearch()" class="search-clear" style="display:none;" aria-label="Limpiar búsqueda">x</button>
+          <button type="button" id="search-clear-btn" onclick="clearSearch()" class="search-clear" style="display:none;" aria-label="Limpiar búsqueda">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
       </div>
 
@@ -1894,52 +2221,60 @@
       </div>
     </section>
 
-    <!-- SECTION 03: VERIFIED TRACK RECORD & ONBOARDING -->
+    <!-- SECTION 04: VERIFIED TRACK RECORD, DATA GOVERNANCE & BOUNDARIES -->
     <section id="respaldo" class="respaldo-grid">
       <div class="panel-card">
         <div class="panel-head">
-          <p class="eyebrow" data-i18n="cv_eyebrow">03A // TRAYECTORIA AUDITADA (00_GROUND_TRUTH_CV.md)</p>
-          <h2 class="panel-title" data-i18n="cv_title">Experiencia Clínica, Investigación y Ponencias</h2>
+          <p class="eyebrow" data-i18n="cv_eyebrow">04A // TRAYECTORIA CLÍNICA Y ACADÉMICA VERIFICABLE</p>
+          <h2 class="panel-title" data-i18n="cv_title">Experiencia Clínica, Tamizaje Separado e Investigación</h2>
         </div>
 
         <div class="kpi-band">
           <div class="kpi-band-cell">
-            <p class="kpi-val tabular">600+</p>
-            <p class="kpi-lbl" data-i18n="k3_1">HCE tamizadas</p>
-          </div>
-          <div class="kpi-band-cell">
             <p class="kpi-val tabular">400+</p>
-            <p class="kpi-lbl" data-i18n="k3_2">SES–HUC</p>
+            <p class="kpi-lbl" data-i18n="k3_1">Tamizaje hospitalario (no publicado)</p>
           </div>
           <div class="kpi-band-cell">
             <p class="kpi-val tabular">200+</p>
-            <p class="kpi-lbl" data-i18n="k3_3">Archivo 10 años</p>
+            <p class="kpi-lbl" data-i18n="k3_2">Archivo 10 años (no publicado)</p>
           </div>
           <div class="kpi-band-cell">
             <p class="kpi-val tabular">3</p>
-            <p class="kpi-lbl" data-i18n="k3_4">Ponencias</p>
+            <p class="kpi-lbl" data-i18n="k3_3">Ponencias</p>
+          </div>
+          <div class="kpi-band-cell">
+            <p class="kpi-val tabular">B2</p>
+            <p class="kpi-lbl" data-i18n="k3_4">Inglés</p>
           </div>
         </div>
 
         <ul class="cv-list">
-          <li data-i18n="cv_1"><strong>Médico General SSO (Feb 2026 – Presente):</strong> IPS Clínica Roque Armando López E.U. — consulta externa ambulatoria/rural, liderazgo de programas de Riesgo Cardiovascular (Nueva EPS) y Tuberculosis.</li>
-          <li data-i18n="cv_2"><strong>Tamizaje Hospitalario SES–HUC (400+ HCE):</strong> Búsqueda intrahospitalaria piso a piso y selección de cerca de 300 pacientes elegibles junto al equipo de Epidemiología Hospitalaria.</li>
-          <li data-i18n="cv_3"><strong>Archivo Retrospectivo 10 Años (200+ HCE):</strong> Revisión página por página y estructuración de cohorte en colaboración entre Universidad de Manizales e Instituto Nacional de Medicina Legal.</li>
-          <li data-i18n="cv_4"><strong>Investigación &amp; Ponencias:</strong> Pasantía internacional DELFIN (Universidad de Guadalajara, modelo murino de obesidad), semillero SiMeNutrO y fundador de Medical Genomics; Presidente de Investigación IMIG UM; 3 ponencias (DELFIN 2023, RREDSI 2023 y 2025); certificaciones ACLS/BLS AHA, Dengue OPS y SENA.</li>
+          <li data-i18n="cv_1"><strong>Médico General SSO (Feb 2026 – Presente):</strong> IPS Clínica Roque Armando López E.U. — consulta externa ambulatoria y rural, liderazgo clínico de programas de Riesgo Cardiovascular (Nueva EPS <span class="pending-tag">[PENDIENTE: autorización escrita]</span>) y Tuberculosis.</li>
+          <li data-i18n="cv_2"><strong>Tamizaje Hospitalario SES–HUC <span class="pending-tag">[PENDIENTE: autorización escrita]</span> (400+ HCE):</strong> Búsqueda intrahospitalaria piso a piso para evaluación de elegibilidad (~300 pacientes elegibles) junto al equipo de Epidemiología Hospitalaria; manuscrito bajo revisión (no constituye análisis publicado).</li>
+          <li data-i18n="cv_3"><strong>Archivo Retrospectivo 10 Años (200+ HCE):</strong> Revisión página por página y estructuración de base interna (no publicada) en colaboración entre Universidad de Manizales <span class="pending-tag">[PENDIENTE: autorización escrita]</span> e Instituto Nacional de Medicina Legal <span class="pending-tag">[PENDIENTE: autorización escrita]</span>.</li>
+          <li data-i18n="cv_4"><strong>Investigación &amp; Ponencias:</strong> Pasantía internacional DELFIN en Universidad de Guadalajara <span class="pending-tag">[PENDIENTE: autorización escrita]</span> (modelo murino de obesidad); semillero SiMeNutrO, fundador de Medical Genomics y Presidente de Investigación IMIG UM (Universidad de Manizales <span class="pending-tag">[PENDIENTE: autorización escrita]</span>); 3 ponencias (DELFIN 2023, RREDSI 2023 y 2025); certificaciones ACLS/BLS AHA, Dengue OPS y SENA.</li>
         </ul>
       </div>
 
       <div class="panel-card">
         <div class="panel-head">
-          <p class="eyebrow" data-i18n="eth_eyebrow">03B // FRONTERA ÉTICA Y PROTOCOLO OPERATIVO</p>
-          <h2 class="panel-title" data-i18n="eth_title">Alcance Regulatorio &amp; Onboarding en 4 Etapas</h2>
+          <p class="eyebrow" data-i18n="eth_eyebrow">04B // LÍMITES OPERATIVOS, MANEJO DE DATOS Y FLUJO DE TRABAJO</p>
+          <h2 class="panel-title" data-i18n="eth_title">Límites Explícitos, Ley 1581 &amp; Onboarding</h2>
         </div>
 
         <ul class="cv-list">
-          <li data-i18n="eth_1"><strong>Sin rol de CRO ni centro investigador:</strong> no ejecuta monitoreo clínico presencial patrocinado ni radica expedientes regulatorios ante INVIMA, FDA o EMA.</li>
-          <li data-i18n="eth_2"><strong>Cero PHI fuera de convenio:</strong> toda curaduría bajo S2 opera únicamente con datos anonimizados o dentro de infraestructura institucional autorizada.</li>
-          <li data-i18n="eth_3"><strong>Estado real de certificaciones:</strong> formación ICH-GCP actualmente en curso; no se declara como certificación emitida hasta obtener el diploma oficial.</li>
+          <li data-i18n="eth_1"><strong>No es CRO ni centro investigador:</strong> no ejecuta monitoreo clínico presencial patrocinado, no actúa como institución prestadora ni radica expedientes ante INVIMA, FDA o EMA.</li>
+          <li data-i18n="eth_2"><strong>Formación ICH-GCP en curso:</strong> el entrenamiento en Buenas Prácticas Clínicas (ICH-GCP) está actualmente en curso y no se declara como certificación emitida hasta obtener el diploma oficial.</li>
+          <li data-i18n="eth_3"><strong>Alcance de cifras previas:</strong> el tamizaje hospitalario (400+) y la revisión de archivo retrospectivo (200+) corresponden a actividades operativas de elegibilidad/archivo, no a publicaciones científicas independientes.</li>
         </ul>
+
+        <div class="legal-box">
+          <div class="legal-box-head">
+            <span data-i18n="legal_title">Manejo de datos personales (Ley 1581) y reserva de la historia clínica</span>
+            <span class="pending-tag" data-i18n="legal_badge">[PENDIENTE: revisión jurídica]</span>
+          </div>
+          <p data-i18n="legal_body">Las tres ofertas principales (síntesis de evidencia, diseño de criterios/variables y contenido científico) operan exclusivamente sobre literatura pública o definiciones de variables sin datos identificables de pacientes. El servicio adicional de extracción de historias clínicas se plantea conforme a los principios de la Ley 1581 de 2012 (tratamiento, finalidad y autorización del titular en Colombia) y la reserva legal de la historia clínica (Resolución 1995 de 1999 y normativa aplicable): exige convenio institucional escrito, autorización del responsable de los datos, aprobación vigente de comité de ética y operación dentro de infraestructura autorizada o bases debidamente anonimizadas. Este texto no constituye concepto legal ni certifica cumplimiento verificado hasta completar su revisión jurídica.</p>
+        </div>
 
         <!-- Interactive 4-Stage Onboarding Stepper -->
         <div class="stepper-row no-print" role="tablist" aria-label="Etapas de onboarding">
@@ -1949,15 +2284,15 @@
           </button>
           <button type="button" id="onb-btn-2" class="onb-step" onclick="selectOnboarding(2)">
             <span class="onb-num" data-i18n="step_2_k">02 · Propuesta</span>
-            <span class="onb-lbl" data-i18n="step_2">Tarifa fija y Cero PHI</span>
+            <span class="onb-lbl" data-i18n="step_2">USD, TRM del día y alcance</span>
           </button>
           <button type="button" id="onb-btn-3" class="onb-step" onclick="selectOnboarding(3)">
             <span class="onb-num" data-i18n="step_3_k">03 · Ejecución</span>
-            <span class="onb-lbl" data-i18n="step_3">PMID/NCT y auditoría</span>
+            <span class="onb-lbl" data-i18n="step_3">PMID/NCT y control clínico</span>
           </button>
           <button type="button" id="onb-btn-4" class="onb-step" onclick="selectOnboarding(4)">
             <span class="onb-num" data-i18n="step_4_k">04 · Entrega</span>
-            <span class="onb-lbl" data-i18n="step_4">Dossier o PDF listo</span>
+            <span class="onb-lbl" data-i18n="step_4">Dossier, matriz o pieza</span>
           </button>
         </div>
         <div id="onb-detail" class="onb-detail"></div>
@@ -1968,7 +2303,7 @@
     <footer class="site-footer">
       <div>
         <p style="font-weight:700;">Pulso RWE · Lucas Felipe González García, MD</p>
-        <p style="color:var(--ink-secondary);" data-i18n="footer_loc">Manizales, Colombia · Operación remota LATAM &amp; Global</p>
+        <p style="color:var(--ink-secondary);" data-i18n="footer_loc">Manizales, Colombia · Operación remota LATAM · No es CRO · ICH-GCP en curso</p>
       </div>
       <div class="footer-links no-print">
         <a href="mailto:lucasfegonz@gmail.com" class="btn btn-secondary btn-sm mono">lucasfegonz@gmail.com</a>
@@ -1983,8 +2318,8 @@
   <script>
     /* DELIVERABLES_DATA_START */
     const DELIVERABLES_META = {
-      "updated_at": "2026-12-15",
-      "source": "Notion DB 2 + Pulso RWE",
+      "updated_at": "2026-12-17",
+      "source": "Pulso RWE · Archivo público verificable",
       "instagram_url": "https://www.instagram.com/dr.lucasgonzalezg/"
 };
     const DELIVERABLES_CATALOG = [
@@ -2110,20 +2445,20 @@
       {
             "id": "BLINDADA-V2",
             "category": "ingenieria",
-            "code": "CERO-PHI v2.0",
+            "code": "DEMO-SINT v2.0",
             "date": "2026-12-14",
-            "badge_es": "Ingeniería Clínica Portable · Respaldo S2",
-            "badge_en": "Portable Clinical Engineering · S2 Proof",
-            "title_es": "Historia Clínica Blindada v2.0 — Demo Offline con Caso Sintético Cero PHI",
-            "title_en": "Shielded Clinical Record v2.0 — Standalone Offline Zero-PHI Demo",
-            "summary_es": "Prototipo funcional autónomo en tres capas desacopladas de laboratorio local: normaliza analitos, verifica 6 exámenes mínimos ambulatorios, calcula deltas longitudinales, estadifica CKM 2026 / KDIGO / CKD-EPI (2009 y 2021) y bloquea en tiempo real cualquier dato identificable.",
-            "summary_en": "Self-contained LIS-agnostic 3-layer clinical engine: harmonizes lab analytes, audits minimum chronic panel coverage, computes longitudinal deltas, runs CKM 2026 / KDIGO / CKD-EPI (2009 & 2021), and enforces live Anti-PHI blocking.",
-            "bias_es": "Archivo descargable único autocontenido con carga automática de caso sintético ficticio; sin credenciales institucionales, sin servidores locales y sin exposición de carpetas internas.",
-            "bias_en": "Single standalone downloadable HTML file pre-loaded with synthetic non-PHI demo data; zero institutional credentials, zero server setup, and no internal folder access.",
+            "badge_es": "Arquitectura Clínica · Demo con Caso Sintético",
+            "badge_en": "Clinical Architecture · Synthetic Case Demo",
+            "title_es": "Historia Clínica Blindada v2.0 — Demo Offline con Caso Sintético",
+            "title_en": "Shielded Clinical Record v2.0 — Standalone Offline Synthetic Demo",
+            "summary_es": "Prototipo funcional en tres capas desacopladas de laboratorio local: normaliza analitos, verifica 6 exámenes mínimos ambulatorios, calcula deltas longitudinales, estadifica CKM 2026 / KDIGO / CKD-EPI (2009 y 2021) e incluye un filtro demostrativo que bloquea campos identificables en exportación local (orientado a minimización de datos bajo Ley 1581; [PENDIENTE: revisión jurídica]).",
+            "summary_en": "Self-contained LIS-agnostic 3-layer prototype: harmonizes lab analytes, audits minimum chronic panel coverage, computes longitudinal deltas, runs CKM 2026 / KDIGO / CKD-EPI (2009 & 2021), and includes a local identifier-blocking filter on synthetic data (aligned with data minimization; [PENDING: legal review]).",
+            "bias_es": "Archivo descargable autocontenido precargado con un caso ficticio sintético; sin credenciales institucionales, sin servidores locales y sin afirmación de certificación legal verificada.",
+            "bias_en": "Standalone downloadable HTML file pre-loaded with a synthetic fictitious case; no institutional credentials, no local server setup, and no claim of verified legal certification.",
             "bars": [],
             "layerInspector": true,
-            "citation": "Contrato Canónico v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Demo Sintético Cero PHI.",
-            "citation_en": "Canonical Contract v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Synthetic Zero-PHI Demo.",
+            "citation": "Contrato Canónico v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Demo con caso sintético.",
+            "citation_en": "Canonical Contract v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Synthetic case demo.",
             "links": [
                   {
                         "label_es": "Descargar Demo Offline (.html)",
@@ -2148,104 +2483,265 @@
             "bias_es": "Intervención metodológica aplicada: sensibilidad de PDC en ventanas de 30 / 60 / 90 días, pre-especificación de puntaje de propensión (TFG basal, HbA1c, diuréticos) y normalización auditable de unidades de laboratorio.",
             "bias_en": "Methodological protocol: PDC sensitivity across 30/60/90-day grace periods, propensity-score pre-specification (baseline eGFR, HbA1c, diuretics), and auditable unit standardization.",
             "bars": [],
-            "citation": "Caso conceptual ilustrativo reestructurado del Dossier original B2B (29 oct 2026).",
-            "citation_en": "Illustrative conceptual case restructured from the original B2B Dossier (Oct 29, 2026).",
+            "citation": "Escenario metodológico conceptual con datos hipotéticos (sin datos de pacientes).",
+            "citation_en": "Conceptual methodological scenario using hypothetical data (no patient data).",
             "links": []
       }
 ];
     /* DELIVERABLES_DATA_END */
 
-    const TRM = 4300;
+    const OFFICIAL_TRM_FALLBACK = 3476.11;
+    const OFFICIAL_TRM_DATE_FALLBACK = '2026-12-17';
+    let officialTrm = OFFICIAL_TRM_FALLBACK;
+    let officialTrmDate = OFFICIAL_TRM_DATE_FALLBACK;
+    let currentTrm = OFFICIAL_TRM_FALLBACK;
+    let currentTrmSource = 'SFC'; // 'SFC' | 'manual'
+
     let currentLang = 'es';
     let currentCur = 'USD';
     let currentFilter = 'all';
     let currentSearch = '';
-    let activeLens = 'ma';
+    let activeLens = 'medcomms';
     let activeDelivId = DELIVERABLES_CATALOG.length ? DELIVERABLES_CATALOG[0].id : null;
     let activeLayer = 1;
     let activePhiMode = 'clean';
     let activeSimBias = 1;
     let activeOnbStep = 1;
 
+    function getTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function fmtTrmNumber(val) {
+      const loc = currentLang === 'en' ? 'en-US' : 'es-CO';
+      return Number(val).toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function getTrmCaption() {
+      const today = getTodayIso();
+      const trmTxt = fmtTrmNumber(currentTrm);
+      if (currentLang === 'en') {
+        const src = currentTrmSource === 'SFC'
+          ? `SFC official FX (valid ${officialTrmDate})`
+          : 'custom quote FX';
+        return `Quote date: ${today} · ${src}: $${trmTxt} COP/USD`;
+      }
+      const src = currentTrmSource === 'SFC'
+        ? `TRM oficial SFC (vig. ${officialTrmDate})`
+        : 'TRM ingresada para esta cotización';
+      return `Fecha de cotización: ${today} · ${src}: $${trmTxt} COP/USD`;
+    }
+
+    function renderTrmReadout() {
+      const el = document.getElementById('trm-readout');
+      if (el) el.textContent = getTrmCaption();
+      const qLine = document.getElementById('quote-trm-date-line');
+      if (qLine) qLine.textContent = getTrmCaption();
+    }
+
+    function onTrmInput() {
+      const inp = document.getElementById('trm-input');
+      if (!inp) return;
+      const val = parseFloat(inp.value);
+      if (!Number.isFinite(val) || val < 1000 || val > 15000) return;
+      currentTrm = val;
+      currentTrmSource = Math.abs(val - officialTrm) < 0.005 ? 'SFC' : 'manual';
+      document.querySelectorAll('.price-tag').forEach(el => {
+        el.textContent = fmtMoney(parseFloat(el.getAttribute('data-usd')));
+      });
+      recalcBudget();
+    }
+
+    function resetOfficialTrm() {
+      currentTrm = officialTrm;
+      currentTrmSource = 'SFC';
+      const inp = document.getElementById('trm-input');
+      if (inp) inp.value = officialTrm.toFixed(2);
+      document.querySelectorAll('.price-tag').forEach(el => {
+        el.textContent = fmtMoney(parseFloat(el.getAttribute('data-usd')));
+      });
+      recalcBudget();
+    }
+
+    async function fetchOfficialTrm() {
+      if (typeof fetch !== 'function') return;
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+      try {
+        const res = await fetch(
+          'https://www.datos.gov.co/resource/32sa-8pi3.json?$order=vigenciadesde%20DESC&$limit=1',
+          ctrl ? { signal: ctrl.signal } : {}
+        );
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (!Array.isArray(rows) || !rows.length) return;
+        const row = rows[0];
+        const parsed = parseFloat(row.valor);
+        const rawDate = String(row.vigenciadesde || '').slice(0, 10);
+        if (Number.isFinite(parsed) && parsed >= 1000 && parsed <= 15000) {
+          officialTrm = parsed;
+          if (/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) officialTrmDate = rawDate;
+          if (currentTrmSource === 'SFC') {
+            currentTrm = officialTrm;
+            const inp = document.getElementById('trm-input');
+            if (inp) inp.value = officialTrm.toFixed(2);
+            document.querySelectorAll('.price-tag').forEach(el => {
+              el.textContent = fmtMoney(parseFloat(el.getAttribute('data-usd')));
+            });
+            recalcBudget();
+          } else {
+            renderTrmReadout();
+          }
+        }
+      } catch (_) {
+        /* Fallback determinístico activo */
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
     const LENS_DATA = {
-      ma: {
+      medcomms: {
+        preset: 'content',
+        need_es: 'Agencias de comunicación médica: síntesis crítica de evidencia cardiometabólica (PMID/NCT) lista para LinkedIn (EN), Instagram (ES) e hilos en X.',
+        need_en: 'Medical communications agencies: critical cardiometabolic evidence appraisal (PMID/NCT) formatted for LinkedIn (EN), Instagram (ES), and X.',
+        meta_es: 'Sugerencia: Contenido científico S3 ($185 USD/pieza) · Plan mensual ($675 USD/mes) · Piloto ($300 USD)',
+        meta_en: 'Suggested: Scientific Content S3 ($185 USD/piece) · Monthly plan ($675 USD/mo) · Pilot ($300 USD)'
+      },
+      startups: {
+        preset: 'design',
+        need_es: 'Startups de salud: diseño clínico de criterios I/E, diccionario de variables, rangos de plausibilidad y reglas de minimización de datos (pendiente revisión jurídica).',
+        need_en: 'Health startups: clinical design of I/E criteria, variable dictionaries, plausibility ranges, and data-minimization rules (pending legal review).',
+        meta_es: 'Sugerencia: Diseño de criterios y variables ($625 USD) · Piloto de revisión ($300 USD)',
+        meta_en: 'Suggested: Criteria & Variables Design ($625 USD) · Entry Pilot ($300 USD)'
+      },
+      research: {
+        preset: 'design',
+        need_es: 'Grupos de investigación: estructuración de variables y criterios I/E, más extracción adicional de historias solo bajo convenio institucional y aprobación ética.',
+        need_en: 'Research groups: variable dictionaries and I/E criteria design, plus optional chart extraction strictly under institutional agreement and ethics approval.',
+        meta_es: 'Sugerencia: Diseño I/E ($625 USD) · Adicional extracción ($475 USD/100 HCE, -$100 USD combinado)',
+        meta_en: 'Suggested: I/E Design ($625 USD) · Add-on extraction ($475 USD/100 charts, -$100 USD bundled)'
+      },
+      regional: {
         preset: 'dossier',
-        need_es: 'Radar de publicaciones clave, lectura crítica de sesgos en vida real y posicionamiento científico frente a líderes clínicos.',
-        need_en: 'Key literature surveillance, critical real-world bias appraisal, and medical-scientific positioning for field teams.',
-        meta_es: 'Sugerencia: S1 Dossier RWE · $800 USD · Entrega 5–7 días hábiles',
-        meta_en: 'Recommended: S1 RWE Dossier · $800 USD · Turnaround 5–7 business days'
-      },
-      heor: {
-        preset: 'pilot',
-        need_es: 'Síntesis técnica bilingüe de evidencia PMID/NCT traducida a activos LinkedIn (EN), Instagram (ES) e hilos en X.',
-        need_en: 'Bilingual technical appraisal of verifiable PMID/NCT publications turned into LinkedIn (EN), Instagram (ES), and X assets.',
-        meta_es: 'Sugerencia: S3 Paquete Dual B2B · $185 USD · Entrega 3–4 días hábiles',
-        meta_en: 'Recommended: S3 Dual B2B Pack · $185 USD · Turnaround 3–4 business days'
-      },
-      health: {
-        preset: 'combo',
-        need_es: 'Criterios clínicos plausibles I/E, armonización de laboratorios y auditoría de cohortes con protocolo estricto Cero PHI.',
-        need_en: 'Biologically plausible I/E criteria, lab unit harmonization, and cohort chart auditing under strict Zero-PHI rules.',
-        meta_es: 'Sugerencia: Combo S2a + S2b · $1,000 USD (ahorro $100 USD)',
-        meta_en: 'Recommended: S2a + S2b Bundle · $1,000 USD ($100 USD savings)'
+        need_es: 'Equipos médicos regionales: síntesis crítica de ensayos, RWE y guías (KDIGO, AHA, ESC, ICH M14) con análisis de sesgos y aplicabilidad en LATAM.',
+        need_en: 'Regional medical teams: critical synthesis of trials, RWE, and guidelines (KDIGO, AHA, ESC, ICH M14) with explicit bias analysis and LATAM applicability.',
+        meta_es: 'Sugerencia: Síntesis crítica de evidencia ($800 USD) · Piloto acotado ($300 USD)',
+        meta_en: 'Suggested: Critical Evidence Synthesis ($800 USD) · Scoped Pilot ($300 USD)'
       }
     };
 
     const SCOPE_DETAILS = {
+      P0: {
+        es: [
+          'Alcance: 1 mini-síntesis crítica (3–5 fuentes públicas PMID/NCT, tabla y sesgos, 2–3 páginas) o revisión metodológica de 1 matriz I/E con hasta 15 variables.',
+          'Plazo: 3–4 días hábiles desde confirmación del alcance.',
+          'Exclusiones: no incluye extracción ni acceso a historias clínicas, datos personales, bioestadística primaria, código sobre bases reales ni rol de CRO o radicación regulatoria.'
+        ],
+        en: [
+          'Scope: 1 public-source mini-synthesis (3–5 verified PMID/NCT references, summary table & bias review, 2–3 pages) or review of 1 I/E draft up to 15 variables.',
+          'Turnaround: 3–4 business days from scope confirmation.',
+          'Exclusions: no chart extraction or EMR access, no patient data, no primary biostatistics/code execution on real datasets, and no CRO, IRB, or regulatory submissions.'
+        ]
+      },
       S1: {
-        es: ['Estrategia documentada en PubMed, ClinicalTrials.gov y guías vigentes.', 'Matriz de sesgos observacionales, validez externa y vacíos de evidencia.', 'Entrega en PDF ejecutivo bilingüe con enlaces PMID/NCT auditables.'],
-        en: ['Documented search across PubMed, ClinicalTrials.gov, and current guidelines.', 'Observational bias matrix, external validity, and evidence-gap review.', 'Delivered as an executive PDF with verifiable PMID/NCT citations.']
+        es: [
+          'Búsqueda documentada en PubMed, ClinicalTrials.gov y guías clínicas (KDIGO, AHA, ESC, ICH M14).',
+          'Matriz de sesgos observacionales, comparadores activos, confusión residual y aplicabilidad en LATAM.',
+          'Entrega en dossier ejecutivo (ES o EN) con citas verificables PMID/NCT.'
+        ],
+        en: [
+          'Documented search across PubMed, ClinicalTrials.gov, and clinical guidelines (KDIGO, AHA, ESC, ICH M14).',
+          'Observational bias matrix, active-comparator appraisal, residual confounding, and LATAM applicability.',
+          'Delivered as an executive dossier (ES or EN) with verifiable PMID/NCT citations.'
+        ]
       },
       S2a: {
-        es: ['Criterios operativos de inclusión/exclusión con plausibilidad biológica.', 'Diccionario estandarizado de analitos, unidades y ventanas clínicas.', 'Protocolo explícito de manejo de faltantes y aislamiento Cero PHI.'],
-        en: ['Operationally explicit inclusion/exclusion rules with clinical plausibility.', 'Harmonized analyte dictionary covering local synonyms, units, and windows.', 'Missing-data rules and strict Zero-PHI de-identification checklist.']
-      },
-      S2b: {
-        es: ['Revisión médico-clínica estructurada por lote de 100 HCE anonimizadas.', 'Verificación de consistencia entre diagnóstico, prescripción y paraclínicos.', 'Descuento automático de $100 USD al combinar con S2a (o tarifa $22 USD/h).'],
-        en: ['Physician-led chart audit per 100 de-identified records (or $22 USD/h option).', 'Cross-check between clinical notes, prescriptions, and lab trajectories.', 'Automatic $100 USD batch-1 discount when paired with S2a design.']
+        es: [
+          'Criterios operativos de inclusión/exclusión con plausibilidad clínica.',
+          'Diccionario estandarizado de variables, unidades de laboratorio y ventanas temporales.',
+          'Reglas de valores faltantes y minimización de datos según Ley 1581 ([PENDIENTE: revisión jurídica]).'
+        ],
+        en: [
+          'Operationally explicit inclusion/exclusion rules with clinical plausibility.',
+          'Standardized variable dictionary covering lab units and temporal windows.',
+          'Missing-data rules and data-minimization alignment under Law 1581 ([PENDING: legal review]).'
+        ]
       },
       S3: {
-        es: ['Lectura crítica original sobre estudio PMID o registro NCT verificable.', 'PDF técnico en inglés (LinkedIn) + carrusel visual en español (Instagram) + hilo X.', 'Edición científica alineada a límites metodológicos reales del estudio.'],
-        en: ['Original critical appraisal anchored to a verifiable PMID or NCT study.', 'English technical LinkedIn PDF + Spanish visual Instagram carousel + X thread.', 'Scientific copy strictly bounded to observed methods and endpoints.']
+        es: [
+          'Lectura crítica original sobre publicación verificable (PMID o NCT).',
+          'Documento técnico en inglés (LinkedIn), carrusel visual en español (Instagram) e hilo analítico en X.',
+          'Redacción médica acotada estrictamente a métodos y límites observados.'
+        ],
+        en: [
+          'Original critical appraisal anchored to a verifiable PMID or NCT source.',
+          'English technical LinkedIn PDF, Spanish visual Instagram carousel, and analytical X thread.',
+          'Medical copy strictly bounded to reported study methods and limitations.'
+        ]
       },
       RET: {
-        es: ['Cuatro ciclos editoriales mensuales (1 pieza bilingüe por semana).', 'Tarifa efectiva de $168,75 USD/pieza (~9% menos frente al módulo unitario).', 'Priorización coordinada de temas cardiometabólicos, renales o regulatorios.'],
-        en: ['Four monthly editorial cycles (1 complete bilingual asset per week).', 'Effective rate of $168.75 USD/piece (~9% below single-piece pricing).', 'Coordinated monthly pipeline covering cardiometabolic, renal, or RWD topics.']
+        es: [
+          'Cuatro entregas mensuales (1 pieza científica bilingüe por semana).',
+          'Tarifa efectiva de $168,75 USD/pieza (~9% menos frente a piezas individuales).',
+          'Priorización coordinada de temas cardiometabólicos, renales o metodología RWE.'
+        ],
+        en: [
+          'Four monthly editorial deliverables (1 bilingual scientific piece per week).',
+          'Effective rate of $168.75 USD/piece (~9% below single-piece pricing).',
+          'Coordinated monthly pipeline across cardiometabolic, renal, or RWE methodology topics.'
+        ]
+      },
+      S2b: {
+        es: [
+          'Servicio adicional: revisión documental por lote de 100 historias clínicas (o referencia por hora: $22 USD/h).',
+          'Requisito indispensable: convenio institucional escrito, autorización del responsable de datos y aprobación de comité de ética vigente.',
+          'Descuento combinado de $100 USD en el primer lote únicamente al contratarse junto con Diseño de criterios y variables (S2a).'
+        ],
+        en: [
+          'Additional service: chart review per 100-record batch (or hourly reference rate: $22 USD/h).',
+          'Mandatory prerequisites: written institutional agreement, data-controller authorization, and active ethics committee approval.',
+          '$100 USD combined discount on batch 1 applies only when paired with Criteria & Variables Design (S2a).'
+        ]
       }
     };
 
     const ONBOARDING_STEPS = {
       1: {
-        in_es: 'Objetivo terapéutico, audiencia (Medical Affairs/HEOR) e idioma prioritario.',
-        in_en: 'Therapeutic goal, target audience (Medical Affairs/HEOR), and primary language.',
-        out_es: 'Confirmación de viabilidad clínica y selección exacta del módulo S1–S3.',
-        out_en: 'Clinical feasibility check and exact S1–S3 scope confirmation.',
-        ctrl_es: 'Llamada breve de 15 min o intercambio asíncrono sin intercambio de PHI.',
-        ctrl_en: '15-min alignment call or async brief without any PHI exchange.'
+        in_es: 'Objetivo terapéutico, público objetivo, idioma (ES/EN) y preguntas clínicas clave.',
+        in_en: 'Therapeutic goal, target audience, language (ES/EN), and core clinical questions.',
+        out_es: 'Confirmación de viabilidad clínica y definición del módulo (Piloto P0 o S1–S3).',
+        out_en: 'Clinical feasibility check and exact scope selection (Pilot P0 or S1–S3).',
+        ctrl_es: 'Llamada breve de alineación o brief escrito sin envío de datos de pacientes.',
+        ctrl_en: 'Brief alignment call or written brief without exchanging patient data.'
       },
       2: {
-        in_es: 'Confirmación de formato, número de lotes/piezas y ventana de entrega.',
-        in_en: 'Confirmation of deliverable format, batch/piece count, and target window.',
-        out_es: 'Acuerdo cerrado con tarifa fija promedio, hitos 50/50 y cronograma.',
-        out_en: 'Fixed-fee proposal, 50/50 milestone schedule, and delivery dates.',
-        ctrl_es: 'Cláusula explícita Cero PHI y verificación de límites fuera de CRO.',
-        ctrl_en: 'Explicit Zero-PHI governance clause and non-CRO boundary alignment.'
+        in_es: 'Confirmación de formato, número de piezas/variables y fecha esperada.',
+        in_en: 'Confirmation of format, piece/variable scope, and target delivery window.',
+        out_es: 'Propuesta con tarifa de referencia en USD, equivalente COP a TRM del día e hitos 50/50.',
+        out_en: 'Proposal in USD reference rates, COP equivalent at daily FX, and 50/50 milestones.',
+        ctrl_es: 'Verificación de límites (no es CRO; ICH-GCP en curso) y cláusula Ley 1581 [PENDIENTE: revisión jurídica].',
+        ctrl_en: 'Boundary check (non-CRO; ICH-GCP in progress) and Law 1581 clause [PENDING: legal review].'
       },
       3: {
-        in_es: 'Acceso a fuentes públicas, brief médico o conjunto anonimizado autorizado.',
-        in_en: 'Public literature targets, medical brief, or authorized de-identified cohort.',
-        out_es: 'Búsqueda PMID/NCT, lectura crítica médica, auditoría I/E o diseño dual.',
-        out_en: 'PMID/NCT retrieval, physician appraisal, I/E audit, or bilingual scripting.',
-        ctrl_es: 'Trazabilidad fuente por fuente sin extrapolaciones fuera del CV o estudio.',
-        ctrl_en: 'Line-by-line source traceability with zero claim extrapolation.'
+        in_es: 'Fuentes públicas objetivo o borrador técnico (para S2b: convenio y aval ético vigentes).',
+        in_en: 'Public literature targets or technical brief (for S2b: written agreement & IRB approval).',
+        out_es: 'Búsqueda PMID/NCT, análisis de sesgos, diseño de diccionario I/E o redacción científica.',
+        out_en: 'PMID/NCT retrieval, bias appraisal, I/E dictionary design, or scientific copy.',
+        ctrl_es: 'Trazabilidad cita por cita sin afirmar resultados ni certificaciones no emitidas.',
+        ctrl_en: 'Line-by-line citation traceability without claiming unissued certifications.'
       },
       4: {
-        in_es: 'Revisión de borrador final o comentarios técnicos de tu equipo.',
-        in_en: 'Review of final draft or technical notes from your medical team.',
-        out_es: 'Dossier PDF, diccionario JSON/CSV o paquete editorial listo para publicar.',
-        out_en: 'Ready-to-use PDF dossier, JSON/CSV dictionary, or editorial carousel kit.',
-        ctrl_es: 'Cierre de hito final (50%) y registro limpio en archivo de proyecto.',
-        ctrl_en: 'Final 50% milestone settlement and clean project archive handoff.'
+        in_es: 'Revisión de borrador final y ajustes técnicos de tu equipo médico o editorial.',
+        in_en: 'Final draft review and technical feedback from your medical or editorial team.',
+        out_es: 'Dossier PDF, tabla de criterios/variables o paquete de contenido bilingüe listo para uso.',
+        out_en: 'PDF dossier, criteria/variable matrix, or bilingual content pack ready for review.',
+        ctrl_es: 'Cierre de hito final (50%) y entrega limpia sin retención de datos identificables.',
+        ctrl_en: 'Final 50% milestone closure and clean handoff without retaining identifiable data.'
       }
     };
 
@@ -2276,216 +2772,395 @@
       }
     };
 
+    const SAMPLES_DATA = {
+      es: {
+        s1_tag: 'MUESTRA 1 · SÍNTESIS CRÍTICA DE EVIDENCIA · SOLO FUENTES PÚBLICAS',
+        s1_title: 'Adherencia en atención primaria y efectividad cardiorrenal en DM2/ERC: lectura crítica de RWE frente a ECA',
+        s1_q: 'Pregunta de decisión médica: ¿Qué brechas de persistencia terapéutica y límites metodológicos deben considerarse al trasladar resultados observacionales cardiometabólicos a equipos médicos en LATAM?',
+        s1_headers: ['Fuente verificada', 'Diseño / Población', 'Hallazgo principal reportado', 'Límite metodológico clave'],
+        s1_rows: [
+          ['PMID:43173026 (Heart, dic 2026)', 'Revisión sistemática de 45 estudios observacionales en atención primaria (6.533 registros tamizados; 29 LLT, 16 AHT)', 'Mediana de discontinuación a 1 año: 35,5% en hipolipemiantes (RIC 27,0%–39,8%; gracia 90d) y 47,0% en antihipertensivos en prevención primaria (RIC 44,9%–49,2%; gracia 60d).', 'Cambiar la ventana de gracia (60 vs. 90 días) y la definición de cambio de fármaco altera la cifra estimada; en LATAM, demoras de entrega pueden simular abandono.'],
+          ['PMID:43126253 (Diabetes Res Clin Pract, dic 2026)', 'Emulación de ensayo objetivo en red EHR global TriNetX (2021–2024); DM2 + ERC emparejados 1:1 (n=19.694; 9.847/brazo)', 'Tirzepatida vs. arGLP-1: MAKE HR 0,76 (IC 95%: 0,69–0,83); eventos renales HR 0,86 (0,76–0,97); mortalidad total HR 0,69 (0,62–0,77); MACE + mortalidad HR 0,88 (0,82–0,94).', 'Diseño asociativo en EHR: persiste confusión residual no medida (acceso económico, titulación real y adherencia); los autores señalan necesidad de confirmación prospectiva.'],
+          ['NCT03036150 / PMID:32970396 (DAPA-CKD, NEJM 2020)', 'ECA aleatorizado doble ciego en ERC con/sin DM2 (n=4.304; mediana 2,4 años; TFGe 25–75; UACR 200–5.000 mg/g)', 'Dapagliflozina vs. placebo en desenlace compuesto primario (caída ≥50% TFGe, ERCT o muerte renal/CV): 9,2% vs. 14,5%; HR 0,61 (IC 95%: 0,51–0,72; P<0,001; NNT 19).', 'Criterios estrictos de ECA (dosis estable IECA/ARA-II ≥4 sem; exclusión de poliquistosis, lupus e inmunosupresión) restringen la validez externa directa sin ajuste local.'],
+          ['NCT00344513 (OPTIMIZE-HF)', 'Programa/registro hospitalario multicéntrico en insuficiencia cardíaca (50.000 pacientes incluidos)', 'Protocolos intrahospitalarios estructurados al alta para iniciar terapia dirigida por guías (GDMT) y reducir la inercia terapéutica ambulatoria.', 'Participación institucional voluntaria no aleatorizada; exige separar efecto organizacional al alta de eficacia causal farmacológica.']
+        ],
+        s1_takeaway: 'Conclusión operativa para equipos médicos en LATAM: antes de proyectar beneficios de EHR globales sobre una población regional, es indispensable auditar la ventana de gracia usada para adherencia (60 vs. 90d), documentar confusión por acceso o canalización y contrastar los criterios de exclusión de los ECA pivote.',
+        s2_tag: 'MUESTRA 2 · MATRIZ DE CRITERIOS I/E Y DICCIONARIO DE VARIABLES · SOLO FUENTES PÚBLICAS',
+        s2_title: 'Estructuración metodológica de una cohorte observacional en DM2 y ERC derivada de protocolos públicos',
+        s2_sub: 'Plantilla operativa construida exclusivamente a partir de criterios registrados en ClinicalTrials.gov y guías publicadas (sin datos de pacientes).',
+        s2_ie_headers: ['Tipo', 'Criterio clínico operativo', 'Justificación / Anclaje verificable'],
+        s2_ie_rows: [
+          ['Inclusión', 'Adultos ≥18 años con DM2 documentada y ERC definida por TFGe 25–75 mL/min/1,73 m² (CKD-EPI) y UACR 200–5.000 mg/g.', 'Adaptado de criterios basales de DAPA-CKD (NCT03036150 / PMID:32970396) y clasificación de riesgo KDIGO 2024 (PMID:38490803).'],
+          ['Inclusión', 'Terapia base estable con IECA o ARA-II ≥4 semanas antes de la fecha índice (salvo contraindicación clínica registrada) y HbA1c basal 7,0%–10,0%.', 'Alineado a terapia estándar en DAPA-CKD (NCT03036150) y rango glucémico de EMPA-REG OUTCOME (NCT01131676 / PMID:26378978).'],
+          ['Exclusión', 'Enfermedad renal poliquística, nefritis lúpica, vasculitis ANCA, trasplante de órgano sólido o inmunosupresión sistémica en los 6 meses previos.', 'Previene mezcla de nefropatías no diabéticas inmunomediadas (criterios públicos de NCT03036150).'],
+          ['Exclusión', 'Exposición previa a iSGLT2 en las 8 semanas previas a la fecha índice o elevación severa de transaminasas / enfermedad hepática activa según protocolo.', 'Evita mezcla de usuarios prevalentes y reduce riesgo de sesgo de tiempo inmortal (NCT03036150 y NCT01131676).']
+        ],
+        s2_var_headers: ['Variable', 'Tipo / Unidad', 'Ventana temporal', 'Regla de limpieza / faltantes', 'Fuente pública'],
+        s2_var_rows: [
+          ['edad_anios', 'Numérica (años)', 'Fecha índice', 'Validar ≥18; excluir registros sin fecha de nacimiento coherente.', 'NCT03036150 / NCT01131676'],
+          ['tfge_ckdepi', 'Numérica (mL/min/1,73 m²)', '−90 a 0 días', 'Estandarizar creatinina en mg/dL (convertir µmol/L ÷ 88,4); registrar si es CKD-EPI 2009 o 2021.', 'PMID:38490803 / NCT03036150'],
+          ['uacr_mg_g', 'Numérica (mg/g)', '−90 a 0 días', 'Homologar mg/mmol × 8,84; no imputar UACR faltante como normal (categoría ausente explícita).', 'PMID:38490803 / NCT03036150'],
+          ['hba1c_pct', 'Numérica (%)', '−180 a 0 días', 'Convertir IFCC mmol/mol a NGSP %; rango plausible 4,0%–18,0%.', 'NCT01131676 / PMID:26378978'],
+          ['imc_kg_m2', 'Numérica (kg/m²)', '−180 a +30 días', 'Calcular peso/talla² y marcar valores <14 o >70 para revisión documental.', 'NCT01131676'],
+          ['terapia_ieca_ara2', 'Binaria (0/1)', '−90 a 0 días', 'Exigir ≥28 días previos continuos o documentar contraindicación explícita.', 'NCT03036150'],
+          ['persistencia_pdc', 'Continua (0–100%)', '0 a +365 días', 'Sensibilidad con períodos de gracia 30 / 60 / 90 días; separar cambio de clase de abandono.', 'PMID:43173026']
+        ],
+        links: [
+          { lbl: 'PubMed 43173026', url: 'https://pubmed.ncbi.nlm.nih.gov/43173026/' },
+          { lbl: 'PubMed 43126253', url: 'https://pubmed.ncbi.nlm.nih.gov/43126253/' },
+          { lbl: 'NCT03036150 (DAPA-CKD)', url: 'https://clinicaltrials.gov/study/NCT03036150' },
+          { lbl: 'PubMed 32970396', url: 'https://pubmed.ncbi.nlm.nih.gov/32970396/' },
+          { lbl: 'NCT01131676 (EMPA-REG)', url: 'https://clinicaltrials.gov/study/NCT01131676' },
+          { lbl: 'PubMed 26378978', url: 'https://pubmed.ncbi.nlm.nih.gov/26378978/' },
+          { lbl: 'NCT00344513 (OPTIMIZE-HF)', url: 'https://clinicaltrials.gov/study/NCT00344513' },
+          { lbl: 'PubMed 38490803 (KDIGO 2024)', url: 'https://pubmed.ncbi.nlm.nih.gov/38490803/' }
+        ]
+      },
+      en: {
+        s1_tag: 'SAMPLE 1 · CRITICAL EVIDENCE SYNTHESIS · PUBLIC SOURCES ONLY',
+        s1_title: 'Primary-Care Adherence & Cardiorenal Effectiveness in T2D/CKD: Critical RWE vs. RCT Appraisal',
+        s1_q: 'Decision question: Which therapy-persistence gaps and methodological biases must regional LATAM medical teams audit before extrapolating global observational findings?',
+        s1_headers: ['Verified Source', 'Design / Population', 'Reported Primary Finding', 'Key Methodological Limit'],
+        s1_rows: [
+          ['PMID:43173026 (Heart, Dec 2026)', 'Systematic review of 45 observational primary care studies (6,533 screened records; 29 LLT, 16 AHT)', 'Median 1-year discontinuation: 35.5% for lipid-lowering therapy (IQR 27.0%–39.8%; 90d grace) and 47.0% for antihypertensives in primary prevention (IQR 44.9%–49.2%; 60d grace).', 'Switching grace periods (60 vs. 90 days) and drug-switch rules shift estimates; in LATAM, payer dispensing delays can mimic clinical non-persistence.'],
+          ['PMID:43126253 (Diabetes Res Clin Pract, Dec 2026)', 'Target trial emulation in TriNetX Global Network (2021–2024); 1:1 propensity-matched T2D + CKD (n=19,694; 9,847/arm)', 'Tirzepatide vs. GLP-1 RAs: MAKE HR 0.76 (95% CI: 0.69–0.83); kidney events HR 0.86 (0.76–0.97); all-cause mortality HR 0.69 (0.62–0.77); MACE + mortality HR 0.88 (0.82–0.94).', 'Associative EHR design: unmeasured confounding persists (drug access, dose titration, true adherence); authors state prospective confirmation is needed.'],
+          ['NCT03036150 / PMID:32970396 (DAPA-CKD, NEJM 2020)', 'Double-blind RCT in CKD with/without T2D (n=4,304; median 2.4 yrs; eGFR 25–75; UACR 200–5,000 mg/g)', 'Dapagliflozin vs. placebo on primary composite (≥50% eGFR decline, ESKD, or renal/CV death): 9.2% vs. 14.5%; HR 0.61 (95% CI: 0.51–0.72; P<0.001; NNT 19).', 'Strict RCT eligibility (stable ACEi/ARB ≥4 wks; excluding PKD, lupus nephritis, immunosuppression) limits direct generalizability without local adjustment.'],
+          ['NCT00344513 (OPTIMIZE-HF)', 'Multicenter hospital heart-failure registry/QI program (50,000 enrolled)', 'Structured inpatient discharge protocols to initiate guideline-directed medical therapy (GDMT) and mitigate post-discharge clinical inertia.', 'Voluntary non-randomized hospital participation; discharge workflow impact must be separated from causal drug efficacy.']
+        ],
+        s1_takeaway: 'Operational takeaway for LATAM medical teams: before applying global EHR estimates to regional care pathways, audit the persistence grace window (60 vs. 90 days), document access/channeling confounding, and map local patients against pivotal RCT exclusions.',
+        s2_tag: 'SAMPLE 2 · ELIGIBILITY MATRIX & VARIABLE DICTIONARY · PUBLIC SOURCES ONLY',
+        s2_title: 'Methodological Structuring of a T2D & CKD Observational Cohort Derived from Public Protocols',
+        s2_sub: 'Operational template built exclusively from public ClinicalTrials.gov eligibility records and published guidelines (zero patient data).',
+        s2_ie_headers: ['Type', 'Operational Clinical Rule', 'Verifiable Public Anchor'],
+        s2_ie_rows: [
+          ['Inclusion', 'Adults ≥18 years with documented T2D and CKD defined by eGFR 25–75 mL/min/1.73 m² (CKD-EPI) and UACR 200–5,000 mg/g.', 'Adapted from DAPA-CKD baseline eligibility (NCT03036150 / PMID:32970396) and KDIGO 2024 risk staging (PMID:38490803).'],
+          ['Inclusion', 'Stable background ACEi or ARB ≥4 weeks prior to index date (unless documented contraindication) and baseline HbA1c 7.0%–10.0%.', 'Aligned with DAPA-CKD standard-of-care criteria (NCT03036150) and EMPA-REG OUTCOME glycemic bounds (NCT01131676 / PMID:26378978).'],
+          ['Exclusion', 'Polycystic kidney disease, lupus nephritis, ANCA-associated vasculitis, solid-organ transplant, or cytotoxic/immunosuppressive therapy within 6 months.', 'Prevents mixing immune-mediated non-diabetic nephropathies (public criteria from NCT03036150).'],
+          ['Exclusion', 'SGLT2i exposure within 8 weeks prior to index date or severe liver enzyme elevation / active hepatic disease per protocol bounds.', 'Avoids prevalent-user mixing and mitigates immortal-time distortion (NCT03036150 and NCT01131676).']
+        ],
+        s2_var_headers: ['Variable', 'Type / Unit', 'Time Window', 'Cleaning / Missingness Rule', 'Public Source'],
+        s2_var_rows: [
+          ['age_years', 'Numeric (years)', 'Index date', 'Validate ≥18; flag records lacking consistent birth date.', 'NCT03036150 / NCT01131676'],
+          ['egfr_ckdepi', 'Numeric (mL/min/1.73 m²)', '−90 to 0 days', 'Convert creatinine µmol/L ÷ 88.4 to mg/dL; explicitly tag CKD-EPI 2009 vs. 2021 formula.', 'PMID:38490803 / NCT03036150'],
+          ['uacr_mg_g', 'Numeric (mg/g)', '−90 to 0 days', 'Convert mg/mmol × 8.84; never impute missing UACR as normal (explicit missing category).', 'PMID:38490803 / NCT03036150'],
+          ['hba1c_pct', 'Numeric (%)', '−180 to 0 days', 'Convert IFCC mmol/mol to NGSP %; plausibility range 4.0%–18.0%.', 'NCT01131676 / PMID:26378978'],
+          ['bmi_kg_m2', 'Numeric (kg/m²)', '−180 to +30 days', 'Compute weight/height² and flag <14 or >70 values for source verification.', 'NCT01131676'],
+          ['acei_arb_base', 'Binary (0/1)', '−90 to 0 days', 'Require ≥28 continuous prior days or explicit clinical contraindication flag.', 'NCT03036150'],
+          ['pdc_persistence', 'Continuous (0–100%)', '0 to +365 days', 'Run sensitivity across 30 / 60 / 90-day grace periods; separate switching from true discontinuation.', 'PMID:43173026']
+        ],
+        links: [
+          { lbl: 'PubMed 43173026', url: 'https://pubmed.ncbi.nlm.nih.gov/43173026/' },
+          { lbl: 'PubMed 43126253', url: 'https://pubmed.ncbi.nlm.nih.gov/43126253/' },
+          { lbl: 'NCT03036150 (DAPA-CKD)', url: 'https://clinicaltrials.gov/study/NCT03036150' },
+          { lbl: 'PubMed 32970396', url: 'https://pubmed.ncbi.nlm.nih.gov/32970396/' },
+          { lbl: 'NCT01131676 (EMPA-REG)', url: 'https://clinicaltrials.gov/study/NCT01131676' },
+          { lbl: 'PubMed 26378978', url: 'https://pubmed.ncbi.nlm.nih.gov/26378978/' },
+          { lbl: 'NCT00344513 (OPTIMIZE-HF)', url: 'https://clinicaltrials.gov/study/NCT00344513' },
+          { lbl: 'PubMed 38490803 (KDIGO 2024)', url: 'https://pubmed.ncbi.nlm.nih.gov/38490803/' }
+        ]
+      }
+    };
+
+    function renderSamples() {
+      const el = document.getElementById('samples-container');
+      if (!el) return;
+      const d = SAMPLES_DATA[currentLang] || SAMPLES_DATA.es;
+      const renderTable = (headers, rows) => `
+        <div class="sample-table-wrap">
+          <table class="sample-table">
+            <thead><tr>${headers.map(h => `<th>${escHtml(h)}</th>`).join('')}</tr></thead>
+            <tbody>${rows.map(r => `<tr>${r.map((c, idx) => `<td>${idx === 0 ? `<strong>${escHtml(c)}</strong>` : escHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table>
+        </div>`;
+
+      const linksHtml = d.links.map(l => `<a href="${escHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm mono">${escHtml(l.lbl)} ↗</a>`).join('');
+
+      el.innerHTML = `
+        <article class="sample-card">
+          <div class="sample-head">
+            <div>
+              <p class="eyebrow">${escHtml(d.s1_tag)}</p>
+              <h3 class="sample-title">${escHtml(d.s1_title)}</h3>
+            </div>
+            <span class="detail-pill">PMID · NCT</span>
+          </div>
+          <p class="sample-sub"><strong>${escHtml(d.s1_q)}</strong></p>
+          ${renderTable(d.s1_headers, d.s1_rows)}
+          <div class="critique-box">
+            <p class="critique-body">${escHtml(d.s1_takeaway)}</p>
+          </div>
+        </article>
+
+        <article class="sample-card">
+          <div class="sample-head">
+            <div>
+              <p class="eyebrow">${escHtml(d.s2_tag)}</p>
+              <h3 class="sample-title">${escHtml(d.s2_title)}</h3>
+            </div>
+            <span class="detail-pill">I/E + SCHEMA</span>
+          </div>
+          <p class="sample-sub">${escHtml(d.s2_sub)}</p>
+          ${renderTable(d.s2_ie_headers, d.s2_ie_rows)}
+          ${renderTable(d.s2_var_headers, d.s2_var_rows)}
+          <div class="sample-sources no-print">${linksHtml}</div>
+        </article>
+      `;
+    }
+
     const I18N = {
       es: {
-        doc_title: "Pulso RWE — Dossier Técnico y Portafolio B2B (2026)",
+        doc_title: "Pulso RWE — Evidencia Cardiometabólica y Dossier B2B (2026)",
         brand_kicker: "PULSO RWE // DOSSIER TÉCNICO B2B · REV. 2026",
-        header_sub: "Lucas Felipe González García, MD · Manizales, Colombia · Operación remota LATAM / Global",
+        header_sub: "Lucas Felipe González García, MD · Manizales, Colombia · Operación remota LATAM",
         nav_srv: "01 Servicios",
-        nav_del: "02 Entregables",
-        nav_cv: "03 Respaldo",
+        nav_smp: "02 Muestras",
+        nav_del: "03 Archivo",
+        nav_cv: "04 Respaldo",
         btn_print: "Imprimir / PDF",
-        hero_kicker: "PRÁCTICA MÉDICA AMBULATORIA · EVIDENCIA EN VIDA REAL · MEDICAL WRITING B2B",
-        hero_title: "Evidencia en vida real (RWE), auditoría clínica de cohortes y documentación médica B2B",
-        hero_desc: "Puente médico directo entre la consulta externa cardiometabólica y los requerimientos metodológicos de Medical Affairs, agencias HEOR/MedComms, CROs y equipos de salud digital. Cada entrega parte de criterio clínico en primera línea, evaluación explícita de sesgos observacionales y cumplimiento estricto de privacidad Cero PHI.",
-        lens_kicker: "Enfoque por perfil",
-        lens_ma_btn: "Medical Affairs",
-        lens_heor_btn: "HEOR / MedComms",
-        lens_health_btn: "Salud Digital / CRO",
+        hero_kicker: "EVIDENCIA CARDIOMETABÓLICA · CRITERIO MÉDICO · LATAM",
+        hero_title: "Médico que convierte evidencia cardiometabólica en decisiones para equipos médicos en LATAM",
+        hero_desc: "Consultoría médica técnica dirigida a agencias de comunicación médica, startups de salud, grupos de investigación y equipos médicos regionales. Combina experiencia clínica ambulatoria en riesgo cardiometabólico, lectura crítica de sesgos en publicaciones y registros, diseño de variables y manejo prudente de información sujeto a revisión jurídica.",
+        lens_kicker: "Público principal",
+        lens_medcomms_btn: "Agencias MedComms",
+        lens_startups_btn: "Startups de salud",
+        lens_research_btn: "Grupos de investigación",
+        lens_regional_btn: "Equipos regionales",
         lens_cta: "Precargar en cotizador →",
         cta_slides: "Ver Dossier Ejecutivo (9 Slides)",
         cta_pdf: "Descargar Dossier PDF (2026)",
-        cta_quote: "Configurar solicitud de alcance",
-        spec_title: "Ficha Técnica Verificada",
-        spec_badge: "CERO PHI",
+        cta_quote: "Configurar cotización y alcance",
+        spec_title: "Ficha Técnica y Límites Visibles",
+        spec_badge: "NO ES CRO · ICH-GCP EN CURSO",
         spec_1k: "Titular",
         spec_2k: "Grado",
-        spec_2v: "Médico General, U. de Manizales (Excelencia 2023-1/2, 2024-1)",
+        spec_2v: "Médico General, Universidad de Manizales <span class=\"pending-tag\">[PENDIENTE: autorización escrita]</span> (Excelencia 2023-1/2, 2024-1)",
         spec_3k: "Ejercicio actual",
-        spec_3v: "Médico General SSO · Líder RCV (Nueva EPS) y TB",
-        spec_4k: "Tamizaje HCE",
-        spec_4v: "600+ historias (400+ SES–HUC + 200+ archivo 10 años)",
-        spec_5k: "Investigación",
-        spec_5v: "DELFIN (U. Guadalajara), SiMeNutrO, Medical Genomics, 3 ponencias",
-        spec_6k: "Idiomas / Canales",
-        spec_6v: "Español nativo · Inglés B2 · LinkedIn, X, Instagram",
-        kpi_hce: "Historias clínicas tamizadas",
-        kpi_elig: "Elegibles en cohorte SES–HUC",
-        kpi_arch: "Archivo retrospectivo 10 años",
-        kpi_phi: "Protocolo documental estricto",
-        srv_eyebrow: "01 // CATÁLOGO MODULAR & COTIZADOR DIRECTO",
-        srv_title: "Servicios RWE, Tarifas Exactas (TRM ~$4.300) y Solicitud por Email",
-        srv_terms: "Proyectos cerrados: 50% al inicio / 50% contra entrega · Retainers: pago anticipado",
+        spec_3v: "Médico General SSO · Programas RCV (Nueva EPS <span class=\"pending-tag\">[PENDIENTE: autorización escrita]</span>) y TB",
+        spec_4k: "Tamizaje hospitalario",
+        spec_4v: "400+ historias revisadas para elegibilidad (~300 elegibles; manuscrito en revisión, no publicado) — SES–HUC <span class=\"pending-tag\">[PENDIENTE: autorización escrita]</span>",
+        spec_5k: "Archivo retrospectivo",
+        spec_5v: "200+ historias en archivo de 10 años (base interna, no publicada) — U. de Manizales <span class=\"pending-tag\">[PENDIENTE: autorización escrita]</span> y Medicina Legal <span class=\"pending-tag\">[PENDIENTE: autorización escrita]</span>",
+        spec_6k: "Investigación y límites",
+        spec_6v: "DELFIN (U. de Guadalajara <span class=\"pending-tag\">[PENDIENTE: autorización escrita]</span>), SiMeNutrO, Medical Genomics, 3 ponencias · Inglés B2 · No es CRO · ICH-GCP en curso",
+        kpi_hosp: "Tamizaje hospitalario (no publicado)",
+        kpi_arch: "Archivo retrospectivo 10 años (no publicado)",
+        kpi_pon: "Ponencias académicas verificables",
+        kpi_gcp_val: "En curso",
+        kpi_gcp: "Formación ICH-GCP (no certificada)",
+        srv_eyebrow: "01 // OFERTA MODULAR & COTIZADOR DIRECTO",
+        srv_title: "Servicios, Tarifas de Referencia en USD y Cotizador",
+        srv_terms: "Tarifas de referencia en USD · COP calculado con la TRM del día de la cotización · Proyectos cerrados: 50% inicio / 50% entrega",
+        trm_input_lbl: "TRM (COP/USD):",
+        trm_reset_btn: "Restaurar TRM SFC",
+        pilot_banner_title: "Oferta Piloto de Entrada — Validación Metodológica Acotada",
+        pilot_scope: "<strong>Alcance:</strong> 1 entregable acotado elaborado únicamente con fuentes públicas o borradores sin datos de pacientes: (a) mini-síntesis crítica de 1 pregunta cardiometabólica con 3–5 referencias verificables (PMID/NCT), tabla comparativa y matriz de sesgos (2–3 páginas, ES o EN), o (b) revisión de 1 borrador de criterios I/E y hasta 15 variables clínicas propuestas.",
+        pilot_eta: "<strong>Plazo de referencia:</strong> 3–4 días hábiles desde confirmación del alcance.",
+        pilot_excl: "<strong>Exclusiones explícitas:</strong> no incluye extracción ni acceso a historias clínicas, no incluye datos personales de pacientes, no incluye análisis bioestadístico primario ni ejecución de código sobre bases reales, y no cubre actividades de CRO, comité de ética ni radicación regulatoria (INVIMA/FDA/EMA).",
+        pilot_cta: "Seleccionar piloto en cotizador →",
         presets_lbl: "Escenarios rápidos:",
+        grp_pilot: "Oferta piloto de entrada (solo fuentes públicas / sin datos de pacientes)",
+        grp_main: "Tres ofertas principales (tarifas de referencia en USD)",
+        grp_addon: "Servicio adicional condicionado · Solo bajo convenio institucional y aprobación ética",
         scope_toggle: "Ver alcance y entregables",
-        s1_name: "Dossier RWE — Radar y Síntesis Crítica de Evidencia",
-        s1_desc: "Búsqueda sistemática en PubMed, ClinicalTrials.gov y guías clínicas (KDIGO, AHA, ESC, ICH M14); matriz de sesgos observacionales y validez externa. Plazo: 5–7 días hábiles.",
-        s2a_name: "Diseño de Matriz I/E + Diccionario de Variables Clínicas",
-        s2a_desc: "Definición clínica de criterios de inclusión/exclusión, armonización de unidades de laboratorio y reglas de limpieza documental Cero PHI. Plazo: 5–10 días hábiles.",
-        s2b_name: "Auditoría / Extracción Clínica (por lote de 100 HCE)",
-        s2b_desc: "Revisión documental por lote de 100 historias anonimizadas o entorno institucional autorizado (opción por hora: $22 USD/h · $94.600 COP/h). Combinar S2a + S2b aplica descuento automático de $100 USD en el primer lote.",
-        s3_name: "Paquete Contenido B2B (Análisis + Carrusel LI EN / IG ES + Hilo X)",
-        s3_desc: "Síntesis crítica de publicación verificable (PMID/NCT) con PDF técnico LinkedIn (EN), carrusel visual en español para Instagram e hilo analítico en X. Plazo: 3–4 días hábiles.",
-        ret_name: "Retainer Mensual Contenido B2B (4 piezas/mes EN/ES)",
-        ret_desc: "Cobertura editorial semanal continua con citas auditables a $168,75 USD/pieza (~9% de ahorro frente a entregas individuales).",
-        unit_fixed: "Tarifa fija",
+        p0_name: "Piloto Acotado (Mini-Síntesis Pública o Revisión I/E)",
+        p0_desc: "1 pregunta cardiometabólica con 3–5 citas PMID/NCT y sesgos, o revisión de 1 matriz I/E (hasta 15 variables). Plazo: 3–4 días hábiles. Excluye HCE, datos personales, bioestadística primaria y funciones de CRO.",
+        s1_name: "Síntesis Crítica de Evidencia",
+        s1_desc: "Búsqueda estructurada en PubMed, ClinicalTrials.gov y guías clínicas (KDIGO, AHA, ESC, ICH M14); matriz de sesgos observacionales y validez externa en LATAM. Plazo: 5–7 días hábiles.",
+        s2a_name: "Diseño de Criterios y Variables",
+        s2a_desc: "Definición clínica de criterios de inclusión/exclusión, diccionario de variables, armonización de unidades de laboratorio y reglas de minimización de datos (sujeto a revisión jurídica). Plazo: 5–10 días hábiles.",
+        s3_name: "Contenido Científico (por pieza)",
+        s3_desc: "Lectura crítica de publicación verificable (PMID/NCT) adaptada a documento técnico en inglés (LinkedIn), carrusel visual en español (Instagram) e hilo analítico en X. Plazo: 3–4 días hábiles.",
+        ret_name: "Contenido Científico Mensual (4 piezas/mes EN/ES)",
+        ret_desc: "Cobertura editorial semanal con citas verificables (PMID/NCT) a $168,75 USD/pieza (~9% de ahorro frente a piezas individuales).",
+        s2b_name: "Servicio adicional: Extracción de Historias Clínicas (por lote de 100 HCE)",
+        s2b_desc: "Revisión documental por lote de 100 historias (referencia por hora: $22 USD/h). Combinar Diseño de criterios y variables (S2a) + Extracción adicional (S2b) aplica un descuento combinado de $100 USD en el primer lote.",
+        s2b_cond: "<strong>Condición obligatoria:</strong> disponible únicamente bajo convenio institucional escrito, autorización expresa del responsable de los datos y aprobación vigente de comité de ética.",
+        s2b_quote_warn: "La extracción adicional (S2b) solo se ejecuta tras firma de convenio institucional, autorización del responsable de datos y aprobación vigente de comité de ética.",
+        unit_ref: "Tarifa de referencia",
         unit_batch: "/ 100 HCE",
         unit_piece: "/ pieza",
         unit_month: "/ mes",
         lots_lbl: "Lotes",
         pcs_lbl: "Piezas",
-        quote_title: "Solicitud de Alcance",
-        quote_tag: "EMAIL DIRECTO",
-        combo_msg: "Combo Cohorte (S2a + 1er lote S2b) aplicado: descuento de $100 USD ($430.000 COP).",
-        ret_overlap_msg: "Has marcado S3 individual junto al Retainer mensual (que ya cubre 4 piezas/mes a $168,75 USD c/u).",
-        ret_overlap_btn: "Usar solo Retainer",
-        quote_total_lbl: "Total Estimado:",
+        quote_title: "Cotización de Referencia",
+        quote_tag: "USD / TRM DEL DÍA",
+        ret_overlap_msg: "Has marcado Contenido por pieza (S3) junto al Plan mensual (RET, 4 piezas/mes a $168,75 USD c/u).",
+        ret_overlap_btn: "Usar solo Plan mensual",
+        quote_total_lbl: "Total de Referencia:",
         ctx_label: "Organización / área terapéutica (opcional):",
-        ctx_placeholder: "Ej. Medical Affairs DM2 / Agencia HEOR",
+        ctx_placeholder: "Ej. Agencia MedComms / Startup salud / Equipo médico",
         horizon_label: "Horizonte estimado:",
         hor_imm: "Inicio inmediato (1–2 semanas)",
         hor_mon: "Planificación mensual",
         hor_exp: "Exploración de alcance",
         btn_gmail: "Abrir borrador en Gmail Web ↗",
-        mailto_dest: "Abre tu cliente de correo hacia lucasfegonz@gmail.com con el desglose prellenado.",
+        mailto_dest: "Abre tu cliente de correo hacia lucasfegonz@gmail.com con la fecha, TRM del día y desglose prellenado.",
         email_preview_lbl: "Ver texto del mensaje generado",
         btn_select_msg: "Seleccionar texto",
-        gal_eyebrow: "02 // GALERÍA DE ENTREGABLES REALES Y CAPACIDAD TÉCNICA",
-        gal_title: "Archivo de Entregables Verificables (Actualización Automática)",
+        smp_eyebrow: "02 // MUESTRAS VERIFICABLES DE TRABAJO (SOLO FUENTES PÚBLICAS)",
+        smp_title: "Dos Entregables de Muestra: Síntesis Crítica y Matriz de Variables",
+        smp_note: "Elaborados exclusivamente con registros públicos verificados (PubMed y ClinicalTrials.gov), sin datos de pacientes.",
+        gal_eyebrow: "03 // ARCHIVO DE PUBLICACIONES, PROTOTIPOS Y SIMULACIONES",
+        gal_title: "Portafolio Técnico Verificable",
         search_placeholder: "Buscar PMID, NCT o tema...",
         flt_all: "Todos",
         flt_evi: "Evidencia y Carruseles B2B",
-        flt_ing: "Ingeniería Cero PHI",
+        flt_ing: "Arquitectura y Demo Sintético",
         flt_met: "Simulación Metodológica",
-        cv_eyebrow: "03A // TRAYECTORIA AUDITADA (00_GROUND_TRUTH_CV.md)",
-        cv_title: "Experiencia Clínica, Investigación y Ponencias",
-        k3_1: "HCE tamizadas",
-        k3_2: "SES–HUC",
-        k3_3: "Archivo 10 años",
-        k3_4: "Ponencias",
-        cv_1: "<strong>Médico General SSO (Feb 2026 – Presente):</strong> IPS Clínica Roque Armando López E.U. — consulta externa ambulatoria/rural, liderazgo de programas de Riesgo Cardiovascular (Nueva EPS) y Tuberculosis.",
-        cv_2: "<strong>Tamizaje Hospitalario SES–HUC (400+ HCE):</strong> Búsqueda intrahospitalaria piso a piso y selección de cerca de 300 pacientes elegibles junto al equipo de Epidemiología Hospitalaria.",
-        cv_3: "<strong>Archivo Retrospectivo 10 Años (200+ HCE):</strong> Revisión página por página y estructuración de cohorte en colaboración entre Universidad de Manizales e Instituto Nacional de Medicina Legal.",
-        cv_4: "<strong>Investigación &amp; Ponencias:</strong> Pasantía internacional DELFIN (Universidad de Guadalajara, modelo murino de obesidad), semillero SiMeNutrO y fundador de Medical Genomics; Presidente de Investigación IMIG UM; 3 ponencias (DELFIN 2023, RREDSI 2023 y 2025); certificaciones ACLS/BLS AHA, Dengue OPS y SENA.",
-        eth_eyebrow: "03B // FRONTERA ÉTICA Y PROTOCOLO OPERATIVO",
-        eth_title: "Alcance Regulatorio & Onboarding en 4 Etapas",
-        eth_1: "<strong>Sin rol de CRO ni centro investigador:</strong> no ejecuta monitoreo clínico presencial patrocinado ni radica expedientes regulatorios ante INVIMA, FDA o EMA.",
-        eth_2: "<strong>Cero PHI fuera de convenio:</strong> toda curaduría bajo S2 opera únicamente con datos anonimizados o dentro de infraestructura institucional autorizada.",
-        eth_3: "<strong>Estado real de certificaciones:</strong> formación ICH-GCP actualmente en curso; no se declara como certificación emitida hasta obtener el diploma oficial.",
+        cv_eyebrow: "04A // TRAYECTORIA CLÍNICA Y ACADÉMICA VERIFICABLE",
+        cv_title: "Experiencia Clínica, Tamizaje Separado e Investigación",
+        k3_1: "Tamizaje hospitalario (no publicado)",
+        k3_2: "Archivo 10 años (no publicado)",
+        k3_3: "Ponencias",
+        k3_4: "Inglés",
+        cv_1: "<strong>Médico General SSO (Feb 2026 – Presente):</strong> IPS Clínica Roque Armando López E.U. — consulta externa ambulatoria y rural, liderazgo clínico de programas de Riesgo Cardiovascular (Nueva EPS <span class=\"pending-tag\">[PENDIENTE: autorización escrita]</span>) y Tuberculosis.",
+        cv_2: "<strong>Tamizaje Hospitalario SES–HUC <span class=\"pending-tag\">[PENDIENTE: autorización escrita]</span> (400+ HCE):</strong> Búsqueda intrahospitalaria piso a piso para evaluación de elegibilidad (~300 pacientes elegibles) junto al equipo de Epidemiología Hospitalaria; manuscrito bajo revisión (no constituye análisis publicado).",
+        cv_3: "<strong>Archivo Retrospectivo 10 Años (200+ HCE):</strong> Revisión página por página y estructuración de base interna (no publicada) en colaboración entre Universidad de Manizales <span class=\"pending-tag\">[PENDIENTE: autorización escrita]</span> e Instituto Nacional de Medicina Legal <span class=\"pending-tag\">[PENDIENTE: autorización escrita]</span>.",
+        cv_4: "<strong>Investigación &amp; Ponencias:</strong> Pasantía internacional DELFIN en Universidad de Guadalajara <span class=\"pending-tag\">[PENDIENTE: autorización escrita]</span> (modelo murino de obesidad); semillero SiMeNutrO, fundador de Medical Genomics y Presidente de Investigación IMIG UM (Universidad de Manizales <span class=\"pending-tag\">[PENDIENTE: autorización escrita]</span>); 3 ponencias (DELFIN 2023, RREDSI 2023 y 2025); certificaciones ACLS/BLS AHA, Dengue OPS y SENA.",
+        eth_eyebrow: "04B // LÍMITES OPERATIVOS, MANEJO DE DATOS Y FLUJO DE TRABAJO",
+        eth_title: "Límites Explícitos, Ley 1581 & Onboarding",
+        eth_1: "<strong>No es CRO ni centro investigador:</strong> no ejecuta monitoreo clínico presencial patrocinado, no actúa como institución prestadora ni radica expedientes ante INVIMA, FDA o EMA.",
+        eth_2: "<strong>Formación ICH-GCP en curso:</strong> el entrenamiento en Buenas Prácticas Clínicas (ICH-GCP) está actualmente en curso y no se declara como certificación emitida hasta obtener el diploma oficial.",
+        eth_3: "<strong>Alcance de cifras previas:</strong> el tamizaje hospitalario (400+) y la revisión de archivo retrospectivo (200+) corresponden a actividades operativas de elegibilidad/archivo, no a publicaciones científicas independientes.",
+        legal_title: "Manejo de datos personales (Ley 1581) y reserva de la historia clínica",
+        legal_badge: "[PENDIENTE: revisión jurídica]",
+        legal_body: "Las tres ofertas principales (síntesis de evidencia, diseño de criterios/variables y contenido científico) operan exclusivamente sobre literatura pública o definiciones de variables sin datos identificables de pacientes. El servicio adicional de extracción de historias clínicas se plantea conforme a los principios de la Ley 1581 de 2012 (tratamiento, finalidad y autorización del titular en Colombia) y la reserva legal de la historia clínica (Resolución 1995 de 1999 y normativa aplicable): exige convenio institucional escrito, autorización del responsable de los datos, aprobación vigente de comité de ética y operación dentro de infraestructura autorizada o bases debidamente anonimizadas. Este texto no constituye concepto legal ni certifica cumplimiento verificado hasta completar su revisión jurídica.",
         step_1_k: "01 · Discovery",
         step_1: "15 min alcance e idioma",
         step_2_k: "02 · Propuesta",
-        step_2: "Tarifa fija y Cero PHI",
+        step_2: "USD, TRM del día y alcance",
         step_3_k: "03 · Ejecución",
-        step_3: "PMID/NCT y auditoría",
+        step_3: "PMID/NCT y control clínico",
         step_4_k: "04 · Entrega",
-        step_4: "Dossier o PDF listo",
-        footer_loc: "Manizales, Colombia · Operación remota LATAM & Global"
+        step_4: "Dossier, matriz o pieza",
+        footer_loc: "Manizales, Colombia · Operación remota LATAM · No es CRO · ICH-GCP en curso"
       },
       en: {
-        doc_title: "Pulso RWE — Technical Dossier & B2B Portfolio (2026)",
+        doc_title: "Pulso RWE — Cardiometabolic Evidence & B2B Dossier (2026)",
         brand_kicker: "PULSO RWE // B2B TECHNICAL DOSSIER · REV. 2026",
-        header_sub: "Lucas Felipe González García, MD · Manizales, Colombia · Remote LATAM / Global",
+        header_sub: "Lucas Felipe González García, MD · Manizales, Colombia · Remote LATAM Operations",
         nav_srv: "01 Services",
-        nav_del: "02 Deliverables",
-        nav_cv: "03 Credentials",
+        nav_smp: "02 Samples",
+        nav_del: "03 Archive",
+        nav_cv: "04 Credentials",
         btn_print: "Print / PDF",
-        hero_kicker: "OUTPATIENT CLINICAL PRACTICE · REAL-WORLD EVIDENCE · B2B MEDICAL WRITING",
-        hero_title: "Real-world evidence (RWE) synthesis, clinical cohort auditing, and B2B medical writing",
-        hero_desc: "Direct physician bridge between front-line outpatient cardiometabolic care and the methodological needs of Medical Affairs, HEOR/MedComms agencies, CROs, and digital health teams. Built on primary care judgment, explicit observational bias auditing, and strict Zero-PHI governance.",
-        lens_kicker: "Buyer profile lens",
-        lens_ma_btn: "Medical Affairs",
-        lens_heor_btn: "HEOR / MedComms",
-        lens_health_btn: "Digital Health / CRO",
+        hero_kicker: "CARDIOMETABOLIC EVIDENCE · PHYSICIAN JUDGMENT · LATAM",
+        hero_title: "Physician turning cardiometabolic evidence into decisions for medical teams in LATAM",
+        hero_desc: "Technical medical consulting built for medical communications agencies, health startups, research groups, and regional medical teams. Grounded in outpatient cardiometabolic practice, critical bias appraisal across studies and registries, clinical variable design, and cautious data governance pending legal review.",
+        lens_kicker: "Core audience",
+        lens_medcomms_btn: "MedComms Agencies",
+        lens_startups_btn: "Health Startups",
+        lens_research_btn: "Research Groups",
+        lens_regional_btn: "Regional Teams",
         lens_cta: "Preload into quoter →",
         cta_slides: "View Executive Dossier (9 Slides)",
         cta_pdf: "Download PDF Dossier (2026)",
-        cta_quote: "Configure email scope request",
-        spec_title: "Verified Clinical Fact Sheet",
-        spec_badge: "ZERO PHI",
+        cta_quote: "Configure quote & scope",
+        spec_title: "Verified Profile & Visible Boundaries",
+        spec_badge: "NON-CRO · ICH-GCP IN PROGRESS",
         spec_1k: "Lead Physician",
         spec_2k: "Degree",
-        spec_2v: "MD General Physician, U. de Manizales (Academic Honors 2023-1/2, 2024-1)",
+        spec_2v: "MD General Physician, Universidad de Manizales <span class=\"pending-tag\">[PENDING: written authorization]</span> (Academic Honors 2023-1/2, 2024-1)",
         spec_3k: "Active Practice",
-        spec_3v: "Outpatient MD (SSO) · CVR (Nueva EPS) & TB Program Lead",
-        spec_4k: "Chart Screening",
-        spec_4v: "600+ charts (400+ SES–HUC + 200+ 10-yr retrospective archive)",
-        spec_5k: "Research",
-        spec_5v: "DELFIN (U. of Guadalajara), SiMeNutrO, Medical Genomics, 3 presentations",
-        spec_6k: "Languages / Channels",
-        spec_6v: "Native Spanish · English B2 · LinkedIn, X, Instagram",
-        kpi_hce: "Clinical charts screened",
-        kpi_elig: "Eligible SES–HUC cohort",
-        kpi_arch: "10-year archive charts",
-        kpi_phi: "Strict Zero-PHI protocol",
-        srv_eyebrow: "01 // MODULAR CATALOG & DIRECT QUOTER",
-        srv_title: "RWE Services, Fixed Average Rates (FX ~4,300 COP) & Email Dispatch",
-        srv_terms: "Fixed-fee milestones: 50% upfront / 50% upon delivery · Monthly retainers upfront",
+        spec_3v: "Outpatient MD (SSO) · CVR (Nueva EPS <span class=\"pending-tag\">[PENDING: written authorization]</span>) & TB Lead",
+        spec_4k: "Hospital Screening",
+        spec_4v: "400+ charts screened for eligibility (~300 eligible; manuscript under review, unpublished) — SES–HUC <span class=\"pending-tag\">[PENDING: written authorization]</span>",
+        spec_5k: "Retrospective Archive",
+        spec_5v: "200+ charts in 10-year archive (internal dataset, unpublished) — U. de Manizales <span class=\"pending-tag\">[PENDING: written authorization]</span> & Legal Medicine <span class=\"pending-tag\">[PENDING: written authorization]</span>",
+        spec_6k: "Research & Limits",
+        spec_6v: "DELFIN (U. de Guadalajara <span class=\"pending-tag\">[PENDING: written authorization]</span>), SiMeNutrO, Medical Genomics, 3 oral presentations · English B2 · Non-CRO · ICH-GCP in progress",
+        kpi_hosp: "Hospital screening (unpublished)",
+        kpi_arch: "10-yr archive review (unpublished)",
+        kpi_pon: "Verifiable presentations",
+        kpi_gcp_val: "In progress",
+        kpi_gcp: "ICH-GCP training (not yet certified)",
+        srv_eyebrow: "01 // MODULAR SERVICES & DIRECT QUOTER",
+        srv_title: "Services, Reference Rates in USD & Scope Quoter",
+        srv_terms: "Reference rates in USD · COP converted at quote-date FX (TRM) · Fixed-scope milestones: 50% upfront / 50% delivery",
+        trm_input_lbl: "FX (COP/USD):",
+        trm_reset_btn: "Reset SFC TRM",
+        pilot_banner_title: "Entry Pilot Offer — Scoped Methodological Validation",
+        pilot_scope: "<strong>Scope:</strong> 1 bounded deliverable built solely from public sources or drafts without patient data: (a) critical mini-synthesis of 1 cardiometabolic question with 3–5 verified references (PMID/NCT), summary table, and bias matrix (2–3 pages, ES or EN), or (b) methodological review of 1 I/E draft and up to 15 proposed clinical variables.",
+        pilot_eta: "<strong>Reference turnaround:</strong> 3–4 business days from scope confirmation.",
+        pilot_excl: "<strong>Explicit exclusions:</strong> excludes chart extraction or EMR access, excludes personal patient data, excludes primary statistical analysis or code execution on real datasets, and excludes CRO, IRB, or regulatory filing roles (INVIMA/FDA/EMA).",
+        pilot_cta: "Select pilot in quoter →",
         presets_lbl: "Quick scenarios:",
+        grp_pilot: "Entry pilot offer (public sources only / no patient data)",
+        grp_main: "Three core offers (reference rates in USD)",
+        grp_addon: "Conditional add-on service · Strictly under institutional agreement & ethics approval",
         scope_toggle: "View scope & deliverables",
-        s1_name: "RWE Dossier — Literature Radar & Critical Evidence Synthesis",
-        s1_desc: "Structured search across PubMed, ClinicalTrials.gov, and guidelines (KDIGO, AHA, ESC, ICH M14); observational bias matrix & external validity review. Turnaround: 5–7 business days.",
-        s2a_name: "I/E Eligibility Matrix + Clinical Data Dictionary Design",
-        s2a_desc: "Biologically plausible eligibility criteria, analyte unit harmonization, and Zero-PHI data-cleaning rules. Turnaround: 5–10 business days.",
-        s2b_name: "Clinical Chart Audit / Variable Extraction (per 100-chart batch)",
-        s2b_desc: "Systematic chart review across de-identified datasets or authorized institutional workflows (hourly option: $22 USD/h · $94,600 COP/h). Combining S2a + S2b automatically applies a $100 USD discount on batch 1.",
-        s3_name: "Dual B2B Content Pack (Critique + LI EN / IG ES Carousels + X Thread)",
-        s3_desc: "Critical appraisal of a verifiable PMID/NCT source rendered as an English LinkedIn technical PDF, Spanish visual Instagram carousel, and X thread. Turnaround: 3–4 business days.",
-        ret_name: "Monthly B2B Editorial Retainer (4 bilingual pieces/month)",
-        ret_desc: "Continuous weekly scientific writing cadence at $168.75 USD/piece (~9% savings over single-piece engagements).",
-        unit_fixed: "Fixed fee",
+        p0_name: "Scoped Pilot (Public Mini-Synthesis or I/E Draft Review)",
+        p0_desc: "1 cardiometabolic question with 3–5 PMID/NCT citations & bias audit, or review of 1 I/E matrix (up to 15 variables). Turnaround: 3–4 business days. Excludes EMR charts, personal data, primary biostatistics, and CRO duties.",
+        s1_name: "Critical Evidence Synthesis",
+        s1_desc: "Structured search across PubMed, ClinicalTrials.gov, and guidelines (KDIGO, AHA, ESC, ICH M14); observational bias matrix and LATAM external validity. Turnaround: 5–7 business days.",
+        s2a_name: "Criteria & Variables Design",
+        s2a_desc: "Clinical inclusion/exclusion rules, variable dictionary, lab unit harmonization, and data-minimization guidelines (pending legal review). Turnaround: 5–10 business days.",
+        s3_name: "Scientific Content (per piece)",
+        s3_desc: "Critical appraisal of a verifiable PMID/NCT study adapted into an English technical PDF (LinkedIn), Spanish visual carousel (Instagram), and X thread. Turnaround: 3–4 business days.",
+        ret_name: "Monthly Scientific Content (4 pieces/mo EN/ES)",
+        ret_desc: "Weekly editorial cadence with verifiable citations (PMID/NCT) at $168.75 USD/piece (~9% savings over single pieces).",
+        s2b_name: "Add-on Service: Medical Chart Extraction (per 100-chart batch)",
+        s2b_desc: "Chart review per 100-record batch (hourly reference: $22 USD/h). Pairing Criteria & Variables Design (S2a) + Add-on Extraction (S2b) applies a $100 USD combined discount on batch 1.",
+        s2b_cond: "<strong>Mandatory condition:</strong> available strictly under written institutional agreement, data-controller authorization, and active ethics committee approval.",
+        s2b_quote_warn: "Add-on chart extraction (S2b) is executed strictly after a written institutional agreement, data-controller authorization, and active ethics committee approval are in place.",
+        unit_ref: "Reference rate",
         unit_batch: "/ 100 charts",
         unit_piece: "/ piece",
         unit_month: "/ month",
         lots_lbl: "Batches",
         pcs_lbl: "Pieces",
-        quote_title: "Scope Request",
-        quote_tag: "DIRECT EMAIL",
-        combo_msg: "Cohort Bundle (S2a + Batch 1 S2b) applied: $100 USD ($430,000 COP) savings.",
-        ret_overlap_msg: "You selected single-piece S3 alongside the Monthly Retainer (already covering 4 pieces/month at $168.75 USD each).",
-        ret_overlap_btn: "Keep Retainer only",
-        quote_total_lbl: "Estimated Total:",
+        quote_title: "Reference Quote",
+        quote_tag: "USD / DAILY FX",
+        ret_overlap_msg: "You selected single-piece Content (S3) alongside the Monthly Plan (RET, 4 pieces/mo at $168.75 USD each).",
+        ret_overlap_btn: "Use Monthly Plan only",
+        quote_total_lbl: "Reference Total:",
         ctx_label: "Organization / therapeutic area (optional):",
-        ctx_placeholder: "e.g., Medical Affairs T2D / HEOR Agency",
+        ctx_placeholder: "e.g., MedComms Agency / Health Startup / Medical Team",
         horizon_label: "Target timeline:",
         hor_imm: "Immediate start (1–2 weeks)",
         hor_mon: "Monthly planning cycle",
         hor_exp: "Early scope exploration",
         btn_gmail: "Open draft in Gmail Web ↗",
-        mailto_dest: "Opens your email client to lucasfegonz@gmail.com with the itemized scope pre-filled.",
+        mailto_dest: "Opens your email client to lucasfegonz@gmail.com with quote date, daily FX, and itemized scope pre-filled.",
         email_preview_lbl: "Preview drafted email text",
         btn_select_msg: "Select text",
-        gal_eyebrow: "02 // VERIFIED DELIVERABLES & TECHNICAL PROOF",
-        gal_title: "Verifiable Deliverables Archive (Auto-Synced)",
+        smp_eyebrow: "02 // VERIFIABLE WORK SAMPLES (PUBLIC SOURCES ONLY)",
+        smp_title: "Two Sample Deliverables: Evidence Synthesis & Variable Matrix",
+        smp_note: "Built strictly from verified public sources (PubMed and ClinicalTrials.gov), with zero patient data.",
+        gal_eyebrow: "03 // PUBLICATIONS, PROTOTYPES & SIMULATIONS ARCHIVE",
+        gal_title: "Verifiable Technical Portfolio",
         search_placeholder: "Filter by PMID, NCT, or topic...",
         flt_all: "All",
         flt_evi: "Evidence & B2B Carousels",
-        flt_ing: "Zero-PHI Engineering",
+        flt_ing: "Architecture & Synthetic Demo",
         flt_met: "Methodology Simulation",
-        cv_eyebrow: "03A // AUDITED TRACK RECORD (00_GROUND_TRUTH_CV.md)",
-        cv_title: "Clinical Experience, Research & Scientific Presentations",
-        k3_1: "Charts screened",
-        k3_2: "SES–HUC",
-        k3_3: "10-yr archive",
-        k3_4: "Presentations",
-        cv_1: "<strong>Outpatient MD — SSO (Feb 2026 – Present):</strong> IPS Clínica Roque Armando López E.U. — rural/ambulatory outpatient care and leadership of Cardiovascular Risk (Nueva EPS) and Tuberculosis programs.",
-        cv_2: "<strong>Hospital Chart Screening SES–HUC (400+ charts):</strong> Floor-by-floor inpatient screening and eligibility selection of ~300 patients with Hospital Epidemiology.",
-        cv_3: "<strong>10-Year Retrospective Archive (200+ charts):</strong> Page-by-page clinical audit and cohort structuring in a University of Manizales &amp; National Institute of Legal Medicine study.",
-        cv_4: "<strong>Research &amp; Presentations:</strong> International DELFIN internship (University of Guadalajara, murine obesity model), SiMeNutrO &amp; founder of Medical Genomics; IMIG UM Research Chair; 3 oral presentations (DELFIN 2023, RREDSI 2023 &amp; 2025); ACLS/BLS AHA, PAHO Dengue, and SENA certifications.",
-        eth_eyebrow: "03B // REGULATORY BOUNDARIES & WORKFLOW",
-        eth_title: "Regulatory Scope & 4-Stage B2B Onboarding",
-        eth_1: "<strong>Non-CRO &amp; non-investigational site scope:</strong> no sponsored on-site clinical trial monitoring and no regulatory dossier submissions to INVIMA, FDA, or EMA.",
-        eth_2: "<strong>Zero PHI outside formal agreements:</strong> all S2 data curation runs strictly on de-identified records or inside authorized institutional infrastructure.",
-        eth_3: "<strong>Accurate certification status:</strong> ICH-GCP training is currently in progress and is never presented as completed prior to official diploma issuance.",
+        cv_eyebrow: "04A // VERIFIABLE CLINICAL & ACADEMIC TRACK RECORD",
+        cv_title: "Clinical Practice, Separated Screening Counts & Research",
+        k3_1: "Hospital screening (unpublished)",
+        k3_2: "10-yr archive (unpublished)",
+        k3_3: "Presentations",
+        k3_4: "English",
+        cv_1: "<strong>Outpatient MD — SSO (Feb 2026 – Present):</strong> IPS Clínica Roque Armando López E.U. — rural and ambulatory primary care, clinical lead for Cardiovascular Risk (Nueva EPS <span class=\"pending-tag\">[PENDING: written authorization]</span>) and Tuberculosis programs.",
+        cv_2: "<strong>Hospital Screening SES–HUC <span class=\"pending-tag\">[PENDING: written authorization]</span> (400+ charts):</strong> Floor-by-floor inpatient screening for eligibility assessment (~300 eligible patients) with Hospital Epidemiology; manuscript under review (not a published analysis).",
+        cv_3: "<strong>10-Year Retrospective Archive (200+ charts):</strong> Page-by-page review and internal database structuring (unpublished) in collaboration between Universidad de Manizales <span class=\"pending-tag\">[PENDING: written authorization]</span> and the National Institute of Legal Medicine <span class=\"pending-tag\">[PENDING: written authorization]</span>.",
+        cv_4: "<strong>Research &amp; Presentations:</strong> International DELFIN internship at Universidad de Guadalajara <span class=\"pending-tag\">[PENDING: written authorization]</span> (murine obesity model); SiMeNutrO &amp; founder of Medical Genomics and IMIG UM Research Chair (Universidad de Manizales <span class=\"pending-tag\">[PENDING: written authorization]</span>); 3 presentations (DELFIN 2023, RREDSI 2023 &amp; 2025); ACLS/BLS AHA, PAHO Dengue, and SENA certifications.",
+        eth_eyebrow: "04B // OPERATIONAL BOUNDARIES, DATA GOVERNANCE & WORKFLOW",
+        eth_title: "Explicit Limits, Law 1581 & Onboarding",
+        eth_1: "<strong>Non-CRO &amp; non-investigational site:</strong> no sponsored on-site trial monitoring, no healthcare provider role, and no regulatory dossier submissions to INVIMA, FDA, or EMA.",
+        eth_2: "<strong>ICH-GCP training in progress:</strong> Good Clinical Practice (ICH-GCP) training is currently in progress and is not presented as an issued certificate until official completion.",
+        eth_3: "<strong>Scope of prior chart counts:</strong> hospital screening (400+) and retrospective archive review (200+) represent operational eligibility/archiving activities rather than standalone published studies.",
+        legal_title: "Personal Data Handling (Law 1581) & Medical Record Confidentiality",
+        legal_badge: "[PENDING: legal review]",
+        legal_body: "All three core offers (evidence synthesis, criteria/variable design, and scientific content) rely strictly on public literature or variable definitions without identifiable patient data. The conditional chart-extraction add-on is structured around Colombia's Law 1581 of 2012 (data-processing principles and data-subject authorization) and statutory medical-record confidentiality (Resolution 1995 of 1999 and applicable rules): it requires a written institutional agreement, data-controller authorization, active ethics committee approval, and execution within authorized infrastructure or properly de-identified datasets. This notice does not constitute legal advice or certify verified legal compliance pending formal legal review.",
         step_1_k: "01 · Discovery",
-        step_1: "15-min scope alignment",
+        step_1: "15-min scope & language",
         step_2_k: "02 · Proposal",
-        step_2: "Fixed fee & Zero-PHI",
+        step_2: "USD, daily FX & scope",
         step_3_k: "03 · Execution",
-        step_3: "PMID/NCT & bias audit",
+        step_3: "PMID/NCT & clinical QA",
         step_4_k: "04 · Delivery",
-        step_4: "Ready dossier or PDF",
-        footer_loc: "Manizales, Colombia · Remote LATAM & Global"
+        step_4: "Dossier, matrix or pack",
+        footer_loc: "Manizales, Colombia · Remote LATAM · Non-CRO · ICH-GCP in progress"
       }
     };
 
@@ -2495,8 +3170,8 @@
         short_en: "01 Adapters",
         title_es: "Capa 1 · Adaptadores Intercambiables (adapters/)",
         title_en: "Layer 1 · Swappable Ingestion Adapters (adapters/)",
-        body_es: "Desacopla el motor clínico de cualquier proveedor institucional único. Permite leer exportaciones CSV/Excel, PDF/OCR de laboratorios externos, flujos JSON/HL7-FHIR o casos sintéticos sin reescribir la lógica médica.",
-        body_en: "Decouples the clinical engine from any single institutional vendor, supporting CSV/Excel exports, external lab PDF/OCR, JSON/HL7-FHIR payloads, or synthetic test cases without touching core logic.",
+        body_es: "Desacopla el prototipo clínico de un único proveedor local. Permite probar exportaciones CSV/Excel, PDF/OCR de laboratorio, cargas JSON/HL7-FHIR o casos sintéticos sin reescribir la lógica médica.",
+        body_en: "Decouples the clinical prototype from any single local vendor, supporting CSV/Excel exports, lab PDF/OCR, JSON/HL7-FHIR payloads, or synthetic test cases without touching core logic.",
         code: "adapters/ -> [CSV | Excel | PDF/OCR | JSON | FHIR] -> Canonical Input"
       },
       2: {
@@ -2504,33 +3179,33 @@
         short_en: "02 JSON Contract",
         title_es: "Capa 2 · Contrato Canónico JSON (v1.0.0)",
         title_en: "Layer 2 · Canonical JSON Contract (v1.0.0)",
-        body_es: "Estandariza nombres de analitos, sinónimos locales, unidades clínicas, ventanas de vigencia (<6 meses) y referencia anonimizada del caso (Cero PHI) antes del procesamiento clínico.",
-        body_en: "Standardizes lab analyte keys, local synonyms, clinical units, validity windows (<6 months), and de-identified case references (Zero PHI) prior to clinical evaluation.",
-        code: '{\n  "schema_version": "1.0.0",\n  "patient_ref": "DEMO-ANON-01",\n  "orders": [\n    { "analyte": "creatinine_serum", "value": 1.18, "unit": "mg/dL" },\n    { "analyte": "uacr", "value": 64.0, "unit": "mg/g" }\n  ]\n}'
+        body_es: "Estandariza nombres de analitos, sinónimos locales, unidades clínicas, ventanas de vigencia (<6 meses) y código de referencia no identificable en caso sintético antes del cálculo clínico.",
+        body_en: "Standardizes lab analyte keys, local synonyms, clinical units, validity windows (<6 months), and non-identifying synthetic case references prior to clinical evaluation.",
+        code: '{\n  "schema_version": "1.0.0",\n  "patient_ref": "DEMO-SINT-01",\n  "orders": [\n    { "analyte": "creatinine_serum", "value": 1.18, "unit": "mg/dL" },\n    { "analyte": "uacr", "value": 64.0, "unit": "mg/g" }\n  ]\n}'
       },
       3: {
-        short_es: "03 Motor & Anti-PHI",
-        short_en: "03 Engine & Anti-PHI",
-        title_es: "Capa 3 · Motor Clínico Blindado + Validador Anti-PHI",
-        title_en: "Layer 3 · Clinical Rules Engine + Live Anti-PHI Blocker",
-        body_es: "Genera deltas longitudinales, auditoría pre-cierre HCE, estadificación CKM 2026, mapa de riesgo KDIGO y TFGe CKD-EPI (2009 y 2021). Ejecuta validación Anti-PHI en vivo previa a cualquier exportación JSON.",
-        body_en: "Computes longitudinal deltas, pre-closure chart audit flags, CKM 2026 staging, KDIGO risk mapping, and CKD-EPI eGFR (2009 & 2021), running live Anti-PHI sanitization before JSON export.",
-        code: "Deltas -> CKM 2026 + CKD-EPI 2021 + KDIGO -> validateBlindadaOutput() [0 PHI]"
+        short_es: "03 Motor & Filtro",
+        short_en: "03 Engine & Filter",
+        title_es: "Capa 3 · Motor Clínico + Filtro Demostrativo de Identificadores",
+        title_en: "Layer 3 · Clinical Rules Engine + Local Identifier Filter Demo",
+        body_es: "Calcula deltas longitudinales, auditoría de exámenes mínimos, estadificación CKM 2026, mapa de riesgo KDIGO y TFGe CKD-EPI (2009 y 2021). Incluye un filtro demostrativo que bloquea campos identificables antes de exportar JSON ([PENDIENTE: revisión jurídica]).",
+        body_en: "Computes longitudinal deltas, minimum panel coverage flags, CKM 2026 staging, KDIGO risk mapping, and CKD-EPI eGFR (2009 & 2021), plus a local identifier-blocking filter prior to JSON export ([PENDING: legal review]).",
+        code: "Deltas -> CKM 2026 + CKD-EPI 2021 + KDIGO -> filterIdentifiersDemo() [Synthetic]"
       }
     };
 
     const PAYLOAD_SAMPLES = {
       clean: {
-        case_ref: "DEMO-ANON-01",
+        case_ref: "DEMO-SINT-01",
         ckm_stage: "Stage 3 (Subclinical Renal-CV)",
         kdigo_risk: "High (G3a A2)",
         egfr_ckdepi_2021: 58.4
       },
       dirty: {
-        case_ref: "DEMO-TEST-02",
-        nombre_paciente: "Juan Carlos Perez Gomez",
-        cedula: "CC 1053800111",
-        telefono: "+57 300 555 0199",
+        case_ref: "DEMO-SINT-02",
+        nombre_paciente: "Caso Ficticio Demo",
+        cedula: "ID-SINTETICO-000",
+        telefono: "+57 300 000 0000",
         ckm_stage: "Stage 3"
       }
     };
@@ -2552,13 +3227,13 @@
         return `$${s} USD`;
       }
       const copLocale = currentLang === 'en' ? 'en-US' : 'es-CO';
-      return `$${Math.round(usd * TRM).toLocaleString(copLocale)} COP`;
+      return `$${Math.round(usd * currentTrm).toLocaleString(copLocale)} COP`;
     }
 
     function fmtAltMoney(usd) {
       const copLocale = currentLang === 'en' ? 'en-US' : 'es-CO';
       if (currentCur === 'USD') {
-        return `$${Math.round(usd * TRM).toLocaleString(copLocale)} COP · ref. TRM $4,300`.replace('$4,300', currentLang === 'es' ? '$4.300' : '$4,300');
+        return `$${Math.round(usd * currentTrm).toLocaleString(copLocale)} COP (TRM $${fmtTrmNumber(currentTrm)})`;
       }
       const s = Number.isInteger(usd)
         ? usd.toLocaleString('en-US')
@@ -2569,12 +3244,12 @@
     function fmtPresetPrice(usd) {
       return currentCur === 'USD'
         ? `$${usd.toLocaleString('en-US')} USD`
-        : `$${Math.round(usd * TRM / 1000).toLocaleString(currentLang === 'en' ? 'en-US' : 'es-CO')}k COP`;
+        : `$${Math.round(usd * currentTrm / 1000).toLocaleString(currentLang === 'en' ? 'en-US' : 'es-CO')}k COP`;
     }
 
     function renderLens() {
-      const d = LENS_DATA[activeLens];
-      ['ma', 'heor', 'health'].forEach(k => {
+      const d = LENS_DATA[activeLens] || LENS_DATA.medcomms;
+      ['medcomms', 'startups', 'research', 'regional'].forEach(k => {
         const b = document.getElementById(`lens-btn-${k}`);
         if (b) b.className = k === activeLens ? 'lens-tab is-active' : 'lens-tab';
       });
@@ -2588,7 +3263,7 @@
     }
 
     function applyLensPreset() {
-      const targetPreset = LENS_DATA[activeLens].preset;
+      const targetPreset = (LENS_DATA[activeLens] || LENS_DATA.medcomms).preset;
       applyPreset(targetPreset);
       const sec = document.getElementById('servicios');
       if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2601,10 +3276,12 @@
 
     function applyPreset(name) {
       const map = {
-        pilot: { checks: ['S3'], s2b: 1, s3: 1 },
+        pilot300: { checks: ['P0'], s2b: 1, s3: 1 },
         dossier: { checks: ['S1'], s2b: 1, s3: 1 },
-        combo: { checks: ['S2a', 'S2b'], s2b: 1, s3: 1 },
-        retainer: { checks: ['RET'], s2b: 1, s3: 1 }
+        design: { checks: ['S2a'], s2b: 1, s3: 1 },
+        content: { checks: ['S3'], s2b: 1, s3: 1 },
+        retainer: { checks: ['RET'], s2b: 1, s3: 1 },
+        combo: { checks: ['S2a', 'S2b'], s2b: 1, s3: 1 }
       };
       const cfg = map[name];
       if (!cfg) return;
@@ -2618,17 +3295,21 @@
 
     function updatePresetStripUI(activeSet, qtyS2b, qtyS3) {
       const labels = {
-        pilot: currentLang === 'en' ? `Content Pilot (S3 · ${fmtPresetPrice(185)})` : `Piloto Contenido (S3 · ${fmtPresetPrice(185)})`,
-        dossier: currentLang === 'en' ? `RWE Dossier (S1 · ${fmtPresetPrice(800)})` : `Dossier RWE (S1 · ${fmtPresetPrice(800)})`,
-        combo: currentLang === 'en' ? `Cohort Bundle (S2a+S2b · ${fmtPresetPrice(1000)})` : `Combo Cohorte (S2a+S2b · ${fmtPresetPrice(1000)})`,
-        retainer: currentLang === 'en' ? `Monthly Retainer (RET · ${fmtPresetPrice(675)}/mo)` : `Retainer Mensual (RET · ${fmtPresetPrice(675)}/mes)`
+        pilot300: currentLang === 'en' ? `Pilot (P0 · ${fmtPresetPrice(300)})` : `Piloto (P0 · ${fmtPresetPrice(300)})`,
+        dossier: currentLang === 'en' ? `Synthesis (S1 · ${fmtPresetPrice(800)})` : `Síntesis (S1 · ${fmtPresetPrice(800)})`,
+        design: currentLang === 'en' ? `Criteria & Vars (S2a · ${fmtPresetPrice(625)})` : `Criterios/Vars (S2a · ${fmtPresetPrice(625)})`,
+        content: currentLang === 'en' ? `Content Piece (S3 · ${fmtPresetPrice(185)})` : `Contenido (S3 · ${fmtPresetPrice(185)})`,
+        retainer: currentLang === 'en' ? `Monthly Plan (RET · ${fmtPresetPrice(675)}/mo)` : `Plan Mensual (RET · ${fmtPresetPrice(675)}/mes)`,
+        combo: currentLang === 'en' ? `Criteria + Add-on (S2a+S2b · ${fmtPresetPrice(1000)})` : `Criterios + Adic. (S2a+S2b · ${fmtPresetPrice(1000)})`
       };
       const arr = Array.from(activeSet).sort().join(',');
       const match =
-        arr === 'S3' && qtyS3 === 1 ? 'pilot' :
+        arr === 'P0' ? 'pilot300' :
         arr === 'S1' ? 'dossier' :
-        arr === 'S2a,S2b' && qtyS2b === 1 ? 'combo' :
-        arr === 'RET' ? 'retainer' : '';
+        arr === 'S2a' ? 'design' :
+        arr === 'S3' && qtyS3 === 1 ? 'content' :
+        arr === 'RET' ? 'retainer' :
+        arr === 'S2a,S2b' && qtyS2b === 1 ? 'combo' : '';
 
       document.querySelectorAll('.preset-btn').forEach(b => {
         const p = b.getAttribute('data-preset');
@@ -2645,7 +3326,6 @@
       const cur = parseInt(inp.value || '1', 10);
       const next = Math.min(max, Math.max(min, cur + delta));
       inp.value = String(next);
-      // Auto-select corresponding service checkbox if user adjusts quantity
       const code = field === 's2b' ? 'S2b' : 'S3';
       const chk = document.querySelector(`.srv-check[data-code="${code}"]`);
       if (chk && !chk.checked) chk.checked = true;
@@ -2661,9 +3341,19 @@
         el.innerHTML = `<ul>${bullets.map(b => `<li>${escHtml(b)}</li>`).join('')}</ul>`;
         if (btn) {
           const isOpen = el.classList.contains('is-open');
-          btn.textContent = currentLang === 'en'
-            ? (isOpen ? 'Hide scope details' : 'View scope & deliverables')
-            : (isOpen ? 'Ocultar alcance' : 'Ver alcance y entregables');
+          if (code === 'P0') {
+            btn.textContent = currentLang === 'en'
+              ? (isOpen ? 'Hide scope & exclusions' : 'View scope & exclusions')
+              : (isOpen ? 'Ocultar alcance y exclusiones' : 'Ver alcance y exclusiones');
+          } else if (code === 'S2b') {
+            btn.textContent = currentLang === 'en'
+              ? (isOpen ? 'Hide scope & requirements' : 'View scope & requirements')
+              : (isOpen ? 'Ocultar alcance y requisitos' : 'Ver alcance y requisitos');
+          } else {
+            btn.textContent = currentLang === 'en'
+              ? (isOpen ? 'Hide scope details' : 'View scope & deliverables')
+              : (isOpen ? 'Ocultar alcance' : 'Ver alcance y entregables');
+          }
         }
       });
     }
@@ -2701,21 +3391,21 @@
 
     function computeEtaString(activeSet) {
       if (activeSet.size === 0) {
-        return currentLang === 'en' ? 'Estimated turnaround: To be scoped' : 'Plazo estimado: Por definir en discovery';
+        return currentLang === 'en' ? 'Reference turnaround: To be scoped' : 'Plazo de referencia: Por definir';
       }
       if (activeSet.has('S2a') && activeSet.has('S2b')) {
-        return currentLang === 'en' ? 'Estimated turnaround: 10–15 business days' : 'Plazo estimado: 10–15 días hábiles';
+        return currentLang === 'en' ? 'Reference turnaround: 10–15 business days (subject to agreement & IRB)' : 'Plazo de referencia: 10–15 días hábiles (sujeto a convenio y aval ético)';
       }
       if (activeSet.has('S2a') || activeSet.has('S2b')) {
-        return currentLang === 'en' ? 'Estimated turnaround: 5–10 business days' : 'Plazo estimado: 5–10 días hábiles';
+        return currentLang === 'en' ? 'Reference turnaround: 5–10 business days' : 'Plazo de referencia: 5–10 días hábiles';
       }
       if (activeSet.has('RET')) {
-        return currentLang === 'en' ? 'Cadence: 4 weekly deliverables / month' : 'Cadencia: 4 entregas semanales / mes';
+        return currentLang === 'en' ? 'Cadence: 4 weekly pieces / month' : 'Cadencia: 4 piezas semanales / mes';
       }
       if (activeSet.has('S1')) {
-        return currentLang === 'en' ? 'Estimated turnaround: 5–7 business days' : 'Plazo estimado: 5–7 días hábiles';
+        return currentLang === 'en' ? 'Reference turnaround: 5–7 business days' : 'Plazo de referencia: 5–7 días hábiles';
       }
-      return currentLang === 'en' ? 'Estimated turnaround: 3–4 business days' : 'Plazo estimado: 3–4 días hábiles';
+      return currentLang === 'en' ? 'Reference turnaround: 3–4 business days' : 'Plazo de referencia: 3–4 días hábiles';
     }
 
     function setLang(lang) {
@@ -2729,7 +3419,7 @@
         const k = el.getAttribute('data-i18n');
         if (!I18N[lang] || !I18N[lang][k]) return;
         const val = I18N[lang][k];
-        if (val.includes('<strong>')) el.innerHTML = val;
+        if (val.includes('<')) el.innerHTML = val;
         else el.textContent = val;
       });
 
@@ -2738,9 +3428,14 @@
       const srcInp = document.getElementById('deliv-search');
       if (srcInp) srcInp.placeholder = I18N[lang].search_placeholder;
 
+      document.querySelectorAll('.price-tag').forEach(el => {
+        el.textContent = fmtMoney(parseFloat(el.getAttribute('data-usd')));
+      });
+
       renderLens();
       renderScopeDrawers();
       recalcBudget();
+      renderSamples();
       renderFilterButtons();
       renderGalleryList();
       renderGalleryDetail();
@@ -2758,6 +3453,7 @@
     }
 
     function recalcBudget() {
+      renderTrmReadout();
       const checks = Array.from(document.querySelectorAll('.srv-check'));
       const active = new Set();
       let totalUsd = 0;
@@ -2781,17 +3477,18 @@
         if (code === 'S2b') {
           const sub = base * qtyS2b;
           totalUsd += sub;
-          lines.push({ label: `S2b · ${currentLang === 'es' ? 'Auditoría' : 'Audit'} (x${qtyS2b} ${currentLang === 'es' ? 'lote' : 'batch'}${qtyS2b > 1 ? (currentLang === 'es' ? 's' : 'es') : ''})`, usd: sub });
+          lines.push({ label: `S2b · ${currentLang === 'es' ? 'Adicional extracción HCE' : 'Add-on Chart Extraction'} (x${qtyS2b} ${currentLang === 'es' ? 'lote' : 'batch'}${qtyS2b > 1 ? (currentLang === 'es' ? 's' : 'es') : ''})`, usd: sub });
         } else if (code === 'S3') {
           const sub = base * qtyS3;
           totalUsd += sub;
-          lines.push({ label: `S3 · ${currentLang === 'es' ? 'Contenido B2B' : 'B2B Content'} (x${qtyS3})`, usd: sub });
+          lines.push({ label: `S3 · ${currentLang === 'es' ? 'Contenido científico' : 'Scientific Content'} (x${qtyS3})`, usd: sub });
         } else {
           totalUsd += base;
           const lblMap = {
-            S1: 'S1 · Dossier RWE',
-            S2a: currentLang === 'es' ? 'S2a · Matriz I/E + Diccionario' : 'S2a · I/E Matrix + Dictionary',
-            RET: currentLang === 'es' ? 'RET · Retainer 4 piezas/mes' : 'RET · Monthly Retainer (4 pieces)'
+            P0: currentLang === 'es' ? 'P0 · Piloto acotado' : 'P0 · Scoped Pilot',
+            S1: currentLang === 'es' ? 'S1 · Síntesis crítica de evidencia' : 'S1 · Critical Evidence Synthesis',
+            S2a: currentLang === 'es' ? 'S2a · Diseño de criterios y variables' : 'S2a · Criteria & Variables Design',
+            RET: currentLang === 'es' ? 'RET · Contenido mensual (4 piezas)' : 'RET · Monthly Content (4 pieces)'
           };
           lines.push({ label: lblMap[code], usd: base });
         }
@@ -2799,11 +3496,20 @@
 
       const hasCombo = active.has('S2a') && active.has('S2b');
       const comboBadge = document.getElementById('combo-badge');
+      const discCopStr = `$${Math.round(100 * currentTrm).toLocaleString(currentLang === 'en' ? 'en-US' : 'es-CO')} COP`;
       if (hasCombo) {
         totalUsd -= 100;
+        comboBadge.textContent = currentLang === 'es'
+          ? `Descuento combinado aplicado (S2a + 1er lote S2b adicional): -$100 USD (-${discCopStr}). Sujeto a convenio institucional y aprobación ética.`
+          : `Combined discount applied (S2a + Batch 1 add-on S2b): -$100 USD (-${discCopStr}). Subject to institutional agreement & ethics approval.`;
         comboBadge.style.display = 'block';
       } else {
         comboBadge.style.display = 'none';
+      }
+
+      const s2bWarn = document.getElementById('s2b-cond-warn');
+      if (s2bWarn) {
+        s2bWarn.style.display = active.has('S2b') ? 'block' : 'none';
       }
 
       const overlapWarn = document.getElementById('ret-overlap-warn');
@@ -2813,10 +3519,10 @@
 
       const linesEl = document.getElementById('quote-lines');
       if (lines.length === 0) {
-        linesEl.innerHTML = `<p>${currentLang === 'es' ? 'Selecciona al menos un servicio para armar la solicitud.' : 'Select at least one service to prepare the email request.'}</p>`;
+        linesEl.innerHTML = `<p>${currentLang === 'es' ? 'Selecciona al menos un servicio para preparar la cotización.' : 'Select at least one service to prepare the quote.'}</p>`;
       } else {
         linesEl.innerHTML = lines.map(l => `<div class="quote-line"><span>${escHtml(l.label)}</span><span class="mono tabular" style="font-weight:600;color:var(--ink-primary);">${fmtMoney(l.usd)}</span></div>`).join('')
-          + (hasCombo ? `<div class="quote-line is-discount"><span>Combo S2a + S2b</span><span class="mono tabular">-${fmtMoney(100)}</span></div>` : '');
+          + (hasCombo ? `<div class="quote-line is-discount"><span>${currentLang === 'es' ? 'Descuento S2a + S2b (1er lote)' : 'S2a + S2b Discount (batch 1)'}</span><span class="mono tabular">-${fmtMoney(100)}</span></div>` : '');
       }
 
       document.getElementById('quote-total-primary').textContent = fmtMoney(totalUsd);
@@ -2831,35 +3537,40 @@
       const ctxVal = (document.getElementById('client-context').value || '').trim();
       const horSel = document.getElementById('client-horizon');
       const horText = horSel ? horSel.options[horSel.selectedIndex].text : '';
+      const trmNote = getTrmCaption();
 
       const subject = currentLang === 'es'
-        ? `Solicitud de Alcance Pulso RWE — ${lines.map(x => x.label.split(' · ')[0]).join(' + ') || 'Consulta B2B'}`
-        : `Pulso RWE Scope Request — ${lines.map(x => x.label.split(' · ')[0]).join(' + ') || 'B2B Inquiry'}`;
+        ? `Cotización de Referencia Pulso RWE — ${lines.map(x => x.label.split(' · ')[0]).join(' + ') || 'Consulta'}`
+        : `Pulso RWE Reference Quote — ${lines.map(x => x.label.split(' · ')[0]).join(' + ') || 'Inquiry'}`;
 
       const bodyLines = currentLang === 'es' ? [
         "Hola Dr. Lucas González,",
         "",
-        "Solicito cotización formal y cronograma de inicio para el siguiente alcance en Pulso RWE:",
+        "Solicito revisión de alcance y cronograma para la siguiente cotización de referencia en Pulso RWE:",
+        `- ${trmNote}`,
         ...(ctxVal ? [`- Organización / Área terapéutica: ${ctxVal}`] : []),
         ...(horText ? [`- Horizonte estimado: ${horText}`] : []),
-        ...(lines.length ? lines.map(l => `- ${l.label}: ${fmtMoney(l.usd)}`) : ["- Pendiente definir módulo en llamada de discovery (15 min)"]),
-        ...(hasCombo ? [`- Descuento Combo S2a + S2b aplicado: -${fmtMoney(100)}`] : []),
-        `- Inversión estimada (${currentCur}): ${fmtMoney(totalUsd)} | ${fmtAltMoney(totalUsd)}`,
+        ...(lines.length ? lines.map(l => `- ${l.label}: ${fmtMoney(l.usd)}`) : ["- Pendiente definir alcance"]),
+        ...(hasCombo ? [`- Descuento combinado S2a + S2b (1er lote): -${fmtMoney(100)}`] : []),
+        ...(active.has('S2b') ? ["- Condición S2b: extracción sujeta a convenio institucional escrito, autorización del responsable de datos y aprobación vigente de comité de ética."] : []),
+        `- Total de referencia (${currentCur}): ${fmtMoney(totalUsd)} | ${fmtAltMoney(totalUsd)}`,
         `- ${splitStr}`,
         "",
-        "Quedo atento a tu disponibilidad para un discovery de 15 minutos."
+        "Quedo atento a tu disponibilidad para confirmar alcance."
       ] : [
         "Hello Dr. Lucas González,",
         "",
-        "I would like to request a formal scope proposal and timeline for the following Pulso RWE services:",
+        "I would like to confirm scope and timeline for the following Pulso RWE reference quote:",
+        `- ${trmNote}`,
         ...(ctxVal ? [`- Organization / Therapeutic Area: ${ctxVal}`] : []),
         ...(horText ? [`- Target timeline: ${horText}`] : []),
-        ...(lines.length ? lines.map(l => `- ${l.label}: ${fmtMoney(l.usd)}`) : ["- To be scoped in a 15-min discovery call"]),
-        ...(hasCombo ? [`- Cohort Bundle S2a + S2b applied: -${fmtMoney(100)}`] : []),
-        `- Estimated budget (${currentCur}): ${fmtMoney(totalUsd)} | ${fmtAltMoney(totalUsd)}`,
+        ...(lines.length ? lines.map(l => `- ${l.label}: ${fmtMoney(l.usd)}`) : ["- Scope to be defined"]),
+        ...(hasCombo ? [`- Combined S2a + S2b discount (batch 1): -${fmtMoney(100)}`] : []),
+        ...(active.has('S2b') ? ["- S2b Condition: extraction requires a written institutional agreement, data-controller authorization, and active ethics committee approval."] : []),
+        `- Reference total (${currentCur}): ${fmtMoney(totalUsd)} | ${fmtAltMoney(totalUsd)}`,
         `- ${splitStr}`,
         "",
-        "Please let me know your availability for a brief 15-minute alignment call."
+        "Please let me know your availability to review scope."
       ];
       const bodyStr = bodyLines.join("\n");
 
@@ -2880,7 +3591,7 @@
       updatePresetStripUI(active, qtyS2b, qtyS3);
     }
 
-    /* Section 02: Deliverables Gallery */
+    /* Section 03: Deliverables Gallery */
     function renderFilterButtons() {
       const counts = {
         all: DELIVERABLES_CATALOG.length,
@@ -2916,7 +3627,7 @@
       const inp = document.getElementById('deliv-search');
       const clr = document.getElementById('search-clear-btn');
       currentSearch = (inp.value || '').trim().toLowerCase();
-      if (clr) clr.style.display = currentSearch ? 'inline-block' : 'none';
+      if (clr) clr.style.display = currentSearch ? 'inline-flex' : 'none';
       const filtered = getFilteredDeliverables();
       if (filtered.length && !filtered.some(d => d.id === activeDelivId)) {
         activeDelivId = filtered[0].id;
@@ -2981,7 +3692,8 @@
     function renderGalleryList() {
       const items = getFilteredDeliverables();
       const metaEl = document.getElementById('gal-sync-meta');
-      metaEl.textContent = `${DELIVERABLES_META.source} · Sync: ${DELIVERABLES_META.updated_at} (${DELIVERABLES_CATALOG.length})`;
+      const updatedLbl = currentLang === 'en' ? 'Updated' : 'Actualizado';
+      metaEl.textContent = `${DELIVERABLES_META.source} · ${updatedLbl}: ${DELIVERABLES_META.updated_at} (${DELIVERABLES_CATALOG.length})`;
       const listEl = document.getElementById('deliv-list');
       if (!items.length) {
         listEl.innerHTML = `<div style="padding:18px;font-size:12.5px;color:var(--ink-muted);">${currentLang === 'en' ? 'No deliverables match the current search.' : 'Ningún entregable coincide con el filtro actual.'}</div>`;
@@ -3029,7 +3741,6 @@
         { lbl: currentLang === 'en' ? 'Renal events' : 'Eventos renales', hr: 0.86, lo: 0.76, hi: 0.97 },
         { lbl: currentLang === 'en' ? 'All-cause mortality' : 'Mortalidad total', hr: 0.69, lo: 0.62, hi: 0.77 }
       ];
-      // Map domain 0.50 -> 165px, 1.10 -> 435px (width 270px)
       const xOf = v => (165 + ((v - 0.50) / 0.60) * 270).toFixed(1);
       const nullX = xOf(1.0);
       const svgRows = rows.map((r, idx) => {
@@ -3112,11 +3823,11 @@
         const sample = PAYLOAD_SAMPLES[activePhiMode];
         const audit = validateBlindadaOutput(sample);
         const statusTxt = audit.ok
-          ? (currentLang === 'en' ? 'APPROVED · 0 PHI identifiers detected' : 'APROBADO · 0 campos PHI detectados')
-          : (currentLang === 'en' ? `BLOCKED · ${audit.flagged.length} PHI keys intercepted (${audit.flagged.join(', ')})` : `BLOQUEADO · ${audit.flagged.length} campos PHI interceptados (${audit.flagged.join(', ')})`);
+          ? (currentLang === 'en' ? 'APPROVED (DEMO) · 0 identifier keys detected in synthetic payload [PENDING: legal review]' : 'APROBADO (DEMO) · 0 campos identificables detectados en caso sintético [PENDIENTE: revisión jurídica]')
+          : (currentLang === 'en' ? `BLOCKED (DEMO) · ${audit.flagged.length} identifier keys intercepted (${audit.flagged.join(', ')})` : `BLOQUEADO (DEMO) · ${audit.flagged.length} campos identificables interceptados (${audit.flagged.join(', ')})`);
 
         layerHtml = `<div class="viz-panel">
-          <p class="viz-title">${currentLang === 'en' ? 'Portable Architecture Inspector (LIS-Agnostic)' : 'Inspector de Arquitectura Portable (Desacoplado de LIS)'}</p>
+          <p class="viz-title">${currentLang === 'en' ? 'Portable Architecture Inspector (LIS-Agnostic Prototype)' : 'Inspector de Arquitectura Portable (Prototipo Desacoplado de LIS)'}</p>
           <div class="layer-steps">
             ${[1, 2, 3].map((n, idx) => `
               <button type="button" onclick="selectLayer(${n})" class="layer-btn ${activeLayer === n ? 'is-active' : ''}">${escHtml(currentLang === 'en' ? LAYERS[n].short_en : LAYERS[n].short_es)}</button>
@@ -3129,10 +3840,10 @@
 
           <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-              <span class="viz-title">${currentLang === 'en' ? 'Live Anti-PHI Firewall Simulator' : 'Simulador en Vivo · Validador Anti-PHI'}</span>
+              <span class="viz-title">${currentLang === 'en' ? 'Local Identifier Filter Simulator (Synthetic Data)' : 'Simulador Demostrativo · Filtro de Identificadores (Caso Sintético)'}</span>
               <div class="seg-group">
                 <button type="button" onclick="setPhiMode('clean')" class="seg-btn ${activePhiMode === 'clean' ? 'is-active' : ''}">${currentLang === 'en' ? 'Clean Synthetic' : 'Caso Sintético OK'}</button>
-                <button type="button" onclick="setPhiMode('dirty')" class="seg-btn ${activePhiMode === 'dirty' ? 'is-active' : ''}">${currentLang === 'en' ? 'Injected PHI' : 'Payload con PHI'}</button>
+                <button type="button" onclick="setPhiMode('dirty')" class="seg-btn ${activePhiMode === 'dirty' ? 'is-active' : ''}">${currentLang === 'en' ? 'With Test Identifiers' : 'Con Campos de Prueba'}</button>
               </div>
             </div>
             <pre class="code-pre">${escHtml(JSON.stringify(sample, null, 2))}</pre>
@@ -3201,7 +3912,7 @@
       if (!box || !st) return;
       const lIn = currentLang === 'en' ? 'Client input' : 'Aporte del cliente';
       const lOut = currentLang === 'en' ? 'Pulso RWE output' : 'Entrega Pulso RWE';
-      const lCtrl = currentLang === 'en' ? 'QA / Zero-PHI control' : 'Control / Cero PHI';
+      const lCtrl = currentLang === 'en' ? 'QA & legal boundary' : 'Control y marco de datos';
       box.innerHTML = `
         <p class="onb-detail-row"><strong>${lIn}:</strong> ${escHtml(currentLang === 'en' ? st.in_en : st.in_es)}</p>
         <p class="onb-detail-row"><strong>${lOut}:</strong> ${escHtml(currentLang === 'en' ? st.out_en : st.out_es)}</p>
@@ -3218,7 +3929,7 @@
       const prog = document.getElementById('read-progress');
       if (prog) prog.style.width = `${pct.toFixed(1)}%`;
 
-      const ids = ['servicios', 'entregables', 'respaldo'];
+      const ids = ['servicios', 'muestras', 'entregables', 'respaldo'];
       let currentSec = ids[0];
       ids.forEach(id => {
         const el = document.getElementById(id);
@@ -3236,11 +3947,13 @@
     renderLens();
     renderScopeDrawers();
     recalcBudget();
+    renderSamples();
     renderFilterButtons();
     renderGalleryList();
     renderGalleryDetail();
     renderOnboarding();
     updateScrollEffects();
+    fetchOfficialTrm();
   </script>
 </body>
 </html>
