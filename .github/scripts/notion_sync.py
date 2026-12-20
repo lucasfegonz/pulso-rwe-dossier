@@ -20,7 +20,7 @@ import subprocess
 import tempfile
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -477,23 +477,72 @@ def cmd_weekly_summary() -> None:
             continue
         tema_counts[est] = tema_counts.get(est, 0) + 1
 
-    # 3. CRM (bruto y ponderado en oportunidades activas)
+    # 3. CRM (separar ESTRATEGICO vs PROSPECTO outbound real)
+    def _business_days_since(iso_date: str) -> int | None:
+        if not iso_date:
+            return None
+        try:
+            d0 = datetime.strptime(iso_date[:10], "%Y-%m-%d").date()
+        except ValueError:
+            return None
+        d1 = datetime.now(timezone.utc).date()
+        if d1 <= d0:
+            return 0
+        days = 0
+        cur = d0
+        while cur < d1:
+            cur = date.fromordinal(cur.toordinal() + 1)
+            if cur.weekday() < 5:
+                days += 1
+        return days
+
     crm_pipes: dict[str, dict[str, Any]] = {}
+    out_states: dict[str, int] = {}
+    fu1_due = 0
+    fu2_due = 0
+    contacted_total = 0
+    solicitud_activa = 0
+    rebotados = 0
     for row in crm:
         p = row.get("properties", {})
-        pipe = get_page_prop_text(p.get("Pipeline", {})) or "General"
-        etapa = get_page_prop_text(p.get("Etapa", {})) or "Identificado"
-        val = p.get("Valor_Estimado_USD", {}).get("number") or 0
-        prob = p.get("Probabilidad_Pct", {}).get("number")
-        cp = crm_pipes.setdefault(pipe, {"n": 0, "usd": 0.0, "usd_pond": 0.0, "activas": 0})
-        cp["n"] += 1
-        if etapa not in {"Descartado", "Ganado / Oferta"}:
-            cp["activas"] += 1
-            fval = float(val)
-            cp["usd"] += fval
-            cp["usd_pond"] += fval * (float(prob) if prob is not None else 0.0)
+        tipo_reg = get_page_prop_text(p.get("Tipo_Registro", {}))
+        estado_out = get_page_prop_text(p.get("Estado", {}))
+        is_prospecto = (tipo_reg == "PROSPECTO") or (tipo_reg == "" and bool(estado_out))
+        if is_prospecto:
+            st_key = estado_out or "SIN_ESTADO"
+            out_states[st_key] = out_states.get(st_key, 0) + 1
+            if st_key in {"CONTACTADO_1", "FOLLOWUP_1", "FOLLOWUP_2", "SOLICITUD_ACTIVA", "CERRADO_SIN_RESPUESTA"}:
+                contacted_total += 1
+            if st_key == "SOLICITUD_ACTIVA":
+                solicitud_activa += 1
+            if st_key == "REBOTADO":
+                rebotados += 1
+            if st_key == "CONTACTADO_1":
+                dt_s = (p.get("Fecha_Envio_1", {}).get("date") or {}).get("start") or ""
+                bd = _business_days_since(dt_s)
+                if bd is not None and bd >= 4:
+                    fu1_due += 1
+            elif st_key == "FOLLOWUP_1":
+                dt_s = (p.get("Fecha_FollowUp_1", {}).get("date") or {}).get("start") or ""
+                bd = _business_days_since(dt_s)
+                if bd is not None and bd >= 6:
+                    fu2_due += 1
+        else:
+            pipe = get_page_prop_text(p.get("Pipeline", {})) or "Estrategia"
+            etapa = get_page_prop_text(p.get("Etapa", {})) or "Identificado"
+            val = p.get("Valor_Estimado_USD", {}).get("number") or 0
+            prob = p.get("Probabilidad_Pct", {}).get("number")
+            cp = crm_pipes.setdefault(pipe, {"n": 0, "usd": 0.0, "usd_pond": 0.0, "activas": 0})
+            cp["n"] += 1
+            if etapa not in {"Descartado", "Ganado / Oferta"}:
+                cp["activas"] += 1
+                fval = float(val)
+                cp["usd"] += fval
+                cp["usd_pond"] += fval * (float(prob) if prob is not None else 0.0)
 
-    now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    now_utc = datetime.now(timezone.utc)
+    now_str = now_utc.strftime("%Y-%m-%d %H:%M UTC")
+    sso_days = (date(2027, 2, 28) - now_utc.date()).days
     lines = [f"{SUMMARY_PREFIX} (Actualizado: {now_str})"]
     for eje_name in sorted(eje_stats.keys()):
         s = eje_stats[eje_name]
@@ -504,7 +553,16 @@ def cmd_weekly_summary() -> None:
 
     ed_str = ", ".join(f"{k}:{v}" for k, v in sorted(ed_counts.items())) or "sin lotes"
     tm_str = ", ".join(f"{k}:{v}" for k, v in sorted(tema_counts.items())) or "sin temas activos"
-    lines.append(f"• Pipeline Editorial (DB2): {ed_str} | Banco de Temas activos: {tm_str}")
+    val_ready = tema_counts.get("Validado", 0)
+    lines.append(f"• Editorial (DB2): {ed_str} | Banco activos: {tm_str}" + (f" ({val_ready} listos para borrador)" if val_ready else ""))
+
+    if out_states:
+        out_str = ", ".join(f"{k}:{v}" for k, v in sorted(out_states.items()))
+        resp_rate = f"{(solicitud_activa / contacted_total) * 100:.0f}%" if contacted_total else "0%"
+        bounce_rate = f"{(rebotados / (contacted_total + rebotados)) * 100:.0f}%" if (contacted_total + rebotados) else "0%"
+        lines.append(
+            f"• Outbound B2B (DB3): {out_str} | Respuesta: {resp_rate} · Rebotes: {bounce_rate} · FU1 venc.: {fu1_due} · FU2 venc.: {fu2_due}"
+        )
 
     crm_parts: list[str] = []
     for k, v in sorted(crm_pipes.items()):
@@ -514,7 +572,10 @@ def cmd_weekly_summary() -> None:
             crm_parts.append(
                 f"{k} ({v['activas']} activas · ${int(round(v['usd']))} USD bruto / ${int(round(v['usd_pond']))} USD pond.)"
             )
-    lines.append("• CRM (DB3): " + (" · ".join(crm_parts) or "sin registros"))
+    if crm_parts:
+        lines.append("• Frentes Estratégicos (DB3): " + " · ".join(crm_parts))
+
+    lines.append(f"• Hitos críticos: Cierre SSO (2027-02-28) en {sso_days} días · Ciclo Outbound: martes")
 
     summary_text = "\n".join(lines)[:1950]
 
