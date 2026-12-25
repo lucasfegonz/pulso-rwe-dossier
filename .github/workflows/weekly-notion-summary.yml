@@ -2,8 +2,9 @@ name: Weekly 3-Axes Summary -> Notion
 
 on:
   schedule:
-    # Mondays 07:00 AM COT (12:00 UTC)
+    # Mondays 07:00 AM COT (12:00 UTC) and Tuesdays 06:30 AM COT (11:30 UTC) before outbound cycle
     - cron: "0 12 * * 1"
+    - cron: "30 11 * * 2"
   workflow_dispatch:
 
 env:

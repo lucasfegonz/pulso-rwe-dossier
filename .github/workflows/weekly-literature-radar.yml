@@ -1,0 +1,30 @@
+name: Weekly Literature Radar -> Notion
+
+on:
+  schedule:
+    # Mondays 06:30 AM COT (11:30 UTC), 30 min before weekly-summary
+    - cron: "30 11 * * 1"
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+permissions:
+  contents: read
+
+jobs:
+  literature-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scan PubMed + ClinicalTrials.gov + Europe PMC OA into Notion Banco de Temas
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python3 .github/scripts/notion_sync.py scan-literature --per-query 4 --limit 6

@@ -17,9 +17,13 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
+import time
 import urllib.error
+import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -466,9 +470,14 @@ def cmd_weekly_summary() -> None:
 
     # 2. Editorial + Banco de Temas (solo activos)
     ed_counts: dict[str, int] = {}
+    ready_lotes: list[str] = []
     for row in editorial:
-        est = get_page_prop_text(row.get("properties", {}).get("Estado_Aprobacion", {})) or "Borrador"
+        props_ed = row.get("properties", {})
+        est = get_page_prop_text(props_ed.get("Estado_Aprobacion", {})) or "Borrador"
         ed_counts[est] = ed_counts.get(est, 0) + 1
+        if est == "Copy Aprobado":
+            lote_name = get_page_prop_text(props_ed.get("ID_Lote", {})) or row.get("id", "")[:8]
+            ready_lotes.append(lote_name)
 
     tema_counts: dict[str, int] = {}
     for row in temas:
@@ -554,7 +563,11 @@ def cmd_weekly_summary() -> None:
     ed_str = ", ".join(f"{k}:{v}" for k, v in sorted(ed_counts.items())) or "sin lotes"
     tm_str = ", ".join(f"{k}:{v}" for k, v in sorted(tema_counts.items())) or "sin temas activos"
     val_ready = tema_counts.get("Validado", 0)
-    lines.append(f"• Editorial (DB2): {ed_str} | Banco activos: {tm_str}" + (f" ({val_ready} listos para borrador)" if val_ready else ""))
+    ready_str = f" | Listos carrusel: {', '.join(sorted(ready_lotes))}" if ready_lotes else ""
+    lines.append(
+        f"• Editorial (DB2): {ed_str}{ready_str} | Banco activos: {tm_str}"
+        + (f" ({val_ready} listos para redactar)" if val_ready else "")
+    )
 
     if out_states:
         out_str = ", ".join(f"{k}:{v}" for k, v in sorted(out_states.items()))
@@ -605,16 +618,379 @@ def cmd_weekly_summary() -> None:
         print("OK weekly-summary created in Notion Root.")
 
 
+def _fetch_raw(url: str, retries: int = 3) -> bytes:
+    last_exc: Exception | None = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "PharmaOS-RWE-Radar/1.0 (lucasfegonz@gmail.com)"})
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
+                time.sleep(1.2 * (attempt + 1))
+                continue
+            raise
+    assert last_exc is not None
+    raise last_exc
+
+
+def _fetch_json(url: str) -> dict[str, Any]:
+    return json.loads(_fetch_raw(url).decode("utf-8"))
+
+
+def _existing_fuente_ids() -> set[str]:
+    seen: set[str] = {"PMID:43126253", "PMID:43173026", "NCT00344513"}
+    for db_id in (EDITORIAL_DB_ID, BANCO_TEMAS_DB_ID):
+        for pg in query_all_db(db_id):
+            fid = get_page_prop_text(pg.get("properties", {}).get("Fuente_ID", {})).strip().upper()
+            if fid:
+                seen.add(fid)
+                seen.add(fid.replace("PMID:", "").strip())
+    return seen
+
+
+PUBMED_NOT_NOISE = (
+    ' NOT (survey[Title] OR questionnaire[Title] OR "cross-sectional"[Title] OR pregnancy[Title] '
+    'OR maternal[Title] OR offspring[Title] OR pediatric*[Title] OR children[Title] OR neonatal[Title] '
+    'OR "case report"[Title] OR mice[Title/Abstract] OR murine[Title/Abstract] OR ophthalmic[Title] '
+    'OR retinal[Title] OR "abstract supplement"[Title])'
+)
+
+OFF_TOPIC_TITLE_RE = re.compile(
+    r"\b(?:survey|questionnaire|maternal|pregnancy|offspring|pediatric|children|neonatal|adolescent|"
+    r"ophthalmic|retinal|mice|murine|in\s+vitro|hedonic|qualitative|experiences\s+of\s+healthcare|protocol\s+for\s+a)\b",
+    re.IGNORECASE,
+)
+
+
+def _is_off_topic_candidate(title: str, abstract: str) -> bool:
+    if len(abstract.strip()) < 80:
+        return True
+    if OFF_TOPIC_TITLE_RE.search(title or ""):
+        return True
+    return False
+
+
+def _classify_candidate(title: str, abstract: str, pub_types: list[str], source: str) -> tuple[str, str, int]:
+    blob = f"{title} {abstract} {' '.join(pub_types)}".lower()
+    is_ct_obs = (
+        source == "ClinicalTrials"
+        and any(pt.upper() == "OBSERVATIONAL" for pt in pub_types)
+        and "registry" not in title.lower()
+    )
+    if source == "ClinicalTrials" and not is_ct_obs:
+        tipo = "Ensayo Clínico / Registro"
+    elif "target trial" in blob or "emulation" in blob:
+        tipo = "Emulación Ensayo Objetivo"
+    elif "systematic review" in blob or "meta-analysis" in blob:
+        tipo = "Revisión Sistemática / Meta-análisis"
+    elif re.search(r"\b(?:ich\s*m14|fda|ema|pmda|regulatory\s+guideline)\b", blob):
+        tipo = "Guía Regulatoria (ICH/FDA/EMA)"
+    elif "safety" in blob or "adverse" in blob or "pharmacovigilance" in blob:
+        tipo = "Farmacoepidemiología / Seguridad"
+    else:
+        tipo = "Cohorte Observacional"
+
+    if any(k in blob for k in ("renal", "ckd", "egfr", "kidney", "nephro")):
+        area = "Renal / ERC"
+    elif any(k in blob for k in ("heart failure", "hfpef", "hfref", "gdmt")):
+        area = "Insuficiencia Cardíaca"
+    elif any(k in blob for k in ("ich m14", "fitness-for-use", "target trial", "immortal time", "propensity", "active comparator", "regulatory")):
+        area = "Metodología RWE / Regulatoria"
+    elif any(k in blob for k in ("tirzepatide", "semaglutide", "glp-1", "obesity", "incretin")):
+        area = "Obesidad / GLP-1 / GIP"
+    elif any(k in blob for k in ("longevity", "healthspan", "aging", "sarcopenia")):
+        area = "Longevidad Basada en Evidencia"
+    else:
+        area = "Cardiometabólico / CKM"
+
+    score = 2
+    if any(k in blob for k in ("real-world", "target trial", "observational", "cohort", "ich m14", "propensity")):
+        score += 1
+    if any(k in blob for k in ("sglt2", "glp-1", "tirzepatide", "semaglutide", "ckd", "cardiometabolic", "heart failure", "finerenone")):
+        score += 1
+    if tipo in {"Emulación Ensayo Objetivo", "Revisión Sistemática / Meta-análisis", "Guía Regulatoria (ICH/FDA/EMA)"}:
+        score += 1
+    return tipo, area, min(5, max(1, score))
+
+
+def _check_europepmc_oa(pmids: list[str]) -> dict[str, str]:
+    clean = sorted({p.strip() for p in pmids if p and p.strip().isdigit()})
+    if not clean:
+        return {}
+    oa_map: dict[str, str] = {}
+    for i in range(0, len(clean), 20):
+        chunk = clean[i : i + 20]
+        id_clause = " OR ".join(f"EXT_ID:{p}" for p in chunk)
+        url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?" + urllib.parse.urlencode({
+            "query": f"({id_clause}) AND SRC:MED AND OPEN_ACCESS:y",
+            "format": "json",
+            "resultType": "lite",
+            "pageSize": 25,
+        })
+        try:
+            data = _fetch_json(url)
+            for item in data.get("resultList", {}).get("result", []):
+                pmid = str(item.get("pmid") or "").strip()
+                pmcid = str(item.get("pmcid") or "").strip()
+                if pmid and pmcid:
+                    oa_map[pmid] = pmcid
+        except Exception as exc:
+            print(f"WARN Europe PMC OA check falló: {exc}", file=sys.stderr)
+        if i + 20 < len(clean):
+            time.sleep(0.6)
+    return oa_map
+
+
+def _scan_pubmed_query(query_name: str, term: str, retmax: int) -> list[dict[str, Any]]:
+    esearch = (
+        "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?"
+        + urllib.parse.urlencode({
+            "db": "pubmed",
+            "term": term,
+            "retmax": retmax,
+            "sort": "pub+date",
+            "retmode": "json",
+            "tool": "pharma_os_radar",
+            "email": "lucasfegonz@gmail.com",
+        })
+    )
+    pmids = _fetch_json(esearch).get("esearchresult", {}).get("idlist", [])
+    if not pmids:
+        return []
+    time.sleep(0.55)
+    efetch = (
+        "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?"
+        + urllib.parse.urlencode({
+            "db": "pubmed",
+            "id": ",".join(pmids),
+            "retmode": "xml",
+            "tool": "pharma_os_radar",
+            "email": "lucasfegonz@gmail.com",
+        })
+    )
+    xml_bytes = _fetch_raw(efetch)
+    root = ET.fromstring(xml_bytes)
+    out: list[dict[str, Any]] = []
+    for art in root.findall(".//PubmedArticle"):
+        pmid = (art.findtext(".//MedlineCitation/PMID") or "").strip()
+        if not pmid:
+            continue
+        title = sanitize_single_line("".join(art.find(".//ArticleTitle").itertext()) if art.find(".//ArticleTitle") is not None else "")
+        journal = sanitize_single_line(art.findtext(".//Journal/ISOAbbreviation") or art.findtext(".//Journal/Title") or "PubMed")
+        year = (art.findtext(".//JournalIssue/PubDate/Year") or art.findtext(".//JournalIssue/PubDate/MedlineDate") or "2026")[:4]
+        abs_parts = [sanitize_single_line("".join(el.itertext())) for el in art.findall(".//Abstract/AbstractText")]
+        abstract = " ".join(p for p in abs_parts if p)
+        if _is_off_topic_candidate(title, abstract):
+            continue
+        pub_types = [sanitize_single_line(pt.text or "") for pt in art.findall(".//PublicationTypeList/PublicationType")]
+        tipo, area, score = _classify_candidate(title, abstract, pub_types, "PubMed")
+        out.append({
+            "source": "PubMed",
+            "fuente_id": f"PMID:{pmid}",
+            "pmid_raw": pmid,
+            "fuente_url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+            "title": title[:180],
+            "journal": journal,
+            "year": year,
+            "tipo_estudio": tipo,
+            "area_terapeutica": area,
+            "score": score,
+            "consulta_radar": query_name,
+            "resumen": f"{journal} ({year}). {abstract[:380]}".strip(),
+        })
+    return out
+
+
+def _scan_clinicaltrials_query(query_name: str, term: str, retmax: int) -> list[dict[str, Any]]:
+    url = "https://clinicaltrials.gov/api/v2/studies?" + urllib.parse.urlencode({
+        "query.term": term,
+        "pageSize": retmax,
+        "sort": "LastUpdatePostDate:desc",
+        "format": "json",
+    })
+    data = _fetch_json(url)
+    out: list[dict[str, Any]] = []
+    for st in data.get("studies", []):
+        ps = st.get("protocolSection", {})
+        ident = ps.get("identificationModule", {})
+        nct = (ident.get("nctId") or "").strip()
+        if not nct:
+            continue
+        title = sanitize_single_line(ident.get("briefTitle") or ident.get("officialTitle") or nct)
+        status_mod = ps.get("statusModule", {})
+        status = status_mod.get("overallStatus", "")
+        start_d = (status_mod.get("startDateStruct") or {}).get("date", "")
+        upd_d = (status_mod.get("lastUpdatePostDateStruct") or {}).get("date", "")
+        year_raw = start_d[:4] or upd_d[:4] or str(date.today().year)
+        year = year_raw if re.match(r"^\d{4}$", year_raw) else str(date.today().year)
+        design = ps.get("designModule", {}).get("studyType", "")
+        sponsor = ps.get("sponsorCollaboratorsModule", {}).get("leadSponsor", {}).get("name", "")
+        summary = sanitize_single_line(ps.get("descriptionModule", {}).get("briefSummary") or "")
+        if _is_off_topic_candidate(title, summary):
+            continue
+        tipo, area, score = _classify_candidate(title, f"{design} {summary}", [design], "ClinicalTrials")
+        out.append({
+            "source": "ClinicalTrials",
+            "fuente_id": nct.upper(),
+            "pmid_raw": nct.upper(),
+            "fuente_url": f"https://clinicaltrials.gov/study/{nct}",
+            "title": title[:180],
+            "journal": sponsor or "ClinicalTrials.gov",
+            "year": year,
+            "tipo_estudio": tipo,
+            "area_terapeutica": area,
+            "score": score,
+            "consulta_radar": query_name,
+            "resumen": f"{design} ({status}, {year}) · {sponsor}. {summary[:340]}".strip(),
+        })
+    return out
+
+
+def cmd_scan_literature(per_query: int = 4, limit: int = 6, dry_run: bool = False) -> None:
+    existing = _existing_fuente_ids()
+    candidates: list[dict[str, Any]] = []
+
+    pm_queries = [
+        (
+            "RWE Cardiometabólico / CKM",
+            '("real-world"[Title/Abstract] OR "observational cohort"[Title/Abstract] OR "nationwide cohort"[Title/Abstract] OR "propensity score"[Title/Abstract] OR "electronic health record*"[Title/Abstract]) '
+            'AND (SGLT2*[Title/Abstract] OR "GLP-1"[Title/Abstract] OR tirzepatide[Title/Abstract] OR semaglutide[Title/Abstract] OR finerenone[Title/Abstract] OR cardiometabolic[Title/Abstract] OR "chronic kidney disease"[Title/Abstract] OR "heart failure"[Title/Abstract]) '
+            'AND ("2025"[PDAT] : "2027"[PDAT])' + PUBMED_NOT_NOISE,
+        ),
+        (
+            "Target Trial Emulation",
+            '("target trial"[Title/Abstract] OR "active-comparator new-user"[Title/Abstract] OR "new-user design"[Title/Abstract]) '
+            'AND (diabetes[Title/Abstract] OR "heart failure"[Title/Abstract] OR "chronic kidney"[Title/Abstract] OR SGLT2*[Title/Abstract] OR "GLP-1"[Title/Abstract] OR tirzepatide[Title/Abstract] OR statin*[Title/Abstract] OR antihypertensive*[Title/Abstract] OR cardiometabolic[Title/Abstract]) '
+            'AND ("2025"[PDAT] : "2027"[PDAT])' + PUBMED_NOT_NOISE,
+        ),
+        (
+            "ICH M14 / Seguridad RWD",
+            '("ICH M14"[All Fields] OR ("real-world evidence"[Title/Abstract] AND ("regulatory"[Title/Abstract] OR "pharmacoepidemiology"[Title/Abstract] OR "drug safety"[Title/Abstract] OR "post-marketing"[Title/Abstract] OR "external validity"[Title/Abstract] OR "immortal time"[Title/Abstract] OR "confounding by indication"[Title/Abstract]))) '
+            'AND ("2025"[PDAT] : "2027"[PDAT])' + PUBMED_NOT_NOISE,
+        ),
+    ]
+    for idx_q, (qname, qterm) in enumerate(pm_queries):
+        if idx_q > 0:
+            time.sleep(0.65)
+        try:
+            candidates.extend(_scan_pubmed_query(qname, qterm, per_query))
+        except Exception as exc:
+            print(f"WARN PubMed query {qname} falló: {exc}", file=sys.stderr)
+
+    try:
+        candidates.extend(
+            _scan_clinicaltrials_query(
+                "Registros & Trials CKM",
+                '(SGLT2 OR "GLP-1" OR tirzepatide OR semaglutide OR finerenone OR "heart failure" OR "chronic kidney disease") AND AREA[StudyType]OBSERVATIONAL AND AREA[StartDate]RANGE[2023-01-01,MAX]',
+                per_query,
+            )
+        )
+    except Exception as exc:
+        print(f"WARN ClinicalTrials.gov query falló: {exc}", file=sys.stderr)
+
+    # Enriquecimiento Europe PMC Open Access para priorizar artículos con texto completo
+    pm_ids = [c["pmid_raw"] for c in candidates if c.get("source") == "PubMed"]
+    oa_map = _check_europepmc_oa(pm_ids)
+    for c in candidates:
+        if c.get("source") == "PubMed":
+            pmcid = oa_map.get(c["pmid_raw"])
+            if pmcid:
+                c["pmcid"] = pmcid
+                c["score"] = min(5, int(c["score"]) + 1)
+                c["resumen"] = f"[OA Full-Text: {pmcid}] " + c["resumen"]
+            else:
+                c["resumen"] = "[Abstract only] " + c["resumen"]
+        else:
+            c["resumen"] = "[Protocol CT.gov] " + c["resumen"]
+
+    deduped: list[dict[str, Any]] = []
+    local_seen: set[str] = set(existing)
+    for c in candidates:
+        key = c["fuente_id"].upper()
+        raw = c["pmid_raw"].upper()
+        if key in local_seen or raw in local_seen:
+            continue
+        if c["score"] < 3:
+            continue
+        local_seen.add(key)
+        local_seen.add(raw)
+        deduped.append(c)
+
+    query_order = [
+        "ICH M14 / Seguridad RWD",
+        "Target Trial Emulation",
+        "RWE Cardiometabólico / CKM",
+        "Registros & Trials CKM",
+    ]
+    buckets: dict[str, list[dict[str, Any]]] = {q: [] for q in query_order}
+    for c in deduped:
+        buckets.setdefault(c["consulta_radar"], []).append(c)
+    for q in buckets:
+        buckets[q].sort(key=lambda x: (bool(x.get("pmcid")), x["score"], x["year"]), reverse=True)
+
+    selected: list[dict[str, Any]] = []
+    while len(selected) < limit:
+        added_round = False
+        for q in list(buckets.keys()):
+            if buckets[q]:
+                selected.append(buckets[q].pop(0))
+                added_round = True
+                if len(selected) >= limit:
+                    break
+        if not added_round:
+            break
+
+    today_iso = date.today().isoformat()
+    oa_count = sum(1 for item in selected if item.get("pmcid"))
+    if not dry_run:
+        for item in selected:
+            notion_request(
+                "POST",
+                "/pages",
+                {
+                    "parent": {"database_id": BANCO_TEMAS_DB_ID},
+                    "properties": {
+                        "Titulo_Tema": {"title": [{"type": "text", "text": {"content": item["title"][:180]}}]},
+                        "Fuente_ID": {"rich_text": [{"type": "text", "text": {"content": item["fuente_id"]}}]},
+                        "Fuente_URL": {"url": item["fuente_url"]},
+                        "Tipo_Estudio": {"select": {"name": item["tipo_estudio"]}},
+                        "Area_Terapeutica": {"select": {"name": item["area_terapeutica"]}},
+                        "Score_Relevancia": {"number": item["score"]},
+                        "Estado": {"select": {"name": "Idea"}},
+                        "Fecha_Hallazgo": {"date": {"start": today_iso}},
+                        "Consulta_Radar": {"select": {"name": item["consulta_radar"]}},
+                        "Resumen_Metodologico": {"rich_text": [{"type": "text", "text": {"content": item["resumen"][:1900]}}]},
+                    },
+                },
+            )
+
+    for item in selected:
+        tag = f"OA:{item['pmcid']}" if item.get("pmcid") else item.get("source", "")
+        print(f"  + {item['fuente_id']} | score={item['score']} | {tag} | {item['area_terapeutica']} | {item['title'][:80]}")
+    print(
+        f"OK scan-literature -> {len(candidates)} hallazgos, {len(selected)} nuevos "
+        f"({oa_count} OA Full-Text) en Banco de Temas (dry_run={dry_run})."
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Notion <-> GitHub Pages automation")
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("sync-portfolio")
     sub.add_parser("weekly-summary")
+    p_scan = sub.add_parser("scan-literature")
+    p_scan.add_argument("--per-query", type=int, default=4)
+    p_scan.add_argument("--limit", type=int, default=6)
+    p_scan.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     if args.cmd == "sync-portfolio":
         cmd_sync_portfolio(Path(__file__).resolve().parents[2])
     elif args.cmd == "weekly-summary":
         cmd_weekly_summary()
+    elif args.cmd == "scan-literature":
+        cmd_scan_literature(per_query=args.per_query, limit=args.limit, dry_run=args.dry_run)
 
 
 if __name__ == "__main__":
