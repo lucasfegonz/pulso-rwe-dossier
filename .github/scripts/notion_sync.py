@@ -468,22 +468,32 @@ def cmd_weekly_summary() -> None:
         if prio and estado != "Hecho":
             st["prio_sem"] += 1
 
-    # 2. Editorial + Banco de Temas (solo activos)
+    # 2. Editorial + Banco de Temas (solo activos; descuenta automáticamente temas ya redactados en DB2)
     ed_counts: dict[str, int] = {}
+    ed_fuente_ids: set[str] = set()
     ready_lotes: list[str] = []
     for row in editorial:
         props_ed = row.get("properties", {})
         est = get_page_prop_text(props_ed.get("Estado_Aprobacion", {})) or "Borrador"
         ed_counts[est] = ed_counts.get(est, 0) + 1
+        fid_ed = get_page_prop_text(props_ed.get("Fuente_ID", {})).strip().upper()
+        if fid_ed:
+            ed_fuente_ids.add(fid_ed)
+            ed_fuente_ids.add(fid_ed.replace("PMID:", "").strip())
         if est == "Copy Aprobado":
             lote_name = get_page_prop_text(props_ed.get("ID_Lote", {})) or row.get("id", "")[:8]
             ready_lotes.append(lote_name)
 
     tema_counts: dict[str, int] = {}
     for row in temas:
-        est = get_page_prop_text(row.get("properties", {}).get("Estado", {})) or "Idea"
+        props_tm = row.get("properties", {})
+        est = get_page_prop_text(props_tm.get("Estado", {})) or "Idea"
         if est == "Descartado":
             continue
+        if est == "Validado":
+            fid_tm = get_page_prop_text(props_tm.get("Fuente_ID", {})).strip().upper()
+            if fid_tm and (fid_tm in ed_fuente_ids or fid_tm.replace("PMID:", "").strip() in ed_fuente_ids):
+                continue
         tema_counts[est] = tema_counts.get(est, 0) + 1
 
     # 3. CRM (separar ESTRATEGICO vs PROSPECTO outbound real)
@@ -551,7 +561,7 @@ def cmd_weekly_summary() -> None:
 
     now_utc = datetime.now(timezone.utc)
     now_str = now_utc.strftime("%Y-%m-%d %H:%M UTC")
-    sso_days = (date(2027, 2, 28) - now_utc.date()).days
+    sso_days = (date(2027, 2, 11) - now_utc.date()).days
     lines = [f"{SUMMARY_PREFIX} (Actualizado: {now_str})"]
     for eje_name in sorted(eje_stats.keys()):
         s = eje_stats[eje_name]
@@ -588,7 +598,7 @@ def cmd_weekly_summary() -> None:
     if crm_parts:
         lines.append("• Frentes Estratégicos (DB3): " + " · ".join(crm_parts))
 
-    lines.append(f"• Hitos críticos: Cierre SSO (2027-02-28) en {sso_days} días · Ciclo Outbound: martes")
+    lines.append(f"• Hitos críticos: Cierre SSO (11/02/2027) en {sso_days} días · Ciclo Outbound: martes")
 
     summary_text = "\n".join(lines)[:1950]
 

@@ -1,10 +1,46 @@
 {
   "meta": {
-    "updated_at": "2026-12-17",
+    "updated_at": "2026-12-25",
     "source": "Pulso RWE · Archivo público verificable",
     "instagram_url": "https://www.instagram.com/dr.lucasgonzalezg/"
   },
   "deliverables": [
+    {
+      "id": "NCT06280820",
+      "category": "evidencia",
+      "code": "NCT06280820",
+      "date": "2026-12-25",
+      "badge_es": "Pharma RWE / Medical Affairs · Dual LinkedIn (EN) / Instagram (ES)",
+      "badge_en": "Pharma RWE / Medical Affairs · Dual LinkedIn (EN) / Instagram (ES)",
+      "title_es": "Insuficiencia cardíaca: ¿cómo conectar datos multiómicos con mortalidad a 10 años?",
+      "title_en": "Multi-Scale Heart Failure Phenotyping",
+      "summary_es": "Población estimada: 2.000 adultos (≥18 años) con IC activa documentada por cardiología.",
+      "summary_en": "Prospective cohort (est. n=2,000, ≥18y) with active HF on cardiology notes. One blood-sample visit; primary outcome: 10-year mortality.",
+      "bias_es": "El reclutamiento por invitación desde HCE puede generar sesgo de selección y limitar la validez externa. Como estudio observacional, las asociaciones multiómicas siguen expuestas a confusión no medida y confusión por indicación.",
+      "bias_en": "Invitation-based EHR sampling adds selection bias and limits external validity; observational models face unmeasured confounding.",
+      "bars": [],
+      "citation": "ClinicalTrials.gov NCT06280820 (NHLBI, PHENO-HEART). Estudio observacional prospectivo en inicio (dic 2026).",
+      "links": [
+        {
+          "label_es": "PDF LinkedIn (EN)",
+          "label_en": "LinkedIn PDF (EN)",
+          "url": "https://drive.google.com/file/d/1qS1sI2uSvTm33AJLYnheP1aHuFx1qFs-/view",
+          "primary": true
+        },
+        {
+          "label_es": "PDF Instagram (ES)",
+          "label_en": "Instagram PDF (ES)",
+          "url": "https://drive.google.com/file/d/1f5dNLZe_WF2bE-CZObm9uAD1aw9I1cDL/view",
+          "primary": false
+        },
+        {
+          "label_es": "Ver en Instagram (@dr.lucasgonzalezg)",
+          "label_en": "View on Instagram (@dr.lucasgonzalezg)",
+          "url": "https://www.instagram.com/dr.lucasgonzalezg/",
+          "primary": false
+        }
+      ]
+    },
     {
       "id": "PMID:43173026",
       "category": "evidencia",
