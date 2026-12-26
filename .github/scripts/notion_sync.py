@@ -106,6 +106,8 @@ def get_page_prop_text(prop: dict[str, Any]) -> str:
         return extract_plain_text(prop.get("rich_text", []))
     if ptype == "url":
         return prop.get("url") or ""
+    if ptype == "email":
+        return prop.get("email") or ""
     if ptype == "select":
         sel = prop.get("select")
         return sel.get("name", "") if sel else ""
@@ -1936,6 +1938,15 @@ def _business_days_between(d0: date, d1: date) -> int:
     return days
 
 
+def _parse_draft_id(raw: str) -> str:
+    try:
+        dobj = json.loads(raw)
+        return str(dobj.get("id") or dobj.get("draftId") or dobj.get("draft", {}).get("id") or "")
+    except Exception:
+        m = re.search(r"\b(r-?[0-9]+)\b", raw) or re.search(r"ID:\s*([A-Za-z0-9_-]+)", raw)
+        return m.group(1) if m else ""
+
+
 def _run_gmail_cli(args_list: list[str]) -> str:
     proc = subprocess.run(["gmail"] + args_list, capture_output=True, text=True, check=False)
     if proc.returncode != 0:
@@ -2181,14 +2192,54 @@ def _build_usd_outreach_email(lead: dict[str, Any]) -> tuple[str, str]:
     return subject, body
 
 
+BIG_PHARMA_DOMAINS = (
+    "pfizer.com", "lilly.com", "novonordisk.com", "merck.com", "merckgroup.com",
+    "roche.com", "astrazeneca.com", "novartis.com", "sanofi.com", "gsk.com",
+    "bms.com", "abbvie.com", "boehringer-ingelheim.com", "bayer.com", "amgen.com",
+    "gilead.com", "takeda.com", "jnj.com", "its.jnj.com", "regeneron.com",
+    "modernatx.com", "biogen.com", "vertex.com", "vrtx.com", "eisai.com",
+    "daiichisankyo.com", "astellas.com", "servier.com", "chiesi.com", "menarini.com",
+    "almirall.com", "teva.com", "tevapharm.com", "viatris.com", "organon.com",
+)
+
+
+def _extract_pairs_from_core_json(it: dict[str, Any]) -> list[tuple[str, str, str]]:
+    """Extrae tuplas (email, aff, author_full) directamente del JSON core de Europe PMC sin descargar XML."""
+    out: list[tuple[str, str, str]] = []
+    seen: set[str] = set()
+    for au in it.get("authorList", {}).get("author", []):
+        af_name = str(au.get("fullName") or f"{au.get('firstName','')} {au.get('lastName','')}").strip()
+        affs = [str(a.get("affiliation") or "") for a in au.get("authorAffiliationDetailsList", {}).get("authorAffiliation", [])]
+        aff_joined = " | ".join(x for x in affs if x).strip()
+        ea = str(au.get("electronicAddress") or "").strip().lower()
+        candidates = []
+        if ea and "@" in ea:
+            candidates.append(ea)
+        for em in re.findall(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,12}", aff_joined):
+            candidates.append(em.lower().strip(".,;)"))
+        for em in candidates:
+            if em not in seen:
+                seen.add(em)
+                out.append((em, aff_joined, af_name))
+    # Fallback regex sobre el bloque completo de afiliación
+    blob = str(it.get("affiliation") or "")
+    for em in re.findall(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,12}", blob):
+        eml = em.lower().strip(".,;)")
+        if eml not in seen:
+            seen.add(eml)
+            out.append((eml, blob, ""))
+    return out
+
+
 def cmd_radar_usd_leads(limit: int = 15, create_drafts: bool = False, dry_run: bool = False) -> None:
-    """Descubre hasta `limit` agencias MedComms y startups HealthTech globales (USD/EUR/GBP) con correo HTTP 200 verificado en PMC/Europe PMC OA."""
+    """Descubre hasta `limit` agencias MedComms y startups HealthTech globales (USD/EUR/GBP) con correo HTTP 200 verificado en PMC/Europe PMC OA (excluye academia y Big Pharma)."""
     seen_emails, seen_domains, seen_names = _existing_crm_keys()
-    # Excluir dominios de autores ya vistos para maximizar diversidad de cuentas
+    for bp in BIG_PHARMA_DOMAINS:
+        seen_domains.add(bp)
     queries = [
-        'OPEN_ACCESS:y AND ("real-world evidence" OR "real world evidence") AND (cardiometabolic OR diabetes OR obesity OR "GLP-1" OR "heart failure" OR "chronic kidney") AND (AFF:"MedComms" OR AFF:"Medical Communications" OR AFF:"Health Economics" OR AFF:"Consulting" OR AFF:"HEOR" OR AFF:"Evidence") AND PUB_YEAR:[2025 TO 2026]',
-        'OPEN_ACCESS:y AND ("target trial" OR "systematic literature review" OR "propensity score") AND (semaglutide OR tirzepatide OR SGLT2 OR cardiometabolic OR obesity OR diabetes) AND (AFF:"LLC" OR AFF:"Inc" OR AFF:"Ltd" OR AFF:"GmbH" OR AFF:"Limited") AND PUB_YEAR:[2025 TO 2026]',
-        'OPEN_ACCESS:y AND ("digital health" OR "telehealth" OR "remote patient" OR "JMIR") AND (diabetes OR obesity OR cardiometabolic OR hypertension OR "heart failure" OR GLP-1) AND (AFF:"Inc" OR AFF:"Health" OR AFF:"Therapeutics" OR AFF:"Care" OR AFF:"Labs") AND PUB_YEAR:[2025 TO 2026]',
+        'OPEN_ACCESS:y AND (cardiometabolic OR diabetes OR obesity OR "heart failure" OR "chronic kidney" OR GLP-1 OR semaglutide OR tirzepatide OR SGLT2 OR "real-world") AND (AFF:"OPEN Health" OR AFF:"Evidera" OR AFF:"IQVIA" OR AFF:"Trinity" OR AFF:"Cytel" OR AFF:"Analysis Group" OR AFF:"Lumanity" OR AFF:"Putnam" OR AFF:"Envision" OR AFF:"Avalere" OR AFF:"Precision" OR AFF:"Prime Global" OR AFF:"Oxford PharmaGenesis" OR AFF:"Fishawack" OR AFF:"Cactus" OR AFF:"RTI Health" OR AFF:"Kantar" OR AFF:"Clarivate" OR AFF:"MedThink" OR AFF:"Real Chemistry" OR AFF:"IPG Health" OR AFF:"Publicis Health" OR AFF:"Havas" OR AFF:"Medical Communications") AND PUB_YEAR:[2025 TO 2026]',
+        'OPEN_ACCESS:y AND (cardiometabolic OR diabetes OR obesity OR hypertension OR "heart failure" OR "chronic kidney" OR GLP-1 OR semaglutide OR tirzepatide OR "real-world" OR telehealth OR "digital health") AND (AFF:"Helix" OR AFF:"Omada" OR AFF:"Komodo" OR AFF:"Flatiron" OR AFF:"Aetion" OR AFF:"Teladoc" OR AFF:"Twin Health" OR AFF:"Noom" OR AFF:"Calibrate" OR AFF:"Oviva" OR AFF:"TriNetX" OR AFF:"Veradigm" OR AFF:"ConcertAI" OR AFF:"Tempus" OR AFF:"Evidation" OR AFF:"Lark" OR AFF:"Hello Heart" OR AFF:"Dario" OR AFF:"Vida Health" OR AFF:"GoodRx" OR AFF:"Numan" OR AFF:"Eucalyptus" OR AFF:"Second Nature" OR AFF:"Yazio" OR AFF:"Ada Health" OR AFF:"K Health" OR AFF:"Carbon Health" OR AFF:"One Medical" OR AFF:"PicnicHealth" OR AFF:"Medable" OR AFF:"Science 37" OR AFF:"Triomics" OR AFF:"nference" OR AFF:"Verily") AND PUB_YEAR:[2025 TO 2026]',
+        'OPEN_ACCESS:y AND ("real-world evidence" OR "digital health" OR "telehealth" OR "target trial") AND (cardiometabolic OR diabetes OR obesity OR GLP-1 OR "heart failure") AND (AFF:"Inc" OR AFF:"Ltd" OR AFF:"LLC" OR AFF:"GmbH") AND PUB_YEAR:[2025 TO 2026]',
     ]
     found_leads: list[dict[str, Any]] = []
     tried_pmcids: set[str] = set()
@@ -2200,7 +2251,7 @@ def cmd_radar_usd_leads(limit: int = 15, create_drafts: bool = False, dry_run: b
             "query": q,
             "format": "json",
             "resultType": "core",
-            "pageSize": 45,
+            "pageSize": 100,
             "sort": "P_PDATE_D desc",
         })
         try:
@@ -2209,6 +2260,9 @@ def cmd_radar_usd_leads(limit: int = 15, create_drafts: bool = False, dry_run: b
             print(f"WARN Europe PMC search failed: {exc}", file=sys.stderr)
             continue
         items = data.get("resultList", {}).get("result", [])
+        # Priorizar ítems que ya traigan correo embebido en el JSON
+        items.sort(key=lambda x: 1 if "@" in json.dumps(x) else 0, reverse=True)
+        xml_fetches = 0
         for it in items:
             if len(found_leads) >= limit:
                 break
@@ -2218,55 +2272,85 @@ def cmd_radar_usd_leads(limit: int = 15, create_drafts: bool = False, dry_run: b
                 continue
             tried_pmcids.add(pmcid)
             aff_global = str(it.get("affiliation") or "")
-            if not aff_global:
-                continue
-            # Filtro rápido antes de descargar XML full-text
-            if not re.search(r"\b(?:inc\.?|ltd\.?|llc|gmbh|ag|limited|consulting|communications|heor|analytics|health|therapeutics|care|digital|biotech|pharma|evidera|iqvia|open health|envision|trinity|precision|lumanity|fishawack|putnam|syneos|parexel|cytel|prime|klick|havas|real chemistry|avalere|omada|lark|twin|noom|calibrate|oviva|second nature|dario|vida|goodrx|tempus|flatiron|komodo|aetion|veradigm)\b", aff_global, re.IGNORECASE):
-                continue
-            # Descargar XML full-text de Europe PMC (API pública estable)
-            xml_url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
-            try:
-                raw_xml = _fetch_raw(xml_url, retries=2).decode("utf-8", errors="ignore")
-            except Exception:
-                continue
-            pairs = _extract_commercial_emails_from_xml(raw_xml)
-            if not pairs:
-                continue
-            # Buscar autor y mejor email comercial no académico
             authors = it.get("authorList", {}).get("author", [])
-            chosen = None
-            for em, aff_ctx in pairs:
+            nested_affs = " | ".join(
+                str(a.get("affiliation") or "")
+                for au in authors
+                for a in au.get("authorAffiliationDetailsList", {}).get("authorAffiliation", [])
+            )
+            aff_all = f"{aff_global} | {nested_affs}".strip(" |")
+            if not aff_all:
+                continue
+
+            # 1) Extraer emails directo del JSON core
+            triples = _extract_pairs_from_core_json(it)
+            raw_xml = ""
+            pmc_num = pmcid.upper().replace("PMC", "")
+            xml_url = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={pmc_num}&retmode=xml"
+
+            # 2) Filtrar candidatos prometedores antes de tocar fullTextXML
+            viable = []
+            for em, aff_ctx, au_full in triples:
                 dom = em.split("@", 1)[1].lower()
                 if em in seen_emails or dom in seen_domains:
                     continue
+                if any(dom == bp or dom.endswith("." + bp) for bp in BIG_PHARMA_DOMAINS):
+                    continue
                 if any(bad in em for bad in ("editorial@", "office@", "permissions@", "support@", "info@jmir", "editor@", "noreply", "privacy@", "press@", "media@", "reprints@", "sales@", "careers@", "jobs@", "hr@", "admin@", "webmaster@")):
                     continue
-                vert, comp_guess = _classify_commercial_lead(em, aff_ctx or aff_global)
+                vert, _ = _classify_commercial_lead(em, aff_ctx or aff_all)
                 if not vert:
                     continue
-                comp_name = _guess_company_name(aff_ctx or aff_global, em)
-                # Evitar nombres obviamente académicos
+                viable.append((em, aff_ctx or aff_all, au_full, vert))
+
+            # Fallback a fullTextXML solo si el JSON no traía email viable y no superamos 18 fetches XML por query
+            if not viable and xml_fetches < 18:
+                xml_fetches += 1
+                try:
+                    raw_xml = _fetch_raw(xml_url, retries=1).decode("utf-8", errors="ignore")
+                except Exception:
+                    continue
+                for em, aff_ctx in _extract_commercial_emails_from_xml(raw_xml):
+                    dom = em.split("@", 1)[1].lower()
+                    if em in seen_emails or dom in seen_domains:
+                        continue
+                    if any(dom == bp or dom.endswith("." + bp) for bp in BIG_PHARMA_DOMAINS):
+                        continue
+                    if any(bad in em for bad in ("editorial@", "office@", "permissions@", "support@", "info@jmir", "editor@", "noreply", "privacy@", "press@", "media@", "reprints@", "sales@", "careers@", "jobs@", "hr@", "admin@", "webmaster@")):
+                        continue
+                    vert, _ = _classify_commercial_lead(em, aff_ctx or aff_all)
+                    if not vert:
+                        continue
+                    viable.append((em, aff_ctx or aff_all, "", vert))
+
+            chosen = None
+            for em, aff_ctx, au_full, vert in viable:
+                dom = em.split("@", 1)[1].lower()
+                comp_name = _guess_company_name(aff_ctx, em)
                 if NEGATIVE_AFF_RE.search(comp_name) and vert != "MEDCOMMS":
                     continue
                 norm_name = re.sub(r"[^a-z0-9]", "", comp_name.lower())
                 if norm_name in seen_names:
                     continue
-                # Buscar nombre de autor que coincida con local part del email o afiliación
-                author_full = ""
-                local_toks = [t for t in re.split(r"[._\-]", em.split("@", 1)[0]) if len(t) >= 3]
-                for au in authors:
-                    ln = str(au.get("lastName") or "").lower()
-                    fn = str(au.get("firstName") or "").lower()
-                    if ln and any(t == ln or ln in t for t in local_toks):
-                        author_full = str(au.get("fullName") or f"{au.get('firstName','')} {au.get('lastName','')}").strip()
-                        break
+                # Verificación HTTP 200 literal en fullTextXML
+                if not raw_xml:
+                    try:
+                        raw_xml = _fetch_raw(xml_url, retries=1).decode("utf-8", errors="ignore")
+                    except Exception:
+                        continue
+                if em not in raw_xml.lower():
+                    continue
+                author_full = au_full
+                if not author_full:
+                    local_toks = [t for t in re.split(r"[._\-]", em.split("@", 1)[0]) if len(t) >= 3]
+                    for au in authors:
+                        ln = str(au.get("lastName") or "").lower()
+                        if ln and any(t == ln or ln in t for t in local_toks):
+                            author_full = str(au.get("fullName") or f"{au.get('firstName','')} {au.get('lastName','')}").strip()
+                            break
                 if not author_full and authors:
                     author_full = str(authors[-1].get("fullName") or "").strip()
                 first_name = _guess_first_name(author_full, em)
-                # Verificar literal HTTP 200 en Europe PMC fullTextXML (o PMC)
-                source_url = xml_url
-                if em not in raw_xml.lower():
-                    continue
                 chosen = {
                     "company": comp_name[:80],
                     "domain": dom,
@@ -2275,21 +2359,21 @@ def cmd_radar_usd_leads(limit: int = 15, create_drafts: bool = False, dry_run: b
                     "first_name": first_name,
                     "vertical": vert,
                     "offer": "S3_185" if vert == "MEDCOMMS" else "S2A_PILOTO",
-                    "source_url": source_url,
+                    "source_url": xml_url,
                     "pmc_url": f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/",
                     "pmcid": pmcid,
                     "pmid": pmid,
                     "paper_title": sanitize_single_line(str(it.get("title") or "")),
                     "journal": sanitize_single_line(str(it.get("journalTitle") or "Europe PMC OA")),
                     "year": str(it.get("pubYear") or "2026"),
-                    "aff_ctx": (aff_ctx or aff_global)[:260],
+                    "aff_ctx": aff_ctx[:260],
                 }
                 break
             if chosen:
                 subj, body = _build_usd_outreach_email(chosen)
                 errs = _check_outbound_text(subj, body)
                 if errs:
-                    print(f"  SKIP QA FAIL {chosen['company']}: {errs}")
+                    print(f"  SKIP QA FAIL {chosen['company']}: {errs}", flush=True)
                     continue
                 chosen["subject"] = subj
                 chosen["body"] = body
@@ -2297,8 +2381,7 @@ def cmd_radar_usd_leads(limit: int = 15, create_drafts: bool = False, dry_run: b
                 seen_domains.add(chosen["domain"])
                 seen_names.add(re.sub(r"[^a-z0-9]", "", chosen["company"].lower()))
                 found_leads.append(chosen)
-                print(f"  + [{len(found_leads):02d}/{limit}] {chosen['vertical']:10s} | {chosen['company']} | {chosen['email']} | {chosen['pmcid']}")
-            time.sleep(0.35)
+                print(f"  + [{len(found_leads):02d}/{limit}] {chosen['vertical']:10s} | {chosen['company']} | {chosen['email']} | {chosen['pmcid']}", flush=True)
 
     # Persistir en Notion DB3 y opcionalmente crear Gmail Drafts
     created_drafts = 0
@@ -2318,8 +2401,7 @@ def cmd_radar_usd_leads(limit: int = 15, create_drafts: bool = False, dry_run: b
                     "--default-style", "",
                     "--json",
                 ])
-                dobj = json.loads(raw)
-                draft_id = str(dobj.get("id") or dobj.get("draftId") or dobj.get("draft", {}).get("id") or "")
+                draft_id = _parse_draft_id(raw)
                 created_drafts += 1
             except Exception as exc:
                 print(f"  WARN draft failed for {ld['email']}: {exc}", file=sys.stderr)
@@ -2470,8 +2552,7 @@ def cmd_prepare_fu_drafts(dry_run: bool = False) -> None:
                 ]
                 if thread_id:
                     cmd.extend(["--thread", thread_id])
-                dobj = json.loads(_run_gmail_cli(cmd))
-                draft_id = str(dobj.get("id") or dobj.get("draftId") or dobj.get("draft", {}).get("id") or "")
+                draft_id = _parse_draft_id(_run_gmail_cli(cmd))
             finally:
                 if os.path.exists(bp):
                     os.remove(bp)
@@ -2503,8 +2584,11 @@ def cmd_send_drafts(draft_ids_csv: str, confirm_send: bool = False) -> None:
     sent = 0
     for did in ids:
         raw = _run_gmail_cli(["mutate", "send-draft", did, "--json"])
-        res = json.loads(raw)
-        tid = str(res.get("threadId") or "")
+        try:
+            res = json.loads(raw)
+            tid = str(res.get("threadId") or "")
+        except Exception:
+            tid = "" 
         for row in crm_rows:
             p = row.get("properties", {})
             notas = get_page_prop_text(p.get("Notas_Agente", {}))
@@ -2645,18 +2729,23 @@ def cmd_scan_jobs(limit: int = 8, dry_run: bool = False) -> None:
         except Exception:
             continue
 
-    # Deduplicar y ordenar por score
+    # Deduplicar y ordenar por score (máx. 2 roles por empresa para diversidad)
     deduped: list[dict[str, Any]] = []
     local_urls: set[str] = set(seen_urls)
+    company_counts: dict[str, int] = {}
     candidates.sort(key=lambda x: x["score"], reverse=True)
     for c in candidates:
         ul = c["url"].lower()
         key = f"{c['company']} — {c['title']}"[:95]
         norm_k = re.sub(r"[^a-z0-9]", "", key.lower())
+        norm_comp = re.sub(r"[^a-z0-9]", "", c["company"].lower())
         if ul in local_urls or norm_k in seen_names:
+            continue
+        if company_counts.get(norm_comp, 0) >= 2:
             continue
         local_urls.add(ul)
         seen_names.add(norm_k)
+        company_counts[norm_comp] = company_counts.get(norm_comp, 0) + 1
         deduped.append(c)
         if len(deduped) >= limit:
             break
