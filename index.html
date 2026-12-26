@@ -749,6 +749,204 @@
       }
     }
 
+    /* Interactive scope calculator */
+    .calc-card {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px;
+    }
+
+    .calc-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .calc-title {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .calc-sub {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .calc-fields {
+      display: grid;
+      gap: 14px;
+    }
+
+    .calc-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .calc-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+      letter-spacing: 0.01em;
+    }
+
+    .calc-input,
+    .calc-select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      border-radius: 2px;
+    }
+
+    .calc-input:focus,
+    .calc-select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      background: var(--surface);
+    }
+
+    .calc-check-box {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 11px 12px;
+    }
+
+    .calc-check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .calc-check-label input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+
+    .calc-check-note {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      padding-left: 22px;
+      line-height: 1.45;
+    }
+
+    .calc-summary {
+      background: var(--accent-soft);
+      border: 1px solid #C6DDD9;
+      padding: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .calc-sum-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .calc-total-usd {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .calc-total-cop {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .calc-breakdown {
+      border-top: 1px solid #C6DDD9;
+      padding-top: 10px;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      display: grid;
+      gap: 4px;
+    }
+
+    .calc-actions {
+      display: grid;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .calc-actions a {
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: 2px;
+    }
+
+    .calc-btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+    }
+
+    .calc-btn-primary:hover {
+      background: #094D49;
+      color: #FFFFFF;
+    }
+
+    .calc-btn-secondary {
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .calc-btn-secondary:hover {
+      background: #E2EEEC;
+      color: #094D49;
+    }
+
+    .calc-caveat {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 720px) {
+      .calc-grid,
+      .calc-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .calc-card {
+        padding: 18px;
+      }
+    }
+
     @media print {
       @page {
         size: letter;
@@ -1031,6 +1229,7 @@
       <a href="#inicio" class="header-brand"><strong>Lucas Felipe González García, MD</strong> · Pulso RWE</a>
       <nav class="header-nav" aria-label="Navegación">
         <a href="#servicios" data-i18n="nav_services">Servicios</a>
+        <a href="#calculadora" data-i18n="nav_calc">Calculadora</a>
         <a href="#muestras" data-i18n="nav_samples">Muestras</a>
         <a href="#entregables" data-i18n="nav_archive">Archivo</a>
         <a href="#trayectoria" data-i18n="nav_record">Trayectoria</a>
@@ -1104,6 +1303,103 @@
       </div>
 
       <p class="terms-line" data-i18n="srv_terms">Tarifas de referencia en USD según alcance confirmado. En proyectos cerrados: 50% al inicio y 50% a la entrega. Si necesitas validar un alcance distinto, escríbeme directamente por correo.</p>
+
+      <div id="calculadora" class="calc-card no-print">
+        <div class="calc-head">
+          <div>
+            <h3 class="calc-title" data-i18n="calc_title">Calculadora rápida de alcance y referencia</h3>
+            <p class="calc-sub" data-i18n="calc_sub">Estima un rango de referencia en USD (y COP orientativo) y envía tu solicitud pre-estructurada por correo o WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-fields">
+            <div>
+              <label for="calc-service" class="calc-label" data-i18n="calc_lbl_service">Servicio principal</label>
+              <select id="calc-service" class="calc-select" onchange="updateCalculator()">
+                <option value="P0">P0 — Scoped Pilot (USD 300)</option>
+                <option value="S1">S1 — Cardiometabolic Evidence Synthesis (USD 800)</option>
+                <option value="S2a">S2a — I/E Criteria & Variable Dictionary (USD 625)</option>
+                <option value="S3">S3 — Modular Scientific B2B Piece (USD 185 / piece)</option>
+                <option value="RET">RET — Monthly Editorial Retainer · 4 pieces (USD 675 / mo)</option>
+              </select>
+            </div>
+
+            <div class="calc-row-2">
+              <div id="calc-qty-wrap">
+                <label for="calc-qty" class="calc-label" data-i18n="calc_lbl_qty">Cantidad de piezas S3</label>
+                <select id="calc-qty" class="calc-select" onchange="updateCalculator()">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                </select>
+              </div>
+              <div>
+                <label for="calc-lang" class="calc-label" data-i18n="calc_lbl_lang">Idioma del entregable</label>
+                <select id="calc-lang" class="calc-select" onchange="updateCalculator()">
+                  <option value="English">English</option>
+                  <option value="Español">Español</option>
+                  <option value="Bilingual (EN/ES)">Bilingual (EN/ES)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-check-box">
+              <label class="calc-check-label">
+                <input type="checkbox" id="calc-s2b" onchange="updateCalculator()" />
+                <span data-i18n="calc_lbl_s2b">Agregar extracción documental condicionada (S2b: USD 475 por lote de 100 HCE; ajuste de USD 100 al combinar con S2a)</span>
+              </label>
+              <div id="calc-batches-wrap" style="display:none; margin-top:8px; padding-left:22px;">
+                <label for="calc-batches" class="calc-label" data-i18n="calc_lbl_batches">Lotes de 100 HCE</label>
+                <select id="calc-batches" class="calc-select" style="max-width:140px;" onchange="updateCalculator()">
+                  <option value="1">1 (100)</option>
+                  <option value="2">2 (200)</option>
+                  <option value="3">3 (300)</option>
+                  <option value="4">4 (400)</option>
+                  <option value="5">5 (500)</option>
+                </select>
+              </div>
+              <p class="calc-check-note" data-i18n="calc_s2b_gov">Requiere convenio institucional, autorización del responsable de datos, comité de ética vigente y normativa aplicable según jurisdicción.</p>
+            </div>
+
+            <div class="calc-row-2">
+              <div>
+                <label for="calc-org" class="calc-label" data-i18n="calc_lbl_org">Equipo u organización (opcional)</label>
+                <input id="calc-org" type="text" class="calc-input" oninput="updateCalculator()" placeholder="Ej. MedComms / HealthTech" />
+              </div>
+              <div>
+                <label for="calc-trm" class="calc-label" data-i18n="calc_lbl_trm">TRM referencial COP/USD</label>
+                <input id="calc-trm" type="number" class="calc-input tabular" value="4150" min="3000" max="7000" step="10" oninput="updateCalculator()" />
+              </div>
+            </div>
+
+            <div>
+              <label for="calc-topic" class="calc-label" data-i18n="calc_lbl_topic">Pregunta o área terapéutica (opcional)</label>
+              <input id="calc-topic" type="text" class="calc-input" oninput="updateCalculator()" placeholder="Ej. Tirzepatide / SGLT2i / IC / ERC" />
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <p class="calc-sum-label" data-i18n="calc_sum_lbl">Estimación de referencia</p>
+            <p id="calc-usd" class="calc-total-usd tabular">USD 300</p>
+            <p id="calc-cop" class="calc-total-cop tabular">COP orientativo: ~$1.245.000</p>
+            <div class="calc-breakdown">
+              <p id="calc-eta"><strong>Plazo estimado:</strong> 3–4 días hábiles</p>
+              <p id="calc-pay"><strong>Esquema:</strong> 50% inicio / 50% entrega</p>
+              <p id="calc-discount" style="display:none; color:var(--accent); font-weight:500;"></p>
+              <p id="calc-scope-text"></p>
+            </div>
+            <div class="calc-actions">
+              <a id="calc-btn-email" class="calc-btn-primary" href="mailto:pulsorwe.contacto@gmail.com" data-i18n="calc_btn_email">Enviar alcance por correo</a>
+              <a id="calc-btn-wa" class="calc-btn-secondary" href="https://wa.me/573504256487" target="_blank" rel="noopener noreferrer" data-i18n="calc_btn_wa">Enviar por WhatsApp</a>
+            </div>
+            <p class="calc-caveat" data-i18n="calc_caveat">Estimación orientativa en USD; el valor final depende del alcance confirmado por escrito. No incluye funciones de CRO ni monitoreo presencial.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="muestras">
@@ -1123,7 +1419,6 @@
         <div class="filter-group" role="tablist" aria-label="Categorías">
           <button type="button" class="filter-btn is-active" data-cat="all" onclick="setFilter('all')"></button>
           <button type="button" class="filter-btn" data-cat="evidencia" onclick="setFilter('evidencia')"></button>
-          <button type="button" class="filter-btn" data-cat="ingenieria" onclick="setFilter('ingenieria')"></button>
           <button type="button" class="filter-btn" data-cat="metodologia" onclick="setFilter('metodologia')"></button>
         </div>
         <input id="deliv-search" type="search" class="search-input" oninput="onSearchDeliverables()" placeholder="Buscar PMID, NCT o tema..." aria-label="Buscar en el archivo" />
@@ -1184,11 +1479,82 @@
   <script>
     /* DELIVERABLES_DATA_START */
     const DELIVERABLES_META = {
-      "updated_at": "2026-12-25",
+      "updated_at": "2026-12-26",
       "source": "Pulso RWE · Archivo público verificable",
       "instagram_url": "https://www.instagram.com/dr.lucasgonzalezg/"
 };
     const DELIVERABLES_CATALOG = [
+      {
+            "id": "PMID:43187287",
+            "category": "evidencia",
+            "code": "PMID:43187287",
+            "date": "2026-12-26",
+            "badge_es": "Pharma RWE / Medical Affairs · Dual LinkedIn (EN) / Instagram (ES)",
+            "badge_en": "Pharma RWE / Medical Affairs · Dual LinkedIn (EN) / Instagram (ES)",
+            "title_es": "4 clases en DM2: ¿cómo cambia el peso tras 2,5 años de uso sostenido?",
+            "title_en": "2.5-Year Weight Change in T2D (RWE)",
+            "summary_es": "6 comparaciones por pares entre iSGLT2, GLP-1RA, iDPP-4 y sulfonilureas (SU).",
+            "summary_en": "6 pairwise contrasts (52,753-203,082 fills; Targeted Learning, 2.5y). SGLT2i vs SU: -5.7%; vs DPP4i: -3.0%; vs GLP-1RA: -0.5%.",
+            "bias_es": "El contraste iSGLT2 vs GLP-1RA se basó mayoritariamente en GLP-1RA antiguos y excluyó agonistas duales. Como análisis observacional por protocolo, persisten supuestos de censura y riesgo de confusión residual.",
+            "bias_en": "Cohort mostly used older GLP-1RAs and lacked dual agonists. Residual time-varying confounding and censoring bias may still persist.",
+            "bars": [
+                  {
+                        "label_es": "iSGLT2 vs sulfonilureas (SU): 5,7% más reducción de peso (-1",
+                        "label_en": "PMID:43187287 — Metric A",
+                        "pct": 5.7
+                  },
+                  {
+                        "label_es": "iSGLT2 vs iDPP-4: 3,0% más reducción de peso (-6,1 lb; IC 95",
+                        "label_en": "PMID:43187287 — Metric B",
+                        "pct": 3.0
+                  }
+            ],
+            "citation": "Oshiro CES et al. Diabetes, Obesity & Metabolism. 2026 Dec 14. doi:10.1111/dom.71670. PMID: 43187287.",
+            "links": [
+                  {
+                        "label_es": "PDF LinkedIn (EN)",
+                        "label_en": "LinkedIn PDF (EN)",
+                        "url": "https://drive.google.com/file/d/1d_3vr6L8CT6ZHh6s0LtK7Vsrk58VmZYT/view",
+                        "primary": true
+                  },
+                  {
+                        "label_es": "Ver en Instagram (@dr.lucasgonzalezg)",
+                        "label_en": "View on Instagram (@dr.lucasgonzalezg)",
+                        "url": "https://www.instagram.com/dr.lucasgonzalezg/",
+                        "primary": false
+                  }
+            ]
+      },
+      {
+            "id": "NCT07188545",
+            "category": "evidencia",
+            "code": "NCT07188545",
+            "date": "2026-12-26",
+            "badge_es": "Pharma RWE / Medical Affairs · Dual LinkedIn (EN) / Instagram (ES)",
+            "badge_en": "Pharma RWE / Medical Affairs · Dual LinkedIn (EN) / Instagram (ES)",
+            "title_es": "GLP-1RA e iSGLT2: ¿mismo efecto en mujeres y hombres en síndrome CKM?",
+            "title_en": "Sex Differences in CKMH (DASH-CKMH)",
+            "summary_es": "Cohorte retrospectiva en adultos con CKMS estadio 1 o 2 y ≥180 días de afiliación previa.",
+            "summary_en": "Retrospective target trial (est. 23.3M records; CKMS 1-2) across MarketScan, All of Us & LifeScale EHR. Primary outcome: 5y 3P-MACE.",
+            "bias_es": "Protocolo registrado sin resultados publicados aún (finalización primaria estimada: junio de 2029). Datos de claims/HCE enfrentan confusión no medida, codificación variable y sesgo de cobertura comercial.",
+            "bias_en": "Protocol only (no results yet). Claims and EHRs face unmeasured confounding, coding gaps, and MarketScan excludes uninsured adults.",
+            "bars": [],
+            "citation": "ClinicalTrials.gov NCT07188545 (Ohio State University / AHA; DASH-CKMH). Estado: activo sin reclutamiento.",
+            "links": [
+                  {
+                        "label_es": "PDF LinkedIn (EN)",
+                        "label_en": "LinkedIn PDF (EN)",
+                        "url": "https://drive.google.com/file/d/1ypd8ehtaKxfdYY3IMOWDlUUDqi5NSka7/view",
+                        "primary": true
+                  },
+                  {
+                        "label_es": "Ver en Instagram (@dr.lucasgonzalezg)",
+                        "label_en": "View on Instagram (@dr.lucasgonzalezg)",
+                        "url": "https://www.instagram.com/dr.lucasgonzalezg/",
+                        "primary": false
+                  }
+            ]
+      },
       {
             "id": "NCT06280820",
             "category": "evidencia",
@@ -1345,32 +1711,6 @@
             ]
       },
       {
-            "id": "BLINDADA-V2",
-            "category": "ingenieria",
-            "code": "DEMO-SINT v2.0",
-            "date": "2026-12-14",
-            "badge_es": "Arquitectura Clínica · Demo con Caso Sintético",
-            "badge_en": "Clinical Architecture · Synthetic Case Demo",
-            "title_es": "Historia Clínica Blindada v2.0 — Demo Offline con Caso Sintético",
-            "title_en": "Shielded Clinical Record v2.0 — Standalone Offline Synthetic Demo",
-            "summary_es": "Prototipo funcional en tres capas desacopladas de laboratorio local: normaliza analitos, verifica 6 exámenes mínimos ambulatorios, calcula deltas longitudinales, estadifica CKM 2026 / KDIGO / CKD-EPI (2009 y 2021) e incluye un filtro demostrativo que bloquea campos identificables en exportación local (alineado con principios internacionales de minimización de datos).",
-            "summary_en": "Self-contained LIS-agnostic 3-layer prototype: harmonizes lab analytes, audits minimum chronic panel coverage, computes longitudinal deltas, runs CKM 2026 / KDIGO / CKD-EPI (2009 & 2021), and includes a local identifier-blocking filter on synthetic data (aligned with international pharma data-minimization standards).",
-            "bias_es": "Archivo descargable autocontenido precargado con un caso ficticio sintético; sin credenciales institucionales, sin servidores locales y sin afirmación de certificación legal verificada.",
-            "bias_en": "Standalone downloadable HTML file pre-loaded with a synthetic fictitious case; no institutional credentials, no local server setup, and no claim of verified legal certification.",
-            "bars": [],
-            "layerInspector": true,
-            "citation": "Contrato Canónico v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Demo con caso sintético.",
-            "citation_en": "Canonical Contract v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Synthetic case demo.",
-            "links": [
-                  {
-                        "label_es": "Descargar Demo Offline (.html)",
-                        "label_en": "Download Offline Demo (.html)",
-                        "url": "https://drive.google.com/uc?export=download&id=1uwazuWMtYUyJ8nX4S1sKUIa4L4Cp8hxU",
-                        "primary": true
-                  }
-            ]
-      },
-      {
             "id": "SIM-LATAM-CV",
             "category": "metodologia",
             "code": "SIM-RWE-01",
@@ -1485,6 +1825,7 @@
       es: {
         doc_title: 'Lucas Felipe González García, MD — Evidencia cardiometabólica (Pulso RWE)',
         nav_services: 'Servicios',
+        nav_calc: 'Calculadora',
         nav_samples: 'Muestras',
         nav_archive: 'Archivo',
         nav_record: 'Trayectoria',
@@ -1508,6 +1849,21 @@
         pilot_note: '<strong>Piloto acotado (referencia: USD 300 · 3–4 días hábiles):</strong> si prefieres evaluar mi criterio antes de un proyecto completo, puedo entregar una mini-síntesis de una pregunta cardiometabólica con 3–5 citas verificables (PMID/NCT, 2–3 páginas, ES o EN) o revisar un borrador de criterios I/E y hasta 15 variables. Solo con fuentes públicas o borradores sin datos de pacientes; excluye historias clínicas, bioestadística primaria y funciones de CRO.',
         s2b_note: '<strong>Extracción documental de historias clínicas (servicio adicional condicionado · referencia: USD 475 por lote de 100 HCE, o USD 22/h):</strong> revisión documental estructurada por lotes. Si se combina con el diseño de criterios y variables, se aplica un ajuste de USD 100 en el primer lote. Solo lo ejecuto bajo convenio institucional, autorización del responsable de datos, aprobación vigente de comité de ética y normativa aplicable en cada país.',
         srv_terms: 'Tarifas de referencia en USD según alcance confirmado. En proyectos cerrados: 50% al inicio y 50% a la entrega. Si necesitas validar un alcance distinto, escríbeme directamente por correo.',
+        calc_title: 'Calculadora rápida de alcance y referencia',
+        calc_sub: 'Estima un rango de referencia en USD (y COP orientativo) y envía tu solicitud pre-estructurada por correo o WhatsApp.',
+        calc_lbl_service: 'Servicio principal',
+        calc_lbl_qty: 'Cantidad de piezas S3',
+        calc_lbl_lang: 'Idioma del entregable',
+        calc_lbl_s2b: 'Agregar extracción documental condicionada (S2b: USD 475 por lote de 100 HCE; ajuste de USD 100 al combinar con S2a)',
+        calc_lbl_batches: 'Lotes de 100 HCE',
+        calc_s2b_gov: 'Requiere convenio institucional, autorización del responsable de datos, comité de ética vigente y normativa aplicable según jurisdicción.',
+        calc_lbl_org: 'Equipo u organización (opcional)',
+        calc_lbl_trm: 'TRM referencial COP/USD',
+        calc_lbl_topic: 'Pregunta o área terapéutica (opcional)',
+        calc_sum_lbl: 'Estimación de referencia',
+        calc_btn_email: 'Enviar alcance por correo',
+        calc_btn_wa: 'Enviar por WhatsApp',
+        calc_caveat: 'Estimación orientativa en USD; el valor final depende del alcance confirmado por escrito. No incluye funciones de CRO ni monitoreo presencial.',
         smp_title: 'Muestras de trabajo',
         smp_intro: 'Dos ejemplos elaborados únicamente con registros públicos de PubMed y ClinicalTrials.gov, sin datos de pacientes.',
         smp_toggle: 'Ver las dos muestras de trabajo',
@@ -1517,7 +1873,6 @@
         arc_limit_lbl: 'Límite o nota metodológica:',
         cat_all: 'Todos',
         cat_evidencia: 'Evidencia',
-        cat_ingenieria: 'Prototipo',
         cat_metodologia: 'Simulación',
         rec_title: 'Trayectoria y límites',
         rec_intro: 'Resumen verificable de mi formación, experiencia clínica y alcance operativo actual.',
@@ -1540,6 +1895,7 @@
       en: {
         doc_title: 'Lucas Felipe González García, MD — Cardiometabolic evidence (Pulso RWE)',
         nav_services: 'Services',
+        nav_calc: 'Calculator',
         nav_samples: 'Samples',
         nav_archive: 'Archive',
         nav_record: 'Background',
@@ -1563,6 +1919,21 @@
         pilot_note: '<strong>Scoped pilot (reference: USD 300 · 3–4 business days):</strong> if you want to assess my work before a full engagement, I can deliver a brief synthesis of one cardiometabolic question with 3–5 verifiable citations (PMID/NCT, 2–3 pages, ES or EN) or review one draft of I/E criteria and up to 15 variables. Public sources or patient-free drafts only; excludes medical records, primary biostatistics, and CRO duties.',
         s2b_note: '<strong>Document-based chart extraction (conditional add-on · reference: USD 475 per 100 charts, or USD 22/h):</strong> structured batch record review. Combining it with criteria and variable design applies a USD 100 reduction on the first batch. Performed only under an institutional agreement, data-controller authorization, active ethics-committee approval, and applicable national law.',
         srv_terms: 'Reference fees in USD based on confirmed scope. Fixed projects: 50% upfront and 50% on delivery. Email me directly to discuss scope.',
+        calc_title: 'Quick scope & reference estimator',
+        calc_sub: 'Estimate a reference range in USD (and indicative COP) and send your pre-structured scope brief via email or WhatsApp.',
+        calc_lbl_service: 'Primary service',
+        calc_lbl_qty: 'Number of S3 pieces',
+        calc_lbl_lang: 'Deliverable language',
+        calc_lbl_s2b: 'Add conditional chart extraction (S2b: USD 475 per 100-chart batch; USD 100 adjustment when paired with S2a)',
+        calc_lbl_batches: '100-chart batches',
+        calc_s2b_gov: 'Requires an institutional agreement, data-controller authorization, active ethics approval, and applicable national privacy law.',
+        calc_lbl_org: 'Team or organization (optional)',
+        calc_lbl_trm: 'Reference FX rate COP/USD',
+        calc_lbl_topic: 'Clinical question or therapeutic area (optional)',
+        calc_sum_lbl: 'Reference estimate',
+        calc_btn_email: 'Send scope via email',
+        calc_btn_wa: 'Send via WhatsApp',
+        calc_caveat: 'Indicative USD estimate; final fee depends on confirmed written scope. Excludes CRO duties and on-site monitoring.',
         smp_title: 'Work samples',
         smp_intro: 'Two examples built exclusively from public PubMed and ClinicalTrials.gov records, with no patient data.',
         smp_toggle: 'View the two work samples',
@@ -1572,7 +1943,6 @@
         arc_limit_lbl: 'Methodological limit or note:',
         cat_all: 'All',
         cat_evidencia: 'Evidence',
-        cat_ingenieria: 'Prototype',
         cat_metodologia: 'Simulation',
         rec_title: 'Background and boundaries',
         rec_intro: 'Verifiable summary of my training, clinical experience, and current operating scope.',
@@ -1637,6 +2007,159 @@
       renderFilterLabels();
       renderSamples();
       renderArchive();
+      updateCalculator();
+    }
+
+    function updateCalculator() {
+      const svcEl = document.getElementById('calc-service');
+      if (!svcEl) return;
+      const isEn = currentLang === 'en';
+      const svc = svcEl.value;
+      const qtyEl = document.getElementById('calc-qty');
+      const qtyWrap = document.getElementById('calc-qty-wrap');
+      const qty = Math.max(1, parseInt((qtyEl && qtyEl.value) || '1', 10));
+      if (qtyWrap) qtyWrap.style.display = (svc === 'S3') ? 'block' : 'none';
+
+      const s2bEl = document.getElementById('calc-s2b');
+      const s2bChecked = Boolean(s2bEl && s2bEl.checked);
+      const bWrap = document.getElementById('calc-batches-wrap');
+      const bEl = document.getElementById('calc-batches');
+      const batches = Math.max(1, parseInt((bEl && bEl.value) || '1', 10));
+      if (bWrap) bWrap.style.display = s2bChecked ? 'block' : 'none';
+
+      const trmEl = document.getElementById('calc-trm');
+      const trm = Math.max(1000, parseFloat((trmEl && trmEl.value) || '4150'));
+      const langOut = (document.getElementById('calc-lang') || {}).value || 'English';
+      const org = ((document.getElementById('calc-org') || {}).value || '').trim();
+      const topic = ((document.getElementById('calc-topic') || {}).value || '').trim();
+
+      const specs = {
+        P0: {
+          usd: 300,
+          eta_es: '3–4 días hábiles',
+          eta_en: '3–4 business days',
+          pay_es: '100% al confirmar o 50% / 50%',
+          pay_en: '100% on confirmation or 50% / 50%',
+          scope_es: '1 pregunta cardiometabólica (PMID/NCT, 2–3 págs.) o revisión I/E hasta 15 variables. Solo fuentes públicas.',
+          scope_en: '1 cardiometabolic question (PMID/NCT, 2–3 pp.) or I/E review up to 15 variables. Public sources only.'
+        },
+        S1: {
+          usd: 800,
+          eta_es: '5–7 días hábiles',
+          eta_en: '5–7 business days',
+          pay_es: '50% inicio / 50% entrega',
+          pay_en: '50% upfront / 50% on delivery',
+          scope_es: 'Dossier RWE comparativo (PubMed, CT.gov, guías), sesgos observacionales y validez externa LATAM.',
+          scope_en: 'Comparative RWE dossier (PubMed, CT.gov, guidelines), observational bias appraisal, and LATAM external validity.'
+        },
+        S2a: {
+          usd: 625,
+          eta_es: '5–10 días hábiles',
+          eta_en: '5–10 business days',
+          pay_es: '50% inicio / 50% entrega',
+          pay_en: '50% upfront / 50% on delivery',
+          scope_es: 'Matriz de elegibilidad I/E, diccionario de variables y homologación de analitos de laboratorio.',
+          scope_en: 'I/E eligibility matrix, variable dictionary, and laboratory unit harmonization.'
+        },
+        S3: {
+          usd: 185 * qty,
+          eta_es: qty <= 2 ? '3–4 días hábiles' : '5–8 días hábiles',
+          eta_en: qty <= 2 ? '3–4 business days' : '5–8 business days',
+          pay_es: '50% inicio / 50% entrega',
+          pay_en: '50% upfront / 50% on delivery',
+          scope_es: `${qty} pieza(s) científica(s) B2B verificable(s) con trazabilidad PMID/NCT.`,
+          scope_en: `${qty} verifiable B2B scientific piece(s) with PMID/NCT traceability.`
+        },
+        RET: {
+          usd: 675,
+          eta_es: 'Cadencia semanal (4 piezas/mes)',
+          eta_en: 'Weekly cadence (4 pieces/mo)',
+          pay_es: 'Mensualidad anticipada',
+          pay_en: 'Monthly upfront',
+          scope_es: 'Retainer mensual de 4 entregables técnicos B2B para LinkedIn / X / Instagram.',
+          scope_en: 'Monthly retainer of 4 B2B technical deliverables for LinkedIn / X / Instagram.'
+        }
+      };
+
+      const sp = specs[svc] || specs.P0;
+      let totalUsd = sp.usd;
+      let discount = 0;
+      if (s2bChecked) {
+        totalUsd += 475 * batches;
+        if (svc === 'S2a') {
+          discount = 100;
+          totalUsd -= 100;
+        }
+      }
+      const copVal = Math.round((totalUsd * trm) / 1000) * 1000;
+
+      document.getElementById('calc-usd').textContent = `USD ${totalUsd.toLocaleString('en-US')}`;
+      document.getElementById('calc-cop').textContent = isEn
+        ? `Indicative COP (~${Math.round(trm).toLocaleString('en-US')}/USD): $${copVal.toLocaleString('es-CO')}`
+        : `COP orientativo (~${Math.round(trm).toLocaleString('es-CO')}/USD): $${copVal.toLocaleString('es-CO')}`;
+
+      document.getElementById('calc-eta').innerHTML = isEn
+        ? `<strong>Estimated turnaround:</strong> ${escHtml(sp.eta_en)}`
+        : `<strong>Plazo estimado:</strong> ${escHtml(sp.eta_es)}`;
+      document.getElementById('calc-pay').innerHTML = isEn
+        ? `<strong>Payment terms:</strong> ${escHtml(sp.pay_en)}`
+        : `<strong>Esquema:</strong> ${escHtml(sp.pay_es)}`;
+
+      const discEl = document.getElementById('calc-discount');
+      if (discEl) {
+        if (discount > 0) {
+          discEl.style.display = 'block';
+          discEl.textContent = isEn
+            ? 'S2a + S2b combo adjustment applied: -USD 100 on first batch.'
+            : 'Ajuste combinado S2a + S2b aplicado: -USD 100 en el primer lote.';
+        } else {
+          discEl.style.display = 'none';
+        }
+      }
+
+      const scopeLine = isEn ? sp.scope_en : sp.scope_es;
+      const s2bLine = s2bChecked
+        ? (isEn ? ` + S2b (${batches} x 100-chart batch, subject to contract/ethics)` : ` + S2b (${batches} lote(s) de 100 HCE, sujeto a convenio/ética)`)
+        : '';
+      document.getElementById('calc-scope-text').textContent = scopeLine + s2bLine;
+
+      const svcLabel = svc === 'S3' ? `S3 x${qty}` : svc;
+      const subject = isEn
+        ? `Pulso RWE Scope Brief — ${svcLabel}${s2bChecked ? ' + S2b' : ''}${org ? ' (' + org + ')' : ''}`
+        : `Solicitud de Alcance Pulso RWE — ${svcLabel}${s2bChecked ? ' + S2b' : ''}${org ? ' (' + org + ')' : ''}`;
+      const briefLines = isEn
+        ? [
+            'Hello Dr. González,',
+            '',
+            `I would like to confirm availability and written scope for: ${svcLabel}${s2bChecked ? ` + S2b (${batches} x 100 charts)` : ''}.`,
+            `Reference estimate: USD ${totalUsd.toLocaleString('en-US')}`,
+            `Deliverable language: ${langOut}`,
+            org ? `Organization / Team: ${org}` : null,
+            topic ? `Question / Therapeutic area: ${topic}` : null,
+            '',
+            'Note: Please confirm timeline and next steps.'
+          ]
+        : [
+            'Hola Dr. González,',
+            '',
+            `Me gustaría confirmar disponibilidad y alcance por escrito para: ${svcLabel}${s2bChecked ? ` + S2b (${batches} lote(s) de 100 HCE)` : ''}.`,
+            `Estimación de referencia: USD ${totalUsd.toLocaleString('en-US')}`,
+            `Idioma del entregable: ${langOut}`,
+            org ? `Organización / Equipo: ${org}` : null,
+            topic ? `Pregunta / Área terapéutica: ${topic}` : null,
+            '',
+            'Quedo atento a cronograma y siguientes pasos.'
+          ];
+      const briefBody = briefLines.filter(Boolean).join('\n');
+
+      const emailBtn = document.getElementById('calc-btn-email');
+      if (emailBtn) {
+        emailBtn.href = `mailto:pulsorwe.contacto@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(briefBody)}`;
+      }
+      const waBtn = document.getElementById('calc-btn-wa');
+      if (waBtn) {
+        waBtn.href = `https://wa.me/573504256487?text=${encodeURIComponent(briefBody)}`;
+      }
     }
 
     function setLang(lang) {
@@ -1646,7 +2169,7 @@
 
     function renderFilterLabels() {
       const dict = I18N[currentLang] || I18N.es;
-      const counts = { all: DELIVERABLES_CATALOG.length, evidencia: 0, ingenieria: 0, metodologia: 0 };
+      const counts = { all: DELIVERABLES_CATALOG.length, evidencia: 0, metodologia: 0 };
       DELIVERABLES_CATALOG.forEach(item => {
         if (Object.prototype.hasOwnProperty.call(counts, item.category)) {
           counts[item.category] += 1;
@@ -1655,7 +2178,6 @@
       const labels = {
         all: dict.cat_all,
         evidencia: dict.cat_evidencia,
-        ingenieria: dict.cat_ingenieria,
         metodologia: dict.cat_metodologia
       };
       document.querySelectorAll('.filter-btn').forEach(btn => {

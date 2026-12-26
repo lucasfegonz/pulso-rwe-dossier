@@ -1,10 +1,81 @@
 {
   "meta": {
-    "updated_at": "2026-12-25",
+    "updated_at": "2026-12-26",
     "source": "Pulso RWE · Archivo público verificable",
     "instagram_url": "https://www.instagram.com/dr.lucasgonzalezg/"
   },
   "deliverables": [
+    {
+      "id": "PMID:43187287",
+      "category": "evidencia",
+      "code": "PMID:43187287",
+      "date": "2026-12-26",
+      "badge_es": "Pharma RWE / Medical Affairs · Dual LinkedIn (EN) / Instagram (ES)",
+      "badge_en": "Pharma RWE / Medical Affairs · Dual LinkedIn (EN) / Instagram (ES)",
+      "title_es": "4 clases en DM2: ¿cómo cambia el peso tras 2,5 años de uso sostenido?",
+      "title_en": "2.5-Year Weight Change in T2D (RWE)",
+      "summary_es": "6 comparaciones por pares entre iSGLT2, GLP-1RA, iDPP-4 y sulfonilureas (SU).",
+      "summary_en": "6 pairwise contrasts (52,753-203,082 fills; Targeted Learning, 2.5y). SGLT2i vs SU: -5.7%; vs DPP4i: -3.0%; vs GLP-1RA: -0.5%.",
+      "bias_es": "El contraste iSGLT2 vs GLP-1RA se basó mayoritariamente en GLP-1RA antiguos y excluyó agonistas duales. Como análisis observacional por protocolo, persisten supuestos de censura y riesgo de confusión residual.",
+      "bias_en": "Cohort mostly used older GLP-1RAs and lacked dual agonists. Residual time-varying confounding and censoring bias may still persist.",
+      "bars": [
+        {
+          "label_es": "iSGLT2 vs sulfonilureas (SU): 5,7% más reducción de peso (-1",
+          "label_en": "PMID:43187287 — Metric A",
+          "pct": 5.7
+        },
+        {
+          "label_es": "iSGLT2 vs iDPP-4: 3,0% más reducción de peso (-6,1 lb; IC 95",
+          "label_en": "PMID:43187287 — Metric B",
+          "pct": 3.0
+        }
+      ],
+      "citation": "Oshiro CES et al. Diabetes, Obesity & Metabolism. 2026 Dec 14. doi:10.1111/dom.71670. PMID: 43187287.",
+      "links": [
+        {
+          "label_es": "PDF LinkedIn (EN)",
+          "label_en": "LinkedIn PDF (EN)",
+          "url": "https://drive.google.com/file/d/1d_3vr6L8CT6ZHh6s0LtK7Vsrk58VmZYT/view",
+          "primary": true
+        },
+        {
+          "label_es": "Ver en Instagram (@dr.lucasgonzalezg)",
+          "label_en": "View on Instagram (@dr.lucasgonzalezg)",
+          "url": "https://www.instagram.com/dr.lucasgonzalezg/",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "id": "NCT07188545",
+      "category": "evidencia",
+      "code": "NCT07188545",
+      "date": "2026-12-26",
+      "badge_es": "Pharma RWE / Medical Affairs · Dual LinkedIn (EN) / Instagram (ES)",
+      "badge_en": "Pharma RWE / Medical Affairs · Dual LinkedIn (EN) / Instagram (ES)",
+      "title_es": "GLP-1RA e iSGLT2: ¿mismo efecto en mujeres y hombres en síndrome CKM?",
+      "title_en": "Sex Differences in CKMH (DASH-CKMH)",
+      "summary_es": "Cohorte retrospectiva en adultos con CKMS estadio 1 o 2 y ≥180 días de afiliación previa.",
+      "summary_en": "Retrospective target trial (est. 23.3M records; CKMS 1-2) across MarketScan, All of Us & LifeScale EHR. Primary outcome: 5y 3P-MACE.",
+      "bias_es": "Protocolo registrado sin resultados publicados aún (finalización primaria estimada: junio de 2029). Datos de claims/HCE enfrentan confusión no medida, codificación variable y sesgo de cobertura comercial.",
+      "bias_en": "Protocol only (no results yet). Claims and EHRs face unmeasured confounding, coding gaps, and MarketScan excludes uninsured adults.",
+      "bars": [],
+      "citation": "ClinicalTrials.gov NCT07188545 (Ohio State University / AHA; DASH-CKMH). Estado: activo sin reclutamiento.",
+      "links": [
+        {
+          "label_es": "PDF LinkedIn (EN)",
+          "label_en": "LinkedIn PDF (EN)",
+          "url": "https://drive.google.com/file/d/1ypd8ehtaKxfdYY3IMOWDlUUDqi5NSka7/view",
+          "primary": true
+        },
+        {
+          "label_es": "Ver en Instagram (@dr.lucasgonzalezg)",
+          "label_en": "View on Instagram (@dr.lucasgonzalezg)",
+          "url": "https://www.instagram.com/dr.lucasgonzalezg/",
+          "primary": false
+        }
+      ]
+    },
     {
       "id": "NCT06280820",
       "category": "evidencia",
@@ -156,32 +227,6 @@
           "label_es": "Ver síntesis en Instagram (@dr.lucasgonzalezg)",
           "label_en": "View series on Instagram (@dr.lucasgonzalezg)",
           "url": "https://www.instagram.com/dr.lucasgonzalezg/",
-          "primary": true
-        }
-      ]
-    },
-    {
-      "id": "BLINDADA-V2",
-      "category": "ingenieria",
-      "code": "DEMO-SINT v2.0",
-      "date": "2026-12-14",
-      "badge_es": "Arquitectura Clínica · Demo con Caso Sintético",
-      "badge_en": "Clinical Architecture · Synthetic Case Demo",
-      "title_es": "Historia Clínica Blindada v2.0 — Demo Offline con Caso Sintético",
-      "title_en": "Shielded Clinical Record v2.0 — Standalone Offline Synthetic Demo",
-      "summary_es": "Prototipo funcional en tres capas desacopladas de laboratorio local: normaliza analitos, verifica 6 exámenes mínimos ambulatorios, calcula deltas longitudinales, estadifica CKM 2026 / KDIGO / CKD-EPI (2009 y 2021) e incluye un filtro demostrativo que bloquea campos identificables en exportación local (alineado con principios internacionales de minimización de datos).",
-      "summary_en": "Self-contained LIS-agnostic 3-layer prototype: harmonizes lab analytes, audits minimum chronic panel coverage, computes longitudinal deltas, runs CKM 2026 / KDIGO / CKD-EPI (2009 & 2021), and includes a local identifier-blocking filter on synthetic data (aligned with international pharma data-minimization standards).",
-      "bias_es": "Archivo descargable autocontenido precargado con un caso ficticio sintético; sin credenciales institucionales, sin servidores locales y sin afirmación de certificación legal verificada.",
-      "bias_en": "Standalone downloadable HTML file pre-loaded with a synthetic fictitious case; no institutional credentials, no local server setup, and no claim of verified legal certification.",
-      "bars": [],
-      "layerInspector": true,
-      "citation": "Contrato Canónico v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Demo con caso sintético.",
-      "citation_en": "Canonical Contract v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Synthetic case demo.",
-      "links": [
-        {
-          "label_es": "Descargar Demo Offline (.html)",
-          "label_en": "Download Offline Demo (.html)",
-          "url": "https://drive.google.com/uc?export=download&id=1uwazuWMtYUyJ8nX4S1sKUIa4L4Cp8hxU",
           "primary": true
         }
       ]

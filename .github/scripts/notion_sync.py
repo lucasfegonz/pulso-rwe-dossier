@@ -34,7 +34,6 @@ EDITORIAL_DB_ID = "4360d93a-d28f-81fb-a977-fb866f8236f6"
 CRM_DB_ID = "4360d93a-d28f-8115-ab66-e1079062784a"
 BANCO_TEMAS_DB_ID = "4370d93a-d28f-811b-ae93-c9337ed172ad"
 
-DEMO_BLINDADA_DRIVE_ID = "1uwazuWMtYUyJ8nX4S1sKUIa4L4Cp8hxU"
 INSTAGRAM_PROFILE_URL = "https://www.instagram.com/dr.lucasgonzalezg/"
 SUMMARY_PREFIX = "Resumen Semanal Automático — Pharma OS"
 
@@ -222,27 +221,6 @@ def _static_tail_entries() -> list[dict[str, Any]]:
             ],
         },
         {
-            "id": "BLINDADA-V2",
-            "category": "ingenieria",
-            "code": "DEMO-SINT v2.0",
-            "date": "2026-12-14",
-            "badge_es": "Arquitectura Clínica · Demo con Caso Sintético",
-            "badge_en": "Clinical Architecture · Synthetic Case Demo",
-            "title_es": "Historia Clínica Blindada v2.0 — Demo Offline con Caso Sintético",
-            "title_en": "Shielded Clinical Record v2.0 — Standalone Offline Synthetic Demo",
-            "summary_es": "Prototipo funcional en tres capas desacopladas de laboratorio local: normaliza analitos, verifica 6 exámenes mínimos ambulatorios, calcula deltas longitudinales, estadifica CKM 2026 / KDIGO / CKD-EPI (2009 y 2021) e incluye un filtro demostrativo que bloquea campos identificables en exportación local (alineado con principios internacionales de minimización de datos).",
-            "summary_en": "Self-contained LIS-agnostic 3-layer prototype: harmonizes lab analytes, audits minimum chronic panel coverage, computes longitudinal deltas, runs CKM 2026 / KDIGO / CKD-EPI (2009 & 2021), and includes a local identifier-blocking filter on synthetic data (aligned with international pharma data-minimization standards).",
-            "bias_es": "Archivo descargable autocontenido precargado con un caso ficticio sintético; sin credenciales institucionales, sin servidores locales y sin afirmación de certificación legal verificada.",
-            "bias_en": "Standalone downloadable HTML file pre-loaded with a synthetic fictitious case; no institutional credentials, no local server setup, and no claim of verified legal certification.",
-            "bars": [],
-            "layerInspector": True,
-            "citation": "Contrato Canónico v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Demo con caso sintético.",
-            "citation_en": "Canonical Contract v1.0.0 · CKM 2026 / KDIGO / CKD-EPI 2009 & 2021 · Synthetic case demo.",
-            "links": [
-                {"label_es": "Descargar Demo Offline (.html)", "label_en": "Download Offline Demo (.html)", "url": f"https://drive.google.com/uc?export=download&id={DEMO_BLINDADA_DRIVE_ID}", "primary": True}
-            ],
-        },
-        {
             "id": "SIM-LATAM-CV",
             "category": "metodologia",
             "code": "SIM-RWE-01",
@@ -395,6 +373,17 @@ def build_portfolio_payload() -> dict[str, Any]:
     assert "drive/folders" not in serialized.lower(), "Blocked: Drive folder link leaked into catalog."
     assert "00_ground_truth" not in serialized.lower(), "Blocked: internal filename leaked into catalog."
     assert "notion db" not in serialized.lower(), "Blocked: internal Notion DB reference leaked into catalog."
+    for bad_tok, msg in [
+        ("blindada", "Blocked: Historia Clinica Blindada removed from public portfolio."),
+        ("demo-sint", "Blocked: DEMO-SINT removed from public portfolio."),
+        ("600+", "Blocked: aggregated 600+ prohibited by Ground Truth."),
+        ("cero phi", "Blocked: Cero PHI prohibited."),
+        ("zero phi", "Blocked: Zero PHI prohibited."),
+        ("anti-phi", "Blocked: Anti-PHI prohibited."),
+        ("tarifas exactas", "Blocked: Tarifas exactas prohibited."),
+        ("hilo salud", "Blocked: Hilo Salud prohibited."),
+    ]:
+        assert bad_tok not in serialized.lower(), msg
 
     return {
         "meta": meta,
@@ -598,7 +587,7 @@ def cmd_weekly_summary() -> None:
     if crm_parts:
         lines.append("• Frentes Estratégicos (DB3): " + " · ".join(crm_parts))
 
-    lines.append(f"• Hitos críticos: Cierre SSO (11/02/2027) en {sso_days} días · Ciclo Outbound: martes")
+    lines.append(f"• Hitos críticos: Cierre SSO (11/02/2027) en {sso_days} días · Ciclo Outbound: martes (borradores automáticos)")
 
     summary_text = "\n".join(lines)[:1950]
 
@@ -985,22 +974,1841 @@ def cmd_scan_literature(per_query: int = 4, limit: int = 6, dry_run: bool = Fals
     )
 
 
+
+# =====================================================================
+# EDITORIAL, QA, SLIDES EN & CANVA ES PIPELINE (UNIFIED FROM DRIVE)
+# =====================================================================
+
+SLIDES_TEMPLATE_ID = "1OcUfCmz8o94BJQtM7VWesEdM2hXQ3tNSiqtYqATboyY"
+DELIVERABLES_FOLDER_ID = "1jKQBpgY_AvjH5a6Ue_FwZEdDX3oFctjZ"
+ARCHIVE_FOLDER_ID = "1xyImeEl3BRPv3Djs7MB4trUkFhJh18yS"
+PULSO_RWE_FOLDER_ID = "19tNVYfKG51JrVgQKPNuD8tPlPor4YkgD"
+CV_GT_DRIVE_URL = "https://drive.google.com/file/d/1uDT2j_wOHfFYreResiFQmnxFzX5FZbM5/view"
+PORTFOLIO_URL = "https://lucasfegonz.github.io/pulso-rwe-dossier/"
+OUTBOUND_FROM_EMAIL = "pulsorwe.contacto@gmail.com"
+
+CANVA_IG_MASTER_ID = "DAHdtuxAiC0"
+
+SLIDES_EN_KEYS = [
+    ("SLIDE_1_TITULO", 45),
+    ("SLIDE_1_SUBTITULO", 85),
+    ("SLIDE_2_TITULO", 45),
+    ("SLIDE_2_CUERPO", 150),
+    ("SLIDE_3_TITULO", 45),
+    ("SLIDE_3_CUERPO", 150),
+    ("SLIDE_4_TITULO", 45),
+    ("SLIDE_4_CUERPO", 150),
+    ("SLIDE_5_TITULO", 45),
+    ("SLIDE_5_CUERPO", 150),
+    ("REFERENCIA_PIE", 95),
+]
+
+CANVA_ES_TEXT_KEYS = [
+    ("CANVA_TITULO", 90),
+    ("P1_TITULO_AZUL", 24),
+    ("P1_TITULO_BLANCO", 80),
+    ("P1_SUBTITULO", 140),
+    ("P1_FUENTE", 55),
+    ("P2_TITULO_OSCURO", 35),
+    ("P2_TITULO_AZUL", 35),
+    ("P2_BULLET_1", 185),
+    ("P2_BULLET_2", 185),
+    ("P3_TITULO_AZUL", 25),
+    ("P3_TITULO_OSCURO", 45),
+    ("P3_BULLET_1", 160),
+    ("P3_BULLET_2", 160),
+    ("P3_BULLET_3", 160),
+    ("P4_TITULO", 55),
+    ("P4_BULLET_1", 130),
+    ("P4_BULLET_2", 130),
+    ("P4_BULLET_3", 165),
+    ("P5_TITULO_OSCURO", 35),
+    ("P5_TITULO_AZUL", 35),
+    ("P5_BULLET_1", 185),
+    ("P5_BULLET_2", 185),
+    ("P6_TITULO_OSCURO", 35),
+    ("P6_TITULO_AZUL", 35),
+    ("P6_BULLET_1", 185),
+    ("P6_BULLET_2", 185),
+    ("P6_CITA", 120),
+]
+
+LOCATOR_RE = re.compile(r"^PB[A-Za-z0-9_-]+-LB[A-Za-z0-9_-]+$")
+
+
+def parse_batch_page(page: dict[str, Any]) -> dict[str, Any]:
+    page_id = page["id"]
+    props = page.get("properties", {})
+    id_lote = get_page_prop_text(props.get("ID_Lote", {})) or page_id
+    fuente_id = get_page_prop_text(props.get("Fuente_ID", {}))
+    fuente_url = get_page_prop_text(props.get("Fuente_URL", {}))
+    estado = get_page_prop_text(props.get("Estado_Aprobacion", {}))
+
+    blocks = get_all_block_children(page_id)
+    sections: dict[str, list[str]] = {}
+    current_heading = "_ROOT_"
+    for blk in blocks:
+        btype = blk.get("type")
+        if btype in {"heading_1", "heading_2", "heading_3"}:
+            current_heading = extract_plain_text(blk.get(btype, {}).get("rich_text", [])).strip()
+            sections.setdefault(current_heading, [])
+            continue
+        body_obj = blk.get(btype, {})
+        if isinstance(body_obj, dict) and "rich_text" in body_obj:
+            txt = extract_plain_text(body_obj.get("rich_text", [])).strip()
+            if txt:
+                sections.setdefault(current_heading, []).append(txt)
+
+    def find_section(substr: str) -> str:
+        for h, chunks in sections.items():
+            if substr.lower() in h.lower():
+                return "\n".join(chunks)
+        return ""
+
+    slides_raw = find_section("Guion Slides Carrusel") or find_section("Slides Carrusel")
+    canva_raw = find_section("Guion Canva Instagram") or find_section("CANVA_INSTAGRAM_ES")
+    linkedin_en = find_section("LinkedIn Post (EN)")
+    copy_ig_es = find_section("Adaptación Técnica Instagram") or find_section("Instagram")
+
+    slides_kv = parse_kv_lines(slides_raw)
+    canva_kv = parse_kv_lines(canva_raw)
+
+    warnings: list[str] = []
+    slides_en: dict[str, str] = {}
+    missing_slides: list[str] = []
+    for key, limit in SLIDES_EN_KEYS:
+        val = sanitize_single_line(slides_kv.get(key, ""))
+        if not val:
+            missing_slides.append(key)
+        else:
+            if len(val) > limit:
+                warnings.append(f"{id_lote}: {key} excede {limit} chars ({len(val)})")
+            slides_en[key] = val
+
+    if missing_slides:
+        raise RuntimeError(f"Lote {id_lote} incompleto en Slides EN: faltan {missing_slides}")
+    if "pmid" not in slides_en["REFERENCIA_PIE"].lower() and "nct" not in slides_en["REFERENCIA_PIE"].lower():
+        raise RuntimeError(f"Lote {id_lote}: REFERENCIA_PIE debe contener PMID o NCT verificable.")
+
+    canva_es: dict[str, Any] = {}
+    missing_canva: list[str] = []
+    for key, limit in CANVA_ES_TEXT_KEYS:
+        val = sanitize_single_line(canva_kv.get(key, ""))
+        if not val:
+            missing_canva.append(key)
+        else:
+            if len(val) > limit:
+                warnings.append(f"{id_lote}: {key} excede {limit} chars ({len(val)})")
+            canva_es[key] = val
+
+    for bar_key in ("P4_BARRA_1_PCT", "P4_BARRA_2_PCT"):
+        if bar_key not in canva_kv:
+            missing_canva.append(bar_key)
+        else:
+            canva_es[bar_key] = parse_pct(canva_kv[bar_key])
+
+    canva_complete = len(missing_canva) == 0
+    if canva_complete:
+        cita_low = canva_es["P6_CITA"].lower()
+        if "pmid" not in cita_low and "nct" not in cita_low:
+            warnings.append(f"{id_lote}: P6_CITA debería incluir PMID o NCT verificable.")
+
+    return {
+        "page_id": page_id,
+        "id_lote": id_lote,
+        "fuente_id": fuente_id,
+        "fuente_url": fuente_url,
+        "estado_aprobacion": estado,
+        "slides_en": slides_en,
+        "canva_es": canva_es,
+        "canva_es_complete": canva_complete,
+        "canva_es_missing_keys": missing_canva,
+        "linkedin_post_en": linkedin_en,
+        "copy_instagram_es": copy_ig_es,
+        "canales": [c.get("name", "") for c in props.get("Canal", {}).get("multi_select", [])],
+        "warnings": warnings,
+    }
+
+
+QA_FORBIDDEN_GT_PATTERNS = [
+    (r"\b1[.,]?200\b", "Cifra SSO prohibida (1.200)"),
+    (r"\b1[.,]?400\b", "Cifra SSO prohibida (1.400)"),
+    (r"\b3[.,]?960\b", "Cifra SSO prohibida (3.960)"),
+    (r"\b5[.,]?280\b", "Cifra SSO prohibida (5.280)"),
+    (r"\b105\s*[-–]\s*110\b", "Cifra SSO prohibida (105-110)"),
+    (r"75\s*%\s*(?:enrollment|reclutamiento)", "Métrica prohibida (75% enrollment)"),
+    (r"\bhilo\s+salud\b", "Fuga de proyecto paralelo excluido (Hilo Salud)"),
+    (r"\b(?:especialista|internista|cardi[oó]logo|epidemi[oó]logo)\b", "Título de especialista prohibido por Ground Truth"),
+    (r"\b(?:ingl[eé]s\s*c1|c1\s*english|nivel\s*c1|nivel\s*c2)\b", "Nivel de inglés superior a B2 no respaldado"),
+    (r"\btiktok\b", "Canal excluido explícitamente (TikTok)"),
+    (r"\b600\s*\+", "Prohibido sumar 400+ y 200+ en 600+ (separar tamizaje y archivo)"),
+    (r"00_ground_truth_cv", "Fuga de nombre de archivo interno en copy público"),
+    (r"\b(?:cero|zero|0|anti)[-\s]*phi\b", "Prohibido usar Cero PHI / Anti-PHI en copy público (usar marco Ley 1581)"),
+    (r"tarifas\s+exactas", "Prohibido usar Tarifas exactas (usar Tarifas de referencia en USD)"),
+]
+
+QA_CLICHE_PATTERNS = [
+    r"\brevoluciona\w*\b",
+    r"\bpotencia\w*\b",
+    r"\blleva\s+al\s+siguiente\s+nivel\b",
+    r"\bsoluci[oó]n\s+integral\b",
+    r"\btransforma\s+tu\s+experiencia\b",
+    r"\bm[aá]gic[oa]s?\b",
+    r"\bdisruptiv[oa]s?\b",
+    r"\bgame[-\s]*changer\b",
+    r"\b100%\s*(?:efectiv|garantizad)[oa]\b",
+]
+
+QA_EN_SPANISH_STOPWORDS = re.compile(
+    r"\b(?:para|seg[uú]n|sobre|entre|mediante|pacientes|cohorte|cl[ií]nica|estudio|sesgo|evidencia|datos)\b",
+    re.IGNORECASE,
+)
+QA_ES_ENGLISH_STOPWORDS = re.compile(
+    r"\b(?:patients|between|among|clinical|study|cohort|however|therefore|outcomes|confounding|treatment)\b",
+    re.IGNORECASE,
+)
+QA_BIAS_TERMS = re.compile(
+    r"(?:bias|confound|limitation|external\s+validity|heterogeneity|channeling|immortal\s+time|"
+    r"sesgo|confusi[oó]n|limitaci[oó]n|validez\s+externa|heterogeneidad|canalizaci[oó]n|tiempo\s+inmortal)",
+    re.IGNORECASE,
+)
+QA_DESIGN_TERMS = re.compile(
+    r"(?:cohort|trial|emulation|systematic\s+review|meta-analysis|registry|observational|guideline|primary|"
+    r"cohorte|ensayo|emulaci[oó]n|revisi[oó]n\s+sistem[aá]tica|registro|observacional|gu[ií]a|desenlace)",
+    re.IGNORECASE,
+)
+
+
+def run_scientific_qa(batch: dict[str, Any]) -> dict[str, Any]:
+    errors: list[str] = []
+    warnings: list[str] = list(batch.get("warnings", []))
+
+    fuente_id = (batch.get("fuente_id") or "").strip()
+    slides_en = batch.get("slides_en") or {}
+    canva_es = batch.get("canva_es") or {}
+    linkedin_en = batch.get("linkedin_post_en") or ""
+    copy_ig = batch.get("copy_instagram_es") or ""
+    canales = batch.get("canales") or []
+
+    if any("tiktok" in c.lower() for c in canales):
+        errors.append("Canal prohibido detectado en DB2: TikTok.")
+
+    ref_pie = slides_en.get("REFERENCIA_PIE", "")
+    if not re.search(r"(?:PMID|NCT|ICH)", f"{fuente_id} {ref_pie}", re.IGNORECASE):
+        errors.append("Falta identificador verificable (PMID / NCT / ICH) en Fuente_ID o REFERENCIA_PIE.")
+
+    # Revisar texto completo contra Ground Truth y clichés
+    all_chunks = [
+        ("slides_en", " ".join(str(v) for v in slides_en.values())),
+        ("canva_es", " ".join(str(v) for v in canva_es.values() if v is not None)),
+        ("linkedin_post_en", linkedin_en),
+        ("copy_instagram_es", copy_ig),
+    ]
+    combined = "\n".join(txt for _, txt in all_chunks if txt)
+
+    for pat, msg in QA_FORBIDDEN_GT_PATTERNS:
+        if re.search(pat, combined, re.IGNORECASE):
+            errors.append(msg)
+
+    # ICH-GCP solo puede citarse como en curso / pendiente
+    for m in re.finditer(r"ich[-\s]*gcp[^.\n]{0,60}", combined, re.IGNORECASE):
+        seg = m.group(0)
+        if re.search(r"(?:certificad[oa]|obtenid[oa]|vigente|completad[oa]|completed|certified)", seg, re.IGNORECASE):
+            if not re.search(r"(?:en\s+curso|in\s+progress|pendiente|pending|objetivo|no\s+complet)", seg, re.IGNORECASE):
+                errors.append("Mención de ICH-GCP como completado/certificado viola Ground Truth (sigue en curso).")
+
+    for pat in QA_CLICHE_PATTERNS:
+        m = re.search(pat, combined, re.IGNORECASE)
+        if m:
+            errors.append(f"Lenguaje promocional/cliché prohibido: {m.group(0)!r}")
+
+    if "canva.com" in f"{linkedin_en} {copy_ig}".lower():
+        warnings.append("Copy público contiene URL interna de canva.com.")
+
+    # Separación estricta de idioma: Slides EN
+    slides_blob = " ".join(str(v) for k, v in slides_en.items() if k != "REFERENCIA_PIE")
+    if re.search(r"[áéíóúñ¿¡ÁÉÍÓÚÑ]", slides_blob):
+        errors.append("Slides EN contiene tildes o signos del español.")
+    es_hits = QA_EN_SPANISH_STOPWORDS.findall(slides_blob)
+    if len(es_hits) >= 2:
+        errors.append(f"Slides EN contiene términos en español: {sorted(set(es_hits))[:4]}")
+
+    # Separación estricta de idioma: Canva ES (cuando está presente)
+    if batch.get("canva_es_complete"):
+        canva_blob = " ".join(
+            str(v) for k, v in canva_es.items()
+            if isinstance(v, str) and k not in {"P1_FUENTE", "P6_CITA"}
+        )
+        en_hits = QA_ES_ENGLISH_STOPWORDS.findall(canva_blob)
+        if len(en_hits) >= 3:
+            errors.append(f"Canva ES contiene vocabulario en inglés fuera de siglas: {sorted(set(en_hits))[:4]}")
+        p6_cita = str(canva_es.get("P6_CITA", ""))
+        if not re.search(r"(?:PMID|NCT|ICH)", p6_cita, re.IGNORECASE):
+            warnings.append("P6_CITA en Canva ES no incluye PMID/NCT/ICH explícito.")
+
+    # Rigor metodológico mínimo: diseño + sesgos/limitaciones
+    if not QA_DESIGN_TERMS.search(combined):
+        warnings.append("No se detectó descripción explícita de diseño o desenlace del estudio.")
+    if not QA_BIAS_TERMS.search(combined):
+        errors.append("Falta análisis explícito de sesgos, confusión residual o validez externa.")
+
+    if errors:
+        status = "Bloqueado"
+    elif warnings:
+        status = "Con Observaciones"
+    else:
+        status = "Aprobado QA"
+
+    parts = []
+    if errors:
+        parts.append("ERR: " + " | ".join(errors))
+    if warnings:
+        parts.append("WARN: " + " | ".join(warnings))
+    if not parts:
+        parts.append("QA OK: PMID/NCT verificado, Ground Truth íntegro, sin clichés, idiomas separados EN/ES y sesgos explicitados.")
+
+    return {
+        "status": status,
+        "errors": errors,
+        "warnings": warnings,
+        "summary": " ; ".join(parts)[:1850],
+    }
+
+
+def cmd_fetch_approved(args: argparse.Namespace) -> None:
+    pages: list[dict[str, Any]] = []
+    if args.page_id:
+        pages = [notion_request("GET", f"/pages/{args.page_id}")]
+    elif args.lote_id:
+        q = notion_request(
+            "POST",
+            f"/databases/{EDITORIAL_DB_ID}/query",
+            {"filter": {"property": "ID_Lote", "title": {"equals": args.lote_id}}},
+        )
+        pages = q.get("results", [])
+    else:
+        q = notion_request(
+            "POST",
+            f"/databases/{EDITORIAL_DB_ID}/query",
+            {"filter": {"property": "Estado_Aprobacion", "select": {"equals": "Copy Aprobado"}}},
+        )
+        pages = q.get("results", [])
+
+    if not pages:
+        raise RuntimeError("No se encontraron lotes en Notion DB 2 que coincidan con el filtro.")
+
+    batches = [parse_batch_page(pg) for pg in pages]
+    if not getattr(args, "skip_qa", False):
+        for b in batches:
+            qa = run_scientific_qa(b)
+            b["qa"] = qa
+            if qa["status"] == "Bloqueado":
+                raise RuntimeError(f"QA científico bloqueó lote {b['id_lote']}: {qa['summary']}")
+
+    out_obj = {
+        "editorial_db_id": EDITORIAL_DB_ID,
+        "slides_template_id": SLIDES_TEMPLATE_ID,
+        "canva_ig_master_id": CANVA_IG_MASTER_ID,
+        "batches": batches,
+    }
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    with open(args.output, "w", encoding="utf-8") as fh:
+        json.dump(out_obj, fh, indent=2, ensure_ascii=False)
+    print(f"OK fetch-approved -> {args.output} ({len(batches)} lote(s))")
+
+
+def select_batch(manifest: dict[str, Any], lote_id: str | None) -> tuple[int, dict[str, Any]]:
+    batches = manifest.get("batches", [])
+    if not batches:
+        raise RuntimeError("El manifiesto no contiene lotes.")
+    if lote_id:
+        for idx, b in enumerate(batches):
+            if b.get("id_lote") == lote_id or b.get("page_id") == lote_id:
+                return idx, b
+        raise RuntimeError(f"Lote no encontrado en manifiesto: {lote_id}")
+    return 0, batches[0]
+
+
+def scan_leftover_placeholders(obj: Any) -> list[str]:
+    found: list[str] = []
+    if isinstance(obj, dict):
+        for v in obj.values():
+            found.extend(scan_leftover_placeholders(v))
+    elif isinstance(obj, list):
+        for v in obj:
+            found.extend(scan_leftover_placeholders(v))
+    elif isinstance(obj, str):
+        found.extend(re.findall(r"\{\{[A-Z0-9_]+\}\}", obj))
+    return sorted(set(found))
+
+
+def run_cli(cmd: list[str]) -> str:
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    if proc.returncode != 0:
+        raise RuntimeError(f"Comando falló ({' '.join(cmd)}): {proc.stderr.strip() or proc.stdout.strip()}")
+    return proc.stdout
+
+
+def cmd_render_slides(args: argparse.Namespace) -> None:
+    manifest = json.load(open(args.manifest, "r", encoding="utf-8"))
+    idx, batch = select_batch(manifest, args.lote_id)
+    lote = batch["id_lote"]
+    slides_en = batch["slides_en"]
+
+    safe_lote = re.sub(r"[^A-Za-z0-9._-]+", "_", lote)
+    copy_title = f"Carrusel_LinkedIn_EN_{safe_lote}_EDITABLE"
+    copy_raw = run_cli(
+        ["gslides", "mutate", "copy", args.template_id, copy_title, "--folder", args.archive_folder, "--json"]
+    )
+    copy_id = None
+    try:
+        copy_data = json.loads(copy_raw)
+        copy_id = copy_data.get("presentationId") or copy_data.get("id")
+    except Exception:
+        m = re.search(r"ID:\s*([A-Za-z0-9_-]{20,})", copy_raw) or re.search(r"([A-Za-z0-9_-]{30,})", copy_raw)
+        if m:
+            copy_id = m.group(1)
+    if not copy_id:
+        raise RuntimeError(f"Respuesta inesperada de gslides copy: {copy_raw}")
+
+    ops = [
+        {"op": "replace-all-text", "contains": f"{{{{{key}}}}}", "replace_text": slides_en[key]}
+        for key, _ in SLIDES_EN_KEYS
+    ]
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as tf:
+        json.dump(ops, tf, indent=2, ensure_ascii=False)
+        ops_path = tf.name
+    try:
+        run_cli(["gslides", "mutate", "batch", copy_id, "-f", ops_path, "--json"])
+    finally:
+        if os.path.exists(ops_path):
+            os.remove(ops_path)
+
+    verify_raw = run_cli(["gslides", "readonly", "read", copy_id, "--json"])
+    leftovers = scan_leftover_placeholders(json.loads(verify_raw))
+    if leftovers:
+        raise RuntimeError(f"Quedaron placeholders sin reemplazar en Google Slides ({copy_id}): {leftovers}")
+
+    pdf_path = os.path.join(tempfile.gettempdir(), f"Carrusel_LinkedIn_EN_{safe_lote}.pdf")
+    run_cli(["gdrive", "readonly", "export", copy_id, pdf_path, "--format", "pdf"])
+    if not os.path.exists(pdf_path) or os.path.getsize(pdf_path) < 10000:
+        raise RuntimeError(f"PDF exportado inválido: {pdf_path}")
+    with open(pdf_path, "rb") as fh:
+        if not fh.read(5).startswith(b"%PDF-"):
+            raise RuntimeError("El archivo exportado de Slides no tiene cabecera PDF válida.")
+
+    up_raw = run_cli(
+        ["gdrive", "mutate", "upload", pdf_path, "--parent", args.deliverables_folder, "--json"]
+    )
+    try:
+        pdf_id = json.loads(up_raw)["id"]
+    except Exception:
+        m = re.search(r"ID:\s*([A-Za-z0-9_-]{20,})", up_raw) or re.search(r"([A-Za-z0-9_-]{30,})", up_raw)
+        if not m:
+            raise RuntimeError(f"Respuesta inesperada de gdrive upload: {up_raw}")
+        pdf_id = m.group(1)
+    pdf_url = f"https://drive.google.com/file/d/{pdf_id}/view"
+
+    batch["linkedin_slides_copy_id"] = copy_id
+    batch["linkedin_pdf_id"] = pdf_id
+    batch["linkedin_pdf_url"] = pdf_url
+    manifest["batches"][idx] = batch
+
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    with open(args.output, "w", encoding="utf-8") as fh:
+        json.dump(manifest, fh, indent=2, ensure_ascii=False)
+    print(f"OK render-slides -> copy={copy_id}, pdf_id={pdf_id}, manifest={args.output}")
+
+
+def el_text(el: dict[str, Any]) -> str:
+    return "".join(r.get("characters", "") for r in el.get("textRegions", []))
+
+
+def el_color(el: dict[str, Any]) -> str:
+    regs = el.get("textRegions", [])
+    if not regs:
+        return ""
+    return (regs[0].get("formatting", {}).get("color") or "").lower()
+
+
+def shape_color(el: dict[str, Any]) -> str:
+    paths = el.get("paths", [])
+    if not paths:
+        return ""
+    return (paths[0].get("fill", {}).get("color", {}).get("color") or "").lower()
+
+
+def check_loc(lid: str) -> str:
+    if not LOCATOR_RE.match(lid or ""):
+        raise RuntimeError(f"locator_id inválido para Canva edit-design: {lid!r}")
+    return lid
+
+
+def clean_val(val: str) -> str:
+    s = sanitize_single_line(val)
+    if "\\n" in s or "\n" in s:
+        raise RuntimeError(f"Se detectó salto de línea ilegal en texto Canva: {s!r}")
+    return s
+
+
+def cmd_build_canva_ops(args: argparse.Namespace) -> None:
+    manifest = json.load(open(args.manifest, "r", encoding="utf-8"))
+    _, batch = select_batch(manifest, args.lote_id)
+    if not batch.get("canva_es_complete"):
+        raise RuntimeError(
+            f"canva_es incompleto para {batch.get('id_lote')}: faltan {batch.get('canva_es_missing_keys')}"
+        )
+    c = batch["canva_es"]
+
+    read_data = json.load(open(args.canva_read_json, "r", encoding="utf-8"))
+    tx_id = read_data.get("transaction", {}).get("transaction_id")
+    dc = read_data.get("design_content")
+    if isinstance(dc, str):
+        dc = json.loads(dc)
+    if not isinstance(dc, dict):
+        raise RuntimeError("canva-read-json no contiene design_content válido.")
+    doc = dc.get("document", dc)
+    pages = doc.get("pages", [])
+    if len(pages) != 6:
+        raise RuntimeError(f"La plantilla maestra Canva debe tener 6 páginas; se encontraron {len(pages)}.")
+
+    def content_texts(page: dict[str, Any], exclude_footer_num: bool = True) -> list[dict[str, Any]]:
+        out = []
+        for el in page.get("elements", []):
+            if el.get("type") != "text":
+                continue
+            top = float(el.get("top", 0))
+            left = float(el.get("left", 0))
+            txt = el_text(el).strip()
+            # Excluir header superior ("RWE & CLINICAL PRACTICE // ...")
+            if top < 80:
+                continue
+            # Excluir numeración 02/06 .. 06/06 abajo a la derecha
+            if exclude_footer_num and top > 1200 and left > 850:
+                continue
+            out.append(el)
+        out.sort(key=lambda e: float(e.get("top", 0)))
+        return out
+
+    ops_pages: list[dict[str, Any]] = []
+
+    # --- PAGE 1 ---
+    p1_texts = content_texts(pages[0], exclude_footer_num=False)
+    if len(p1_texts) != 4:
+        raise RuntimeError(f"Página 1 esperada con 4 cajas de contenido, halladas {len(p1_texts)}")
+    p1_blue, p1_white, p1_sub, p1_src = p1_texts
+    white_txt = clean_val(c["P1_TITULO_BLANCO"])
+    white_fs = 100 if len(white_txt) > 45 else (112 if len(white_txt) > 28 else 124)
+    ops_pages.append({
+        "page_index": 1,
+        "page_id": pages[0].get("id") or pages[0].get("locator_id"),
+        "operations": [
+            {"type": "update_title", "title": clean_val(c["CANVA_TITULO"])},
+            {"type": "replace_text", "locator_id": check_loc(p1_blue["locator_id"]), "text": clean_val(c["P1_TITULO_AZUL"])},
+            {"type": "replace_text", "locator_id": check_loc(p1_white["locator_id"]), "text": white_txt},
+            {"type": "format_text", "locator_id": check_loc(p1_white["locator_id"]), "formatting": {"font_size": white_fs}},
+            {"type": "replace_text", "locator_id": check_loc(p1_sub["locator_id"]), "text": clean_val(c["P1_SUBTITULO"])},
+            {"type": "replace_text", "locator_id": check_loc(p1_src["locator_id"]), "text": clean_val(c["P1_FUENTE"])},
+            {"type": "resize_element", "locator_id": check_loc(p1_src["locator_id"]), "width": 680},
+        ],
+    })
+
+    # --- PAGE 2 ---
+    p2_texts = content_texts(pages[1])
+    if len(p2_texts) != 4:
+        raise RuntimeError(f"Página 2 esperada con 4 cajas de contenido, halladas {len(p2_texts)}")
+    p2_h1, p2_h2, p2_b1, p2_b2 = p2_texts
+    p2_h2_txt = clean_val(c["P2_TITULO_AZUL"])
+    p2_h2_fs = 96 if len(p2_h2_txt) > 14 else 110
+    ops_pages.append({
+        "page_index": 2,
+        "page_id": pages[1].get("id") or pages[1].get("locator_id"),
+        "operations": [
+            {"type": "replace_text", "locator_id": check_loc(p2_h1["locator_id"]), "text": clean_val(c["P2_TITULO_OSCURO"])},
+            {"type": "replace_text", "locator_id": check_loc(p2_h2["locator_id"]), "text": p2_h2_txt},
+            {"type": "format_text", "locator_id": check_loc(p2_h2["locator_id"]), "formatting": {"font_size": p2_h2_fs}},
+            {"type": "resize_element", "locator_id": check_loc(p2_h2["locator_id"]), "width": 950},
+            {"type": "replace_text", "locator_id": check_loc(p2_b1["locator_id"]), "text": clean_val(c["P2_BULLET_1"])},
+            {"type": "replace_text", "locator_id": check_loc(p2_b2["locator_id"]), "text": clean_val(c["P2_BULLET_2"])},
+        ],
+    })
+
+    # --- PAGE 3 ---
+    p3_texts = content_texts(pages[2])
+    if len(p3_texts) != 5:
+        raise RuntimeError(f"Página 3 esperada con 5 cajas de contenido, halladas {len(p3_texts)}")
+    p3_h1, p3_h2, p3_b1, p3_b2, p3_b3 = p3_texts
+    p3_h2_txt = clean_val(c["P3_TITULO_OSCURO"])
+    p3_h2_fs = 108 if len(p3_h2_txt) > 20 else 120
+    ops_pages.append({
+        "page_index": 3,
+        "page_id": pages[2].get("id") or pages[2].get("locator_id"),
+        "operations": [
+            {"type": "replace_text", "locator_id": check_loc(p3_h1["locator_id"]), "text": clean_val(c["P3_TITULO_AZUL"])},
+            {"type": "replace_text", "locator_id": check_loc(p3_h2["locator_id"]), "text": p3_h2_txt},
+            {"type": "format_text", "locator_id": check_loc(p3_h2["locator_id"]), "formatting": {"font_size": p3_h2_fs}},
+            {"type": "replace_text", "locator_id": check_loc(p3_b1["locator_id"]), "text": clean_val(c["P3_BULLET_1"])},
+            {"type": "resize_element", "locator_id": check_loc(p3_b1["locator_id"]), "width": 885},
+            {"type": "replace_text", "locator_id": check_loc(p3_b2["locator_id"]), "text": clean_val(c["P3_BULLET_2"])},
+            {"type": "replace_text", "locator_id": check_loc(p3_b3["locator_id"]), "text": clean_val(c["P3_BULLET_3"])},
+            {"type": "resize_element", "locator_id": check_loc(p3_b3["locator_id"]), "width": 885},
+        ],
+    })
+
+    # --- PAGE 4 (Textos + Barras Proporcionales Dinámicas) ---
+    p4_texts = content_texts(pages[3])
+    if len(p4_texts) != 4:
+        raise RuntimeError(f"Página 4 esperada con 4 cajas de contenido, halladas {len(p4_texts)}")
+    p4_h, p4_b1, p4_b2, p4_b3 = p4_texts
+    p4_h_txt = clean_val(c["P4_TITULO"])
+    p4_h_fs = 96 if len(p4_h_txt) > 28 else 104
+
+    p4_shapes = [el for el in pages[3].get("elements", []) if el.get("type") == "shape"]
+    tracks = sorted([s for s in p4_shapes if shape_color(s) == "#e2e8f0"], key=lambda e: float(e.get("top", 0)))
+    fill1_cands = [s for s in p4_shapes if shape_color(s) == "#0e76d1"]
+    fill2_cands = [s for s in p4_shapes if shape_color(s) == "#0b172a"]
+    if len(tracks) != 2 or len(fill1_cands) != 1 or len(fill2_cands) != 1:
+        raise RuntimeError(
+            f"Barras de Página 4 no coinciden con la Plantilla Maestra: tracks={len(tracks)}, f1={len(fill1_cands)}, f2={len(fill2_cands)}"
+        )
+    track1, track2 = tracks
+    fill1, fill2 = fill1_cands[0], fill2_cands[0]
+
+    p4_ops: list[dict[str, Any]] = [
+        {"type": "replace_text", "locator_id": check_loc(p4_h["locator_id"]), "text": p4_h_txt},
+        {"type": "format_text", "locator_id": check_loc(p4_h["locator_id"]), "formatting": {"color": "#10143b", "font_size": p4_h_fs}},
+        {"type": "replace_text", "locator_id": check_loc(p4_b1["locator_id"]), "text": clean_val(c["P4_BULLET_1"])},
+        {"type": "resize_element", "locator_id": check_loc(p4_b1["locator_id"]), "width": 865},
+        {"type": "replace_text", "locator_id": check_loc(p4_b2["locator_id"]), "text": clean_val(c["P4_BULLET_2"])},
+        {"type": "resize_element", "locator_id": check_loc(p4_b2["locator_id"]), "width": 865},
+        {"type": "replace_text", "locator_id": check_loc(p4_b3["locator_id"]), "text": clean_val(c["P4_BULLET_3"])},
+        {"type": "resize_element", "locator_id": check_loc(p4_b3["locator_id"]), "width": 865},
+    ]
+
+    pct1 = c.get("P4_BARRA_1_PCT")
+    pct2 = c.get("P4_BARRA_2_PCT")
+    if pct1 is not None and pct2 is not None:
+        w1 = max(40, min(820, round(820 * float(pct1) / 100.0)))
+        w2 = max(40, min(820, round(820 * float(pct2) / 100.0)))
+        p4_ops.append({"type": "resize_element", "locator_id": check_loc(fill1["locator_id"]), "width": w1, "height": 20, "preserve_aspect_ratio": False})
+        p4_ops.append({"type": "resize_element", "locator_id": check_loc(fill2["locator_id"]), "width": w2, "height": 20, "preserve_aspect_ratio": False})
+    else:
+        for bar_el in (fill1, track1, fill2, track2):
+            p4_ops.append({"type": "delete_element", "locator_id": check_loc(bar_el["locator_id"])})
+
+    ops_pages.append({
+        "page_index": 4,
+        "page_id": pages[3].get("id") or pages[3].get("locator_id"),
+        "operations": p4_ops,
+    })
+
+    # --- PAGE 5 ---
+    p5_texts = content_texts(pages[4])
+    if len(p5_texts) != 4:
+        raise RuntimeError(f"Página 5 esperada con 4 cajas de contenido, halladas {len(p5_texts)}")
+    p5_h1, p5_h2, p5_b1, p5_b2 = p5_texts
+    ops_pages.append({
+        "page_index": 5,
+        "page_id": pages[4].get("id") or pages[4].get("locator_id"),
+        "operations": [
+            {"type": "replace_text", "locator_id": check_loc(p5_h1["locator_id"]), "text": clean_val(c["P5_TITULO_OSCURO"])},
+            {"type": "replace_text", "locator_id": check_loc(p5_h2["locator_id"]), "text": clean_val(c["P5_TITULO_AZUL"])},
+            {"type": "replace_text", "locator_id": check_loc(p5_b1["locator_id"]), "text": clean_val(c["P5_BULLET_1"])},
+            {"type": "resize_element", "locator_id": check_loc(p5_b1["locator_id"]), "width": 840},
+            {"type": "replace_text", "locator_id": check_loc(p5_b2["locator_id"]), "text": clean_val(c["P5_BULLET_2"])},
+            {"type": "resize_element", "locator_id": check_loc(p5_b2["locator_id"]), "width": 840},
+        ],
+    })
+
+    # --- PAGE 6 ---
+    p6_texts = content_texts(pages[5])
+    if len(p6_texts) != 5:
+        raise RuntimeError(f"Página 6 esperada con 5 cajas de contenido, halladas {len(p6_texts)}")
+    p6_h1, p6_h2, p6_b1, p6_b2, p6_cita = p6_texts
+    ops_pages.append({
+        "page_index": 6,
+        "page_id": pages[5].get("id") or pages[5].get("locator_id"),
+        "operations": [
+            {"type": "replace_text", "locator_id": check_loc(p6_h1["locator_id"]), "text": clean_val(c["P6_TITULO_OSCURO"])},
+            {"type": "replace_text", "locator_id": check_loc(p6_h2["locator_id"]), "text": clean_val(c["P6_TITULO_AZUL"])},
+            {"type": "replace_text", "locator_id": check_loc(p6_b1["locator_id"]), "text": clean_val(c["P6_BULLET_1"])},
+            {"type": "resize_element", "locator_id": check_loc(p6_b1["locator_id"]), "width": 840},
+            {"type": "replace_text", "locator_id": check_loc(p6_b2["locator_id"]), "text": clean_val(c["P6_BULLET_2"])},
+            {"type": "resize_element", "locator_id": check_loc(p6_b2["locator_id"]), "width": 840},
+            {"type": "resize_element", "locator_id": check_loc(p6_cita["locator_id"]), "width": 720},
+            {"type": "replace_text", "locator_id": check_loc(p6_cita["locator_id"]), "text": clean_val(c["P6_CITA"])},
+        ],
+    })
+
+    out_obj = {
+        "id_lote": batch["id_lote"],
+        "design_id": read_data.get("design_metadata", {}).get("id"),
+        "transaction_id": tx_id,
+        "pages": ops_pages,
+    }
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    with open(args.output, "w", encoding="utf-8") as fh:
+        json.dump(out_obj, fh, indent=2, ensure_ascii=False)
+    print(f"OK build-canva-ops -> {args.output} (6 páginas, barras={'ON' if pct1 is not None and pct2 is not None else 'DELETED'})")
+
+
+def cmd_upload_canva_pdf(args: argparse.Namespace) -> None:
+    manifest = json.load(open(args.manifest, "r", encoding="utf-8"))
+    idx, batch = select_batch(manifest, args.lote_id)
+    pdf_path = args.pdf_path
+    if not os.path.exists(pdf_path) or os.path.getsize(pdf_path) < 10000:
+        raise RuntimeError(f"Archivo PDF inválido: {pdf_path}")
+    with open(pdf_path, "rb") as fh:
+        if not fh.read(5).startswith(b"%PDF-"):
+            raise RuntimeError(f"El archivo no tiene cabecera PDF válida: {pdf_path}")
+
+    up_raw = run_cli(
+        ["gdrive", "mutate", "upload", pdf_path, "--parent", args.deliverables_folder, "--json"]
+    )
+    up_data = json.loads(up_raw)
+    pdf_id = up_data["id"]
+    pdf_url = f"https://drive.google.com/file/d/{pdf_id}/view"
+
+    batch["ig_pdf_id"] = pdf_id
+    batch["ig_pdf_url"] = pdf_url
+    if args.canva_edit_url:
+        batch["ig_canva_url"] = args.canva_edit_url
+    if args.canva_design_id:
+        batch["ig_canva_design_id"] = args.canva_design_id
+    manifest["batches"][idx] = batch
+
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    with open(args.output, "w", encoding="utf-8") as fh:
+        json.dump(manifest, fh, indent=2, ensure_ascii=False)
+    print(f"OK upload-canva-pdf -> ig_pdf_id={pdf_id}, manifest={args.output}")
+
+
+
+def cmd_sync_notion(args: argparse.Namespace) -> None:
+    manifest = json.load(open(args.manifest, "r", encoding="utf-8"))
+    _, batch = select_batch(manifest, args.lote_id)
+    page_id = batch["page_id"]
+
+    props: dict[str, Any] = {
+        "Estado_Aprobacion": {"select": {"name": args.estado}},
+    }
+    li_url = args.linkedin_pdf_url or batch.get("linkedin_pdf_url")
+    ig_canva = args.canva_edit_url or batch.get("ig_canva_url")
+    ig_pdf = args.ig_pdf_url or batch.get("ig_pdf_url")
+
+    if li_url:
+        props["URL_PDF_Carrusel"] = {"url": li_url}
+    if ig_canva:
+        props["URL_Canva_IG"] = {"url": ig_canva}
+    if ig_pdf:
+        props["URL_PDF_IG"] = {"url": ig_pdf}
+
+    qa_res = batch.get("qa") or run_scientific_qa(batch)
+    props["QA_Cientifico"] = {"select": {"name": qa_res["status"]}}
+    props["QA_Detalle"] = {"rich_text": [{"type": "text", "text": {"content": qa_res["summary"][:1900]}}]}
+
+    nota = args.nota or f"Dual OK — LinkedIn Slides (EN) + Instagram Canva (ES) generados para {batch['id_lote']}."
+    props["Notas_Revision"] = {"rich_text": [{"type": "text", "text": {"content": nota[:1900]}}]}
+
+    notion_request("PATCH", f"/pages/{page_id}", {"properties": props})
+    print(f"OK sync-notion -> page_id={page_id}, estado={args.estado}, qa={qa_res['status']}")
+
+    if not args.skip_portfolio:
+        cmd_sync_portfolio(Path(__file__).resolve().parents[2])
+
+
+def cmd_qa_check(args: argparse.Namespace) -> None:
+    batches: list[dict[str, Any]] = []
+    if args.manifest:
+        manifest = json.load(open(args.manifest, "r", encoding="utf-8"))
+        batches = manifest.get("batches", [])
+        if args.lote_id:
+            _, b = select_batch(manifest, args.lote_id)
+            batches = [b]
+    else:
+        if args.lote_id:
+            q = notion_request(
+                "POST",
+                f"/databases/{EDITORIAL_DB_ID}/query",
+                {"filter": {"property": "ID_Lote", "title": {"equals": args.lote_id}}},
+            )
+            pages = q.get("results", [])
+        else:
+            q = notion_request("POST", f"/databases/{EDITORIAL_DB_ID}/query", {"page_size": 50})
+            pages = q.get("results", [])
+        for pg in pages:
+            try:
+                batches.append(parse_batch_page(pg))
+            except Exception as exc:
+                id_lote = get_page_prop_text(pg.get("properties", {}).get("ID_Lote", {})) or pg["id"]
+                batches.append({"page_id": pg["id"], "id_lote": id_lote, "parse_error": str(exc)})
+
+    report: list[dict[str, Any]] = []
+    blocked = 0
+    for b in batches:
+        if "parse_error" in b:
+            qa = {"status": "Bloqueado", "errors": [b["parse_error"]], "warnings": [], "summary": f"ERR: {b['parse_error']}"}
+        else:
+            qa = run_scientific_qa(b)
+        if qa["status"] == "Bloqueado":
+            blocked += 1
+        if args.update_notion and b.get("page_id"):
+            notion_request(
+                "PATCH",
+                f"/pages/{b['page_id']}",
+                {
+                    "properties": {
+                        "QA_Cientifico": {"select": {"name": qa["status"]}},
+                        "QA_Detalle": {"rich_text": [{"type": "text", "text": {"content": qa["summary"][:1900]}}]},
+                    }
+                },
+            )
+        entry = {"id_lote": b.get("id_lote"), "page_id": b.get("page_id"), **qa}
+        report.append(entry)
+        print(f"[{qa['status']}] {entry['id_lote']}: {qa['summary']}")
+
+    if args.output:
+        Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+        with open(args.output, "w", encoding="utf-8") as fh:
+            json.dump(report, fh, indent=2, ensure_ascii=False)
+    if args.strict and blocked > 0:
+        raise RuntimeError(f"qa-check en modo estricto: {blocked} lote(s) bloqueado(s).")
+
+
+
+OUTBOUND_FORBIDDEN_PATTERNS = [
+    (r"\b(cero|zero|anti)[\s-]*phi\b", "Uso prohibido de 'Cero/Zero/Anti-PHI' en copy externo."),
+    (r"\btarifas?\s+exactas?\b", "Usar 'Tarifas de referencia en USD', nunca 'Tarifas exactas'."),
+    (r"\b600\+", "Prohibido sumar 400+ y 200+ en '600+'."),
+    (r"\bhilo\s+salud\b", "Prohibido mencionar 'Hilo Salud'."),
+    (r"pendiente:\s*revisi[oó]n\s+jur[ií]dica", "Etiqueta obsoleta de revisión jurídica pendiente."),
+    (r"00_ground_truth_cv\.md|notion\s*db\s*\d|03_playbook_outbound", "Exposición de archivo/base interna."),
+    (r"canva\.com|drive\.google\.com/drive/folders", "Exposición de enlace Canva o carpeta privada de Drive."),
+    (r"\b(1[.,]200|1[.,]400|3[.,]960|5[.,]280|105\s*[-–]\s*110|75%\s*enrollment)\b", "Posible cifra SSO estimada no verificada."),
+    (r"\btiktok\b", "TikTok está excluido de la estrategia."),
+    (r"\bblindada\b", "Historia Clínica Blindada fue retirada del frente comercial."),
+    (r"\bdemo-sint\b", "DEMO-SINT retirado del frente comercial."),
+]
+
+
+def cmd_outbound_qa(args: argparse.Namespace) -> None:
+    body = ""
+    if args.body_file:
+        body = Path(args.body_file).read_text(encoding="utf-8")
+    elif args.body:
+        body = args.body
+    else:
+        raise SystemExit("ERROR: proporcionar --body-file o --body.")
+
+    subject = args.subject or ""
+    combined = f"{subject}\n{body}"
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    for pat, msg in OUTBOUND_FORBIDDEN_PATTERNS:
+        if re.search(pat, combined, flags=re.IGNORECASE):
+            errors.append(f"[BLOCK] {msg}")
+
+    if not re.search(r'\b(responde\s+"?no"?|reply\s+"?no"?)\b', body, flags=re.IGNORECASE):
+        warnings.append("[WARN] No se detectó línea explícita de opt-out ('responde \"no\"' / 'reply \"no\"').")
+
+    if re.search(r"\bich[\s-]?gcp\b", combined, flags=re.IGNORECASE) and re.search(
+        r"(certificado|certified|aprobado|completado|completed)", combined, flags=re.IGNORECASE
+    ):
+        errors.append("[BLOCK] No dar ICH-GCP por aprobado/completado (sigue en curso).")
+
+    if args.email and args.check_db3:
+        target = args.email.strip().lower()
+        res = notion_request("POST", f"/databases/{CRM_DB_ID}/query", {"page_size": 100})
+        for row in res.get("results", []):
+            em = get_page_prop_text(row.get("properties", {}).get("Correo", {})).strip().lower()
+            if em and em == target:
+                emp = get_page_prop_text(row.get("properties", {}).get("Empresa", {}))
+                est = get_page_prop_text(row.get("properties", {}).get("Estado", {}))
+                errors.append(f"[BLOCK] Correo duplicado en Notion DB3: {emp} (Estado={est}).")
+                break
+
+    if args.source_url and args.email:
+        if "pubmed.ncbi.nlm.nih.gov" in args.source_url.lower():
+            warnings.append("[WARN] Evitar pubmed.ncbi.nlm.nih.gov como URL_Fuente_Correo (oculta emails en HTML).")
+        try:
+            req = urllib.request.Request(args.source_url, headers={"User-Agent": "Mozilla/5.0 PulsoRWE-QA/1.0"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                status = getattr(resp, "status", 200)
+                html_txt = resp.read().decode("utf-8", errors="ignore")
+                if status != 200:
+                    errors.append(f"[BLOCK] URL_Fuente_Correo devolvió HTTP {status}.")
+                elif args.email.strip().lower() not in html_txt.lower():
+                    errors.append("[BLOCK] El correo literal no aparece en el HTML de URL_Fuente_Correo.")
+        except Exception as exc:
+            errors.append(f"[BLOCK] No se pudo verificar URL_Fuente_Correo: {exc}")
+
+    for e in errors:
+        print(e)
+    for w in warnings:
+        print(w)
+
+    if errors:
+        print(f"FAIL outbound-qa ({len(errors)} bloqueos, {len(warnings)} advertencias)")
+        raise SystemExit(2)
+    print(f"OK outbound-qa (0 bloqueos, {len(warnings)} advertencias)")
+
+
+def cmd_draft_from_validated(args: argparse.Namespace) -> None:
+    ed_res = notion_request("POST", f"/databases/{EDITORIAL_DB_ID}/query", {"page_size": 100})
+    existing_ids: set[str] = set()
+    for row in ed_res.get("results", []):
+        fid = get_page_prop_text(row.get("properties", {}).get("Fuente_ID", {})).strip().upper()
+        if fid:
+            existing_ids.add(fid)
+
+    tm_res = notion_request(
+        "POST",
+        f"/databases/{BANCO_TEMAS_DB_ID}/query",
+        {"page_size": 100, "filter": {"property": "Estado", "select": {"equals": "Validado"}}},
+    )
+    rows = tm_res.get("results", [])
+    candidates: list[dict[str, str]] = []
+    for row in rows:
+        p = row.get("properties", {})
+        fid = get_page_prop_text(p.get("Fuente_ID", {})).strip()
+        if not fid or fid.upper() in existing_ids:
+            continue
+        title = ""
+        for k, v in p.items():
+            if v.get("type") == "title":
+                title = get_page_prop_text(v)
+                break
+        furl = get_page_prop_text(p.get("Fuente_URL", {}))
+        area = get_page_prop_text(p.get("Area_Terapeutica", {})) or "Pharma RWE / Medical Affairs"
+        candidates.append({"page_id": row["id"], "fuente_id": fid, "title": title, "fuente_url": furl, "area": area})
+
+    selected = candidates[: max(0, args.limit)]
+    today_s = date.today().isoformat()
+    created = 0
+    for c in selected:
+        safe_fid = re.sub(r"[^A-Za-z0-9]", "", c["fuente_id"])[:24]
+        lote_id = f"{today_s}_lote_{safe_fid}"
+        src_skill = "clinical-trials-database" if c["fuente_id"].upper().startswith("NCT") else "pubmed-database + literature-search-europepmc"
+        if not args.allow_skeleton or args.dry_run:
+            print(f"[READY_FOR_DRAFT] {lote_id} | {c['fuente_id']} | skill={src_skill} | {c['title'][:75]}")
+            continue
+        payload = {
+            "parent": {"database_id": EDITORIAL_DB_ID},
+            "properties": {
+                "ID_Lote": {"title": [{"text": {"content": lote_id}}]},
+                "Fuente_ID": {"rich_text": [{"text": {"content": c["fuente_id"]}}]},
+                "Fuente_URL": {"url": c["fuente_url"] or None},
+                "Estado_Aprobacion": {"select": {"name": "Por Aprobar"}},
+                "Linea_Contenido": {"select": {"name": "Pharma RWE / Medical Affairs"}},
+                "Canal": {"multi_select": [{"name": "LinkedIn"}, {"name": "X"}, {"name": "Instagram"}]},
+                "Notas_Revision": {
+                    "rich_text": [{"text": {"content": f"Esqueleto manual desde Banco de Temas ({c['title'][:120]})."}}]
+                },
+            },
+        }
+        notion_request("POST", "/pages", payload)
+        created += 1
+        print(f"CREATED {lote_id} ({c['fuente_id']}) -> DB2 Por Aprobar")
+
+    print(
+        f"OK draft-from-validated -> {len(candidates)} elegibles, {len(selected)} seleccionados, "
+        f"{created} creados (allow_skeleton={args.allow_skeleton}, dry_run={args.dry_run})."
+    )
+
+
+
+
+
+# =====================================================================
+# REVENUE AUTOMATION, EDITORIAL PRUNING & JOB RADAR (2026-12-26 UPGRADE)
+# =====================================================================
+
+def _business_days_between(d0: date, d1: date) -> int:
+    if d1 <= d0:
+        return 0
+    days = 0
+    cur = d0
+    while cur < d1:
+        cur = date.fromordinal(cur.toordinal() + 1)
+        if cur.weekday() < 5:
+            days += 1
+    return days
+
+
+def _run_gmail_cli(args_list: list[str]) -> str:
+    proc = subprocess.run(["gmail"] + args_list, capture_output=True, text=True, check=False)
+    if proc.returncode != 0:
+        raise RuntimeError(f"gmail CLI failed ({' '.join(args_list)}): {proc.stderr.strip() or proc.stdout.strip()}")
+    return proc.stdout
+
+
+def _check_outbound_text(subject: str, body: str) -> list[str]:
+    combined = f"{subject}\n{body}"
+    errs: list[str] = []
+    for pat, msg in OUTBOUND_FORBIDDEN_PATTERNS:
+        if re.search(pat, combined, flags=re.IGNORECASE):
+            errs.append(msg)
+    if re.search(r"\bich[\s-]?gcp\b", combined, flags=re.IGNORECASE) and re.search(
+        r"(certificado|certified|aprobado|completado|completed)", combined, flags=re.IGNORECASE
+    ):
+        errs.append("ICH-GCP no debe darse por certificado (sigue en curso).")
+    return errs
+
+
+def cmd_auto_promote_qa(dry_run: bool = False) -> None:
+    """Elimina el cuello de botella manual: todo lote 'Por Aprobar' con QA OK + Ground Truth pasa a 'Copy Aprobado'."""
+    rows = query_all_db(
+        EDITORIAL_DB_ID,
+        {"property": "Estado_Aprobacion", "select": {"equals": "Por Aprobar"}},
+    )
+    promoted = 0
+    skipped = 0
+    for page in rows:
+        pid = page["id"]
+        props = page.get("properties", {})
+        lote = get_page_prop_text(props.get("ID_Lote", {})) or pid[:8]
+        gt_ok = bool(props.get("Verificado_Ground_Truth", {}).get("checkbox"))
+        batch = parse_batch_page(page)
+        qa = run_scientific_qa(batch)
+        if gt_ok and qa["status"] == "Aprobado QA":
+            if not dry_run:
+                notion_request(
+                    "PATCH",
+                    f"/pages/{pid}",
+                    {
+                        "properties": {
+                            "Estado_Aprobacion": {"select": {"name": "Copy Aprobado"}},
+                            "QA_Cientifico": {"select": {"name": qa["status"]}},
+                            "QA_Detalle": {"rich_text": [{"type": "text", "text": {"content": qa["summary"][:1900]}}]},
+                            "Notas_Revision": {
+                                "rich_text": [
+                                    {
+                                        "type": "text",
+                                        "text": {
+                                            "content": f"Auto-promovido a Copy Aprobado ({date.today().isoformat()}): QA OK + Verificado Ground Truth. Prioridad LinkedIn EN."
+                                        },
+                                    }
+                                ]
+                            },
+                        }
+                    },
+                )
+            print(f"  PROMOTED -> {lote} ({batch.get('fuente_id')})")
+            promoted += 1
+        else:
+            print(f"  SKIP -> {lote} | gt_ok={gt_ok} | qa={qa['status']} | {qa['summary'][:120]}")
+            skipped += 1
+    print(f"OK auto-promote-qa: {promoted} promovidos, {skipped} retenidos (dry_run={dry_run}).")
+
+
+def _extract_commercial_emails_from_xml(xml_text: str) -> list[tuple[str, str]]:
+    """Extrae pares (email, afiliación) desde XML full-text Europe PMC o HTML."""
+    results: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    # Primero intentar pares <aff> / <corresp>
+    for m in re.finditer(r"<(?:corresp|aff|contrib)[^>]*>([\s\S]{0,600}?)</(?:corresp|aff|contrib)>", xml_text, re.IGNORECASE):
+        chunk = re.sub(r"<[^>]+>", " ", m.group(1))
+        chunk = re.sub(r"\s+", " ", chunk).strip()
+        for em in re.findall(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,12}", chunk):
+            eml = em.lower().strip(".,;)")
+            if eml not in seen:
+                seen.add(eml)
+                results.append((eml, chunk[:300]))
+    if not results:
+        for em in re.findall(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,12}", xml_text):
+            eml = em.lower().strip(".,;)")
+            if eml not in seen:
+                seen.add(eml)
+                results.append((eml, ""))
+    return results
+
+
+ACADEMIC_DOMAIN_RE = re.compile(
+    r"(?:\.edu$|\.edu\.|\.ac\.[a-z]{2}$|\.gov$|\.gov\.|\.org$|\.nhs\.uk$|\.nih\.gov$|\.who\.int$|"
+    r"gmail\.com$|yahoo\.com$|hotmail\.com$|outlook\.com$|icloud\.com$|live\.com$|proton\.me$|"
+    r"university|univ\.|hospital|clinic|med\.|healthsystem|kaiser|mayo\.edu|stanford|harvard|"
+    r"ucsf|jhmi|mgh|bwh|clevelandclinic|inserm|cnrs|mpg\.de|eth\.ch|karolinska|ki\.se|"
+    r"unimelb|utoronto|ubc\.ca|mcgill|ox\.ac|cam\.ac|imperial\.ac|ucl\.ac|kcl\.ac|"
+    r"springer|elsevier|wiley|nature\.com|bmj\.com|thelancet|mdpi\.com|frontiersin|plos\.org|"
+    r"jmir\.org|sagepub|tandfonline|oup\.com|nih\.gov|cdc\.gov|fda\.gov|ema\.europa|chmp)",
+    re.IGNORECASE,
+)
+
+# Dominios conocidos de agencias MedComms, RWE consultancies y HealthTech globales (USD/EUR/GBP)
+COMMERCIAL_VERTICAL_KEYWORDS = {
+    "MEDCOMMS": [
+        "medical communications", "medcomms", "scientific communications", "real world evidence",
+        "real-world evidence", "adelphi", "costello", "open health", "envision pharma", "evidera",
+        "iqvia", "cytel", "avalere", "trinity life", "clarivate", "fishawack", "avalere health",
+        "prime global", "oxford pharma", "pharma genesis", "precision value", "precision aq",
+        "health economics", "heor", "evidence synthesis", "medical writing", "ashfield", "syneos",
+        "parexel", "iconplc", "kantar", "lumanity", "putnam", "analysisgroup", "kpmg", "mckinsey",
+        "mtech access", "lcb", "rtihs", "rti health", "excerpta", "enlight", "medthink", "cactused",
+        "cactuslife", "scientific consultancy", "value & access", "market access", "pharmacovigilance",
+        "med affairs", "bionical", "insignia", "medcom", "healthware", "havas", "publicis", "omnicom",
+        "ipg health", "mccann", "klick", "real chemistry", "w2o", "scicom", "medistrava", "scipromed",
+        "nucleus global", "medical strategy", "global evidence", "karger", "medscape", "webmd",
+    ],
+    "HEALTHTECH": [
+        "health", "therapeutics", "digital", "telehealth", "telemedicine", "biosciences", "biotech",
+        "pharma", "analytics", "informatics", "genomics", "diagnostics", "ai ", "labs", "bio",
+        "medical", "care", "wellness", "metabolic", "diabetes", "obesity", "weight", "cardio",
+        "flatiron", "tempus", "komodo", "trinetx", "veradigm", "omada", "livongo", "teladoc",
+        "calibrate", "noom", "ro.co", "found", "ww.com", "weightwatchers", "lillydirect", "dexcom",
+        "abbott", "twin health", "virta", "lark", "helloheart", "dario", "vida.com", "goodrx",
+        "optum", "cerner", "athena", "epic", "medidata", "veeva", "triomics", "athelas", "aetion",
+        "nference", "concertai", "syapse", "picnic", "evidation", "acuity", "verily", "helix",
+        "guardant", "color.com", "parsley", "maven", "springhealth", "lyra", "headway", "alma",
+        "sesame", "amazon one", "onemedical", "carbon health", "plushcare", "khealth", "ada.com",
+        "babylon", "kry.se", "livi", "oviva", "yazio", "lifesum", "secondnature", "numan",
+        "manual.co", "medexpress", "simpleonline", "juniper", "eucalyptus", "hims", "forhers",
+    ],
+}
+
+NEGATIVE_AFF_RE = re.compile(
+    r"\b(?:university|college|school of medicine|department of|hospital|medical center|infirmary|"
+    r"institute of|ministry of|national institutes|public health agency|va medical|veterans affairs|"
+    r"clinic foundation|polyclinic|centro de investigaci|hospital universitario|universidad|"
+    r"trust nhs|nhs foundation|faculty of|academic|research centre for|children's hospital)\b",
+    re.IGNORECASE,
+)
+
+
+def _existing_crm_keys() -> tuple[set[str], set[str], set[str]]:
+    emails: set[str] = set()
+    domains: set[str] = set()
+    names: set[str] = set()
+    for row in query_all_db(CRM_DB_ID):
+        p = row.get("properties", {})
+        em = get_page_prop_text(p.get("Correo", {})).strip().lower()
+        dom = get_page_prop_text(p.get("Dominio", {})).strip().lower()
+        emp = get_page_prop_text(p.get("Empresa", {})).strip().lower()
+        if em:
+            emails.add(em)
+            if "@" in em:
+                domains.add(em.split("@", 1)[1])
+        if dom:
+            domains.add(dom)
+        if emp:
+            names.add(re.sub(r"[^a-z0-9]", "", emp))
+    return emails, domains, names
+
+
+def _classify_commercial_lead(email: str, aff: str) -> tuple[str | None, str]:
+    dom = email.split("@", 1)[1].lower()
+    if ACADEMIC_DOMAIN_RE.search(dom):
+        return None, ""
+    if any(dom.endswith(sfx) for sfx in (".edu", ".gov", ".org", ".mil", ".int", ".ac.uk", ".ac.jp", ".edu.co", ".edu.mx", ".edu.ar", ".edu.br", ".edu.es")):
+        return None, ""
+    # Si es un dominio corporativo .com/.co.uk/.io/.ai/.health/.de/.fr/.nl/.ch/.se/.dk/.eu/.us
+    blob = f"{dom} {aff}".lower()
+    # Excluir si la afiliación es puramente hospital/universidad salvo que el dominio sea claramente una agencia/empresa comercial
+    is_medcomms = any(k in blob for k in COMMERCIAL_VERTICAL_KEYWORDS["MEDCOMMS"])
+    if is_medcomms:
+        # Extraer nombre limpio de la empresa
+        comp = dom.split(".")[0].replace("-", " ").title()
+        return "MEDCOMMS", comp
+    is_ht = any(k in blob for k in COMMERCIAL_VERTICAL_KEYWORDS["HEALTHTECH"])
+    if is_ht and not NEGATIVE_AFF_RE.search(aff.split(",")[0] if aff else ""):
+        comp = dom.split(".")[0].replace("-", " ").title()
+        return "HEALTHTECH", comp
+    # Si el email está en dominio corporativo limpio (Inc/Ltd/LLC/GmbH/AG/Health/Bio/Med) y no parece académico
+    if re.search(r"\b(?:inc\.?|ltd\.?|llc|gmbh|ag|corp\.?|limited|plc|therapeutics|analytics|consulting|consultancy|communications|solutions|technologies|digital)\b", aff, re.IGNORECASE):
+        if not NEGATIVE_AFF_RE.search(aff[:80]):
+            comp = dom.split(".")[0].replace("-", " ").title()
+            vert = "MEDCOMMS" if re.search(r"comm|writing|evidence|heor|consult|access|editorial", aff, re.IGNORECASE) else "HEALTHTECH"
+            return vert, comp
+    return None, ""
+
+
+def _guess_company_name(aff: str, email: str) -> str:
+    dom_part = email.split("@", 1)[1].split(".")[0].replace("-", " ").title()
+    if aff:
+        first_part = re.split(r"[,;]", aff)[0].strip()
+        first_part = re.sub(r"^(?:corresponding author|correspondence:?|electronic address:?|\d+)\s*", "", first_part, flags=re.IGNORECASE).strip()
+        if 3 <= len(first_part) <= 65 and not re.search(r"\b(?:dept|department|division|section|email|address|box)\b", first_part, re.IGNORECASE):
+            if not re.search(r"^[a-z0-9._-]+@", first_part, re.IGNORECASE):
+                return first_part
+    return dom_part
+
+
+def _guess_first_name(author_str: str, email: str) -> str:
+    if author_str:
+        parts = author_str.strip().split()
+        if parts and len(parts[-1]) <= 2 and len(parts) >= 2:
+            return parts[0].strip(",.")
+        if parts:
+            # Europe PMC fullName suele ser "John Smith"
+            cand = parts[0].strip(",.")
+            if len(cand) >= 3 and cand.isalpha():
+                return cand.title()
+    local = email.split("@", 1)[0]
+    if "." in local:
+        fn = local.split(".")[0]
+        if len(fn) >= 3 and fn.isalpha():
+            return fn.title()
+    return "Team"
+
+
+def _build_usd_outreach_email(lead: dict[str, Any]) -> tuple[str, str]:
+    vert = lead["vertical"]
+    comp = lead["company"]
+    name = lead["first_name"]
+    title_short = sanitize_single_line(lead["paper_title"])[:95].rstrip(".")
+    year = lead["year"] or "2026"
+    if vert == "MEDCOMMS":
+        subject = f"physician-led evidence synthesis for {comp}"
+        offer_line = "modular scientific synthesis and B2B evidence assets (reference: $185 USD per piece or $300 USD bounded P0 pilot, public sources only, no patient data)"
+        cta = "Would a brief 2-page public-source cardiometabolic sample or our scope calculator be useful before your next peak delivery window?"
+    else:
+        subject = f"clinical criteria & variable dictionaries for {comp}"
+        offer_line = "standardized inclusion/exclusion matrices, variable dictionaries, and critical evidence appraisals (reference: $625 USD S2a or $300 USD bounded P0 pilot, public sources or patient-free drafts only)"
+        cta = "Would it make sense to share the link to our public work samples and interactive scope calculator so your clinical team can evaluate the output format?"
+
+    salutation = f"{name}," if name and name != "Team" else f"{comp} team,"
+    body = (
+        f"{salutation}\n\n"
+        f"I read {comp}'s recent {year} publication on \"{title_short}\" ({lead['journal']}).\n\n"
+        f"Translating cardiometabolic and real-world evidence into reproducible study definitions or traceable executive deliverables often creates physician-review bottlenecks. "
+        f"Through Pulso RWE, I provide independent MD-level support for US and European teams via {offer_line}. "
+        f"You can review two verified public samples and estimate scope directly at {PORTFOLIO_URL}#calculadora\n\n"
+        f"{cta}\n\n"
+        f"Lucas Felipe González García, MD\n"
+        f"Pulso RWE | {OUTBOUND_FROM_EMAIL}\n\n"
+        f'If you prefer not to receive further messages, simply reply "no".\n'
+    )
+    return subject, body
+
+
+def cmd_radar_usd_leads(limit: int = 15, create_drafts: bool = False, dry_run: bool = False) -> None:
+    """Descubre hasta `limit` agencias MedComms y startups HealthTech globales (USD/EUR/GBP) con correo HTTP 200 verificado en PMC/Europe PMC OA."""
+    seen_emails, seen_domains, seen_names = _existing_crm_keys()
+    # Excluir dominios de autores ya vistos para maximizar diversidad de cuentas
+    queries = [
+        'OPEN_ACCESS:y AND ("real-world evidence" OR "real world evidence") AND (cardiometabolic OR diabetes OR obesity OR "GLP-1" OR "heart failure" OR "chronic kidney") AND (AFF:"MedComms" OR AFF:"Medical Communications" OR AFF:"Health Economics" OR AFF:"Consulting" OR AFF:"HEOR" OR AFF:"Evidence") AND PUB_YEAR:[2025 TO 2026]',
+        'OPEN_ACCESS:y AND ("target trial" OR "systematic literature review" OR "propensity score") AND (semaglutide OR tirzepatide OR SGLT2 OR cardiometabolic OR obesity OR diabetes) AND (AFF:"LLC" OR AFF:"Inc" OR AFF:"Ltd" OR AFF:"GmbH" OR AFF:"Limited") AND PUB_YEAR:[2025 TO 2026]',
+        'OPEN_ACCESS:y AND ("digital health" OR "telehealth" OR "remote patient" OR "JMIR") AND (diabetes OR obesity OR cardiometabolic OR hypertension OR "heart failure" OR GLP-1) AND (AFF:"Inc" OR AFF:"Health" OR AFF:"Therapeutics" OR AFF:"Care" OR AFF:"Labs") AND PUB_YEAR:[2025 TO 2026]',
+    ]
+    found_leads: list[dict[str, Any]] = []
+    tried_pmcids: set[str] = set()
+
+    for q in queries:
+        if len(found_leads) >= limit:
+            break
+        url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?" + urllib.parse.urlencode({
+            "query": q,
+            "format": "json",
+            "resultType": "core",
+            "pageSize": 45,
+            "sort": "P_PDATE_D desc",
+        })
+        try:
+            data = _fetch_json(url)
+        except Exception as exc:
+            print(f"WARN Europe PMC search failed: {exc}", file=sys.stderr)
+            continue
+        items = data.get("resultList", {}).get("result", [])
+        for it in items:
+            if len(found_leads) >= limit:
+                break
+            pmcid = str(it.get("pmcid") or "").strip()
+            pmid = str(it.get("pmid") or "").strip()
+            if not pmcid or pmcid in tried_pmcids:
+                continue
+            tried_pmcids.add(pmcid)
+            aff_global = str(it.get("affiliation") or "")
+            if not aff_global:
+                continue
+            # Filtro rápido antes de descargar XML full-text
+            if not re.search(r"\b(?:inc\.?|ltd\.?|llc|gmbh|ag|limited|consulting|communications|heor|analytics|health|therapeutics|care|digital|biotech|pharma|evidera|iqvia|open health|envision|trinity|precision|lumanity|fishawack|putnam|syneos|parexel|cytel|prime|klick|havas|real chemistry|avalere|omada|lark|twin|noom|calibrate|oviva|second nature|dario|vida|goodrx|tempus|flatiron|komodo|aetion|veradigm)\b", aff_global, re.IGNORECASE):
+                continue
+            # Descargar XML full-text de Europe PMC (API pública estable)
+            xml_url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
+            try:
+                raw_xml = _fetch_raw(xml_url, retries=2).decode("utf-8", errors="ignore")
+            except Exception:
+                continue
+            pairs = _extract_commercial_emails_from_xml(raw_xml)
+            if not pairs:
+                continue
+            # Buscar autor y mejor email comercial no académico
+            authors = it.get("authorList", {}).get("author", [])
+            chosen = None
+            for em, aff_ctx in pairs:
+                dom = em.split("@", 1)[1].lower()
+                if em in seen_emails or dom in seen_domains:
+                    continue
+                if any(bad in em for bad in ("editorial@", "office@", "permissions@", "support@", "info@jmir", "editor@", "noreply", "privacy@", "press@", "media@", "reprints@", "sales@", "careers@", "jobs@", "hr@", "admin@", "webmaster@")):
+                    continue
+                vert, comp_guess = _classify_commercial_lead(em, aff_ctx or aff_global)
+                if not vert:
+                    continue
+                comp_name = _guess_company_name(aff_ctx or aff_global, em)
+                # Evitar nombres obviamente académicos
+                if NEGATIVE_AFF_RE.search(comp_name) and vert != "MEDCOMMS":
+                    continue
+                norm_name = re.sub(r"[^a-z0-9]", "", comp_name.lower())
+                if norm_name in seen_names:
+                    continue
+                # Buscar nombre de autor que coincida con local part del email o afiliación
+                author_full = ""
+                local_toks = [t for t in re.split(r"[._\-]", em.split("@", 1)[0]) if len(t) >= 3]
+                for au in authors:
+                    ln = str(au.get("lastName") or "").lower()
+                    fn = str(au.get("firstName") or "").lower()
+                    if ln and any(t == ln or ln in t for t in local_toks):
+                        author_full = str(au.get("fullName") or f"{au.get('firstName','')} {au.get('lastName','')}").strip()
+                        break
+                if not author_full and authors:
+                    author_full = str(authors[-1].get("fullName") or "").strip()
+                first_name = _guess_first_name(author_full, em)
+                # Verificar literal HTTP 200 en Europe PMC fullTextXML (o PMC)
+                source_url = xml_url
+                if em not in raw_xml.lower():
+                    continue
+                chosen = {
+                    "company": comp_name[:80],
+                    "domain": dom,
+                    "email": em,
+                    "decision_maker": f"{author_full} ({comp_name})" if author_full else comp_name,
+                    "first_name": first_name,
+                    "vertical": vert,
+                    "offer": "S3_185" if vert == "MEDCOMMS" else "S2A_PILOTO",
+                    "source_url": source_url,
+                    "pmc_url": f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/",
+                    "pmcid": pmcid,
+                    "pmid": pmid,
+                    "paper_title": sanitize_single_line(str(it.get("title") or "")),
+                    "journal": sanitize_single_line(str(it.get("journalTitle") or "Europe PMC OA")),
+                    "year": str(it.get("pubYear") or "2026"),
+                    "aff_ctx": (aff_ctx or aff_global)[:260],
+                }
+                break
+            if chosen:
+                subj, body = _build_usd_outreach_email(chosen)
+                errs = _check_outbound_text(subj, body)
+                if errs:
+                    print(f"  SKIP QA FAIL {chosen['company']}: {errs}")
+                    continue
+                chosen["subject"] = subj
+                chosen["body"] = body
+                seen_emails.add(chosen["email"])
+                seen_domains.add(chosen["domain"])
+                seen_names.add(re.sub(r"[^a-z0-9]", "", chosen["company"].lower()))
+                found_leads.append(chosen)
+                print(f"  + [{len(found_leads):02d}/{limit}] {chosen['vertical']:10s} | {chosen['company']} | {chosen['email']} | {chosen['pmcid']}")
+            time.sleep(0.35)
+
+    # Persistir en Notion DB3 y opcionalmente crear Gmail Drafts
+    created_drafts = 0
+    for ld in found_leads:
+        draft_id = ""
+        if create_drafts and not dry_run:
+            with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as tf:
+                tf.write(ld["body"])
+                body_path = tf.name
+            try:
+                raw = _run_gmail_cli([
+                    "mutate", "create-draft",
+                    "--to", ld["email"],
+                    "--from", OUTBOUND_FROM_EMAIL,
+                    "--subject", ld["subject"],
+                    "--body-file", body_path,
+                    "--default-style", "",
+                    "--json",
+                ])
+                dobj = json.loads(raw)
+                draft_id = str(dobj.get("id") or dobj.get("draftId") or dobj.get("draft", {}).get("id") or "")
+                created_drafts += 1
+            except Exception as exc:
+                print(f"  WARN draft failed for {ld['email']}: {exc}", file=sys.stderr)
+            finally:
+                if os.path.exists(body_path):
+                    os.remove(body_path)
+            time.sleep(0.3)
+
+        if not dry_run:
+            notas = (
+                f"Radar USD OA ({date.today().isoformat()}) | Paper: {ld['pmc_url']} | "
+                f"Email verificado HTTP 200 en Europe PMC fullTextXML."
+            )
+            if draft_id:
+                notas += f" | Gmail Draft ID: {draft_id}"
+            props: dict[str, Any] = {
+                "Empresa": {"title": [{"type": "text", "text": {"content": ld["company"][:100]}}]},
+                "Tipo_Registro": {"select": {"name": "PROSPECTO"}},
+                "Pipeline": {"select": {"name": "Consultoría Pulso RWE"}},
+                "Vertical": {"select": {"name": ld["vertical"]}},
+                "Canal": {"select": {"name": "EMAIL"}},
+                "Idioma": {"select": {"name": "EN"}},
+                "Estado": {"select": {"name": "NUEVO"}},
+                "Oferta_Enviada": {"select": {"name": ld["offer"]}},
+                "Dominio": {"rich_text": [{"type": "text", "text": {"content": ld["domain"]}}]},
+                "Decisor": {"rich_text": [{"type": "text", "text": {"content": ld["decision_maker"][:180]}}]},
+                "Correo": {"email": ld["email"]},
+                "URL_Fuente_Correo": {"url": ld["source_url"]},
+                "Asunto": {"rich_text": [{"type": "text", "text": {"content": ld["subject"][:180]}}]},
+                "Senal_Compra": {"rich_text": [{"type": "text", "text": {"content": f"Publicación {ld['year']} ({ld['journal']}): {ld['paper_title'][:160]}"}}]},
+                "Notas_Agente": {"rich_text": [{"type": "text", "text": {"content": notas[:1900]}}]},
+                "Proxima_Accion": {"rich_text": [{"type": "text", "text": {"content": f"Borrador inicial listo en Gmail Drafts ({draft_id}) — confirmar envío" if draft_id else "Preparar borrador inicial y confirmar envío"}}]},
+            }
+            notion_request("POST", "/pages", {"parent": {"database_id": CRM_DB_ID}, "properties": props})
+
+    print(f"OK radar-usd-leads: {len(found_leads)} leads verificados, {created_drafts} Gmail Drafts creados (dry_run={dry_run}).")
+
+
+def cmd_prepare_fu_drafts(dry_run: bool = False) -> None:
+    """Crea borradores Gmail en hilo (FU1 / FU2) para leads vencidos en DB3 sin enviar correos externos."""
+    today = date.today()
+    rows = query_all_db(CRM_DB_ID, {"property": "Tipo_Registro", "select": {"equals": "PROSPECTO"}})
+    created = 0
+    for row in rows:
+        p = row.get("properties", {})
+        estado = get_page_prop_text(p.get("Estado", {}))
+        canal = get_page_prop_text(p.get("Canal", {}))
+        if canal != "EMAIL" or estado not in {"CONTACTADO_1", "FOLLOWUP_1"}:
+            continue
+        dt_field = "Fecha_Envio_1" if estado == "CONTACTADO_1" else "Fecha_FollowUp_1"
+        min_days = 4 if estado == "CONTACTADO_1" else 6
+        dt_raw = (p.get(dt_field, {}).get("date") or {}).get("start") or ""
+        if not dt_raw:
+            continue
+        try:
+            d0 = datetime.strptime(dt_raw[:10], "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        bd = _business_days_between(d0, today)
+        if bd < min_days:
+            continue
+
+        emp = get_page_prop_text(p.get("Empresa", {}))
+        em = get_page_prop_text(p.get("Correo", {})).strip()
+        dec = get_page_prop_text(p.get("Decisor", {}))
+        idioma = get_page_prop_text(p.get("Idioma", {})) or "EN"
+        vert = get_page_prop_text(p.get("Vertical", {})) or "MEDCOMMS"
+        thread_id = get_page_prop_text(p.get("Thread_ID", {})).strip()
+        asunto = get_page_prop_text(p.get("Asunto", {})).strip()
+        notas_prev = get_page_prop_text(p.get("Notas_Agente", {})).strip()
+        fu_tag = "FU1" if estado == "CONTACTADO_1" else "FU2"
+
+        if not em or f"{fu_tag} Draft ID:" in notas_prev:
+            print(f"  SKIP {emp} (sin correo o ya tiene borrador {fu_tag})")
+            continue
+
+        # Verificar en Gmail si ya hay más de 1 mensaje en el hilo (respuesta recibida)
+        if thread_id:
+            try:
+                th_out = _run_gmail_cli(["readonly", "get-thread", thread_id])
+                if "--- Message 2 ---" in th_out:
+                    print(f"  ALERTA RESPUESTA DETECTADA en hilo {thread_id} ({emp}) — omitir FU.")
+                    continue
+            except Exception as exc:
+                print(f"  WARN no se pudo leer hilo {thread_id} ({emp}): {exc}", file=sys.stderr)
+
+        # Nombre corto para saludo
+        first = dec.split("—")[0].strip().split()[0] if dec else ""
+        if first in {"Dr.", "Dr", "Dra.", "Dra"} and len(dec.split("—")[0].strip().split()) > 1:
+            parts = dec.split("—")[0].strip().split()
+            first = f"Dr. {parts[1]}" if len(parts) == 2 else f"Dr. {parts[-1]}"
+        elif "," in first:
+            first = first.rstrip(",")
+
+        subj_re = asunto if asunto.lower().startswith("re:") else f"Re: {asunto}"
+        if idioma == "ES":
+            extra = (
+                "matriz de elegibilidad I/E y diccionario de variables (referencia P0 USD 300 o S2a USD 625)"
+                if vert in {"SMO", "HEALTHTECH"}
+                else "síntesis técnica verificable con trazabilidad PMID/NCT (referencia P0 USD 300 o pieza S3 USD 185)"
+            )
+            body = (
+                f"{first or 'Hola'},\n\n"
+                f"Retomo brevemente mi nota anterior por si no llegó en el momento oportuno. "
+                f"Si en {emp} se acerca una ventana de protocolo, publicación o revisión bibliográfica, puedo apoyarlos con un alcance acotado de {extra}, usando únicamente fuentes públicas o borradores sin datos identificables.\n\n"
+                f"Actualicé el portafolio con una calculadora rápida de alcance y referencias (en USD/COP) en: {PORTFOLIO_URL}#calculadora\n\n"
+                f"¿Tiene sentido que les comparta una muestra de 2 páginas esta semana?\n\n"
+                f"Lucas Felipe González García, MD\n"
+                f"Pulso RWE | {OUTBOUND_FROM_EMAIL}\n\n"
+                f'Si prefieres no recibir más correos, solo responde "no".\n'
+            )
+        else:
+            extra = (
+                "an I/E eligibility matrix and variable dictionary review (reference: $300 USD P0 pilot or $625 USD S2a)"
+                if vert in {"SMO", "HEALTHTECH"}
+                else "traceable cardiometabolic or RWE synthesis pieces (reference: $185 USD S3 piece or $300 USD bounded P0 pilot)"
+            )
+            body = (
+                f"{first or 'Hi'},\n\n"
+                f"Following up briefly in case my previous note landed at a busy time. "
+                f"If {emp} has an upcoming protocol, registry, or medical writing bottleneck, I can step in on {extra} using strictly public sources or patient-free drafts.\n\n"
+                f"I also added a concise interactive scope & fee estimator to my public portfolio: {PORTFOLIO_URL}#calculadora\n\n"
+                f"Would a quick 2-page sample be helpful to keep on file?\n\n"
+                f"Lucas Felipe González García, MD\n"
+                f"Pulso RWE | {OUTBOUND_FROM_EMAIL}\n\n"
+                f'If you prefer not to receive further messages, simply reply "no".\n'
+            )
+
+        errs = _check_outbound_text(subj_re, body)
+        if errs:
+            print(f"  BLOCK QA {emp}: {errs}")
+            continue
+
+        draft_id = ""
+        if not dry_run:
+            with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as tf:
+                tf.write(body)
+                bp = tf.name
+            try:
+                cmd = [
+                    "mutate", "create-draft",
+                    "--to", em,
+                    "--from", OUTBOUND_FROM_EMAIL,
+                    "--subject", subj_re,
+                    "--body-file", bp,
+                    "--default-style", "",
+                    "--json",
+                ]
+                if thread_id:
+                    cmd.extend(["--thread", thread_id])
+                dobj = json.loads(_run_gmail_cli(cmd))
+                draft_id = str(dobj.get("id") or dobj.get("draftId") or dobj.get("draft", {}).get("id") or "")
+            finally:
+                if os.path.exists(bp):
+                    os.remove(bp)
+
+            new_notas = f"{notas_prev} | {fu_tag} Draft ID: {draft_id} ({today.isoformat()})".strip(" |")
+            notion_request(
+                "PATCH",
+                f"/pages/{row['id']}",
+                {
+                    "properties": {
+                        "Notas_Agente": {"rich_text": [{"type": "text", "text": {"content": new_notas[:1900]}}]},
+                        "Proxima_Accion": {"rich_text": [{"type": "text", "text": {"content": f"Borrador {fu_tag} listo en Gmail Drafts ({draft_id}) — confirmar envío"}}]},
+                    }
+                },
+            )
+            created += 1
+            time.sleep(0.25)
+        print(f"  + {fu_tag} DRAFT -> {emp} | {em} | {bd}d háb. | draft={draft_id or 'DRY'}")
+    print(f"OK prepare-fu-drafts: {created} borradores creados (dry_run={dry_run}).")
+
+
+def cmd_send_drafts(draft_ids_csv: str, confirm_send: bool = False) -> None:
+    """Envía borradores pre-aprobados por lote y actualiza DB3 atómicamente. Exige --confirm-send."""
+    if not confirm_send:
+        raise SystemExit("BLOCKED: se requiere --confirm-send explícito después de aprobación del usuario.")
+    today_iso = date.today().isoformat()
+    ids = [x.strip() for x in draft_ids_csv.split(",") if x.strip()]
+    crm_rows = query_all_db(CRM_DB_ID, {"property": "Tipo_Registro", "select": {"equals": "PROSPECTO"}})
+    sent = 0
+    for did in ids:
+        raw = _run_gmail_cli(["mutate", "send-draft", did, "--json"])
+        res = json.loads(raw)
+        tid = str(res.get("threadId") or "")
+        for row in crm_rows:
+            p = row.get("properties", {})
+            notas = get_page_prop_text(p.get("Notas_Agente", {}))
+            if did in notas:
+                cur_est = get_page_prop_text(p.get("Estado", {}))
+                if cur_est == "CONTACTADO_1":
+                    patch_props = {
+                        "Estado": {"select": {"name": "FOLLOWUP_1"}},
+                        "Fecha_FollowUp_1": {"date": {"start": today_iso}},
+                        "Proxima_Accion": {"rich_text": [{"type": "text", "text": {"content": "Esperar respuesta (FU2 en 6 días hábiles)"}}]},
+                    }
+                elif cur_est == "FOLLOWUP_1":
+                    patch_props = {
+                        "Estado": {"select": {"name": "FOLLOWUP_2"}},
+                        "Fecha_FollowUp_2": {"date": {"start": today_iso}},
+                        "Proxima_Accion": {"rich_text": [{"type": "text", "text": {"content": "Cerrar si no hay respuesta en 14 días hábiles"}}]},
+                    }
+                else:
+                    patch_props = {
+                        "Estado": {"select": {"name": "CONTACTADO_1"}},
+                        "Fecha_Envio_1": {"date": {"start": today_iso}},
+                        "Proxima_Accion": {"rich_text": [{"type": "text", "text": {"content": "Esperar respuesta (FU1 en 4 días hábiles)"}}]},
+                    }
+                if tid and not get_page_prop_text(p.get("Thread_ID", {})):
+                    patch_props["Thread_ID"] = {"rich_text": [{"type": "text", "text": {"content": tid}}]}
+                notion_request("PATCH", f"/pages/{row['id']}", {"properties": patch_props})
+                break
+        sent += 1
+        print(f"  SENT -> draft={did} thread={tid}")
+    print(f"OK send-drafts: {sent} enviados y sincronizados en DB3.")
+
+
+JOB_FIT_KEYWORDS = re.compile(
+    r"\b(?:clinical\s+research|clinical\s+trial|real[\s\-]*world|rwe|medical\s+affairs|"
+    r"medical\s+writer|medical\s+writing|scientific\s+writer|chart\s+review|medical\s+record|"
+    r"clinical\s+data|pharmacovigilance|drug\s+safety|clinical\s+abstractor|data\s+abstractor|"
+    r"medical\s+review|physician\s+review|medical\s+monitor|clinical\s+scientist|"
+    r"evidence\s+synthesis|outcomes\s+research|heor|epidemiolog|cardiometabolic|patient\s+recruitment|"
+    r"site\s+selection|protocol|cta\b|cra\b|crc\b|medical\s+science\s+liaison|msl\b|medical\s+editor)\b",
+    re.IGNORECASE,
+)
+
+JOB_GEO_OK = re.compile(
+    r"\b(?:remote|worldwide|global|anywhere|latin\s+america|latam|colombia|south\s+america|emea|americas|intl|international|distributed|home[\s\-]*based)\b",
+    re.IGNORECASE,
+)
+
+JOB_BAD_TITLES = re.compile(
+    r"\b(?:nurse|rn\b|lpn|pharmacist|dentist|veterinar|sales\s+rep|account\s+executive|engineer|devops|software|frontend|backend|data\s+engineer|designer|recruiter|legal\s+counsel|payroll|accountant|receptionist)\b",
+    re.IGNORECASE,
+)
+
+GREENHOUSE_BOARDS = [
+    "tempus", "flatironhealth", "komodohealth", "aetion", "veradigm",
+    "concertai", "medidata", "himsandhers", "noom", "omadahealth",
+    "virtahealth", "teladochealth", "evidation", "nference", "science37",
+    "medable", "triomics", "realchemistry", "klickhealth", "openhealth",
+    "trinetx", "calibraterx", "helix", "guardanthealth", "colorhealth",
+]
+
+
+def _score_job(title: str, location: str, desc: str) -> int:
+    if JOB_BAD_TITLES.search(title):
+        return 0
+    if not JOB_FIT_KEYWORDS.search(title) and not JOB_FIT_KEYWORDS.search(desc[:500]):
+        return 0
+    score = 0
+    if JOB_FIT_KEYWORDS.search(title):
+        score += 4
+    if re.search(r"chart\s+review|abstractor|patient\s+recruitment|medical\s+writer|rwe|real[\s\-]*world|medical\s+affairs|pharmacovigilance|evidence|clinical\s+data|clinical\s+research", title, re.IGNORECASE):
+        score += 3
+    if JOB_GEO_OK.search(location):
+        score += 3
+    if re.search(r"latam|latin\s+america|colombia|worldwide|anywhere|global", location, re.IGNORECASE):
+        score += 3
+    if re.search(r"\b(?:md|physician|medical\s+doctor|bilingual|spanish)\b", desc, re.IGNORECASE):
+        score += 2
+    if re.search(r"\b(?:us\s+only|united\s+states\s+only|uk\s+only|eu\s+only|onsite|on-site|hybrid\s+in\s+boston|hybrid\s+in\s+nyc)\b", location + " " + desc[:300], re.IGNORECASE):
+        score -= 2
+    return max(0, score)
+
+
+def cmd_scan_jobs(limit: int = 8, dry_run: bool = False) -> None:
+    """Escanea APIs públicas (Remotive, Arbeitnow, Himalayas, Greenhouse CRO/HealthTech) para vacantes remotas MD/RWE/Chart Review/MedWriting."""
+    _, _, seen_names = _existing_crm_keys()
+    seen_urls: set[str] = set()
+    for row in query_all_db(CRM_DB_ID):
+        u = get_page_prop_text(row.get("properties", {}).get("Enlace_Propuesta", {})).strip().lower()
+        if u:
+            seen_urls.add(u)
+
+    candidates: list[dict[str, Any]] = []
+
+    # 1. Remotive public API
+    for q in ("medical", "clinical", "research"):
+        try:
+            data = _fetch_json("https://remotive.com/api/remote-jobs?" + urllib.parse.urlencode({"search": q, "limit": 25}))
+            for j in data.get("jobs", []):
+                title = sanitize_single_line(str(j.get("title") or ""))
+                comp = sanitize_single_line(str(j.get("company_name") or ""))
+                loc = sanitize_single_line(str(j.get("candidate_required_location") or "Remote"))
+                url = str(j.get("url") or "").strip()
+                desc = sanitize_single_line(re.sub(r"<[^>]+>", " ", str(j.get("description") or "")))
+                sc = _score_job(title, loc, desc)
+                if sc >= 5 and url:
+                    candidates.append({"source": "Remotive", "company": comp, "title": title, "location": loc, "url": url, "score": sc, "sal": str(j.get("salary") or "")})
+        except Exception as exc:
+            print(f"WARN Remotive ({q}): {exc}", file=sys.stderr)
+
+    # 2. Arbeitnow public API
+    try:
+        data = _fetch_json("https://www.arbeitnow.com/api/job-board-api")
+        for j in data.get("data", []):
+            title = sanitize_single_line(str(j.get("title") or ""))
+            comp = sanitize_single_line(str(j.get("company_name") or ""))
+            loc = ("Remote - " if j.get("remote") else "") + sanitize_single_line(str(j.get("location") or ""))
+            url = str(j.get("url") or "").strip()
+            desc = sanitize_single_line(re.sub(r"<[^>]+>", " ", str(j.get("description") or "")))
+            sc = _score_job(title, loc, desc)
+            if sc >= 5 and url:
+                candidates.append({"source": "Arbeitnow", "company": comp, "title": title, "location": loc, "url": url, "score": sc, "sal": ""})
+    except Exception as exc:
+        print(f"WARN Arbeitnow: {exc}", file=sys.stderr)
+
+    # 3. Greenhouse public CRO / HealthTech boards
+    for board in GREENHOUSE_BOARDS:
+        try:
+            data = _fetch_json(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs")
+            for j in data.get("jobs", []):
+                title = sanitize_single_line(str(j.get("title") or ""))
+                loc = sanitize_single_line(str((j.get("location") or {}).get("name") or ""))
+                url = str(j.get("absolute_url") or "").strip()
+                if not JOB_FIT_KEYWORDS.search(title):
+                    continue
+                sc = _score_job(title, loc, f"{board} {title} {loc}")
+                if sc >= 5 and url:
+                    candidates.append({"source": f"Greenhouse:{board}", "company": board.title(), "title": title, "location": loc, "url": url, "score": sc, "sal": ""})
+        except Exception:
+            continue
+
+    # Deduplicar y ordenar por score
+    deduped: list[dict[str, Any]] = []
+    local_urls: set[str] = set(seen_urls)
+    candidates.sort(key=lambda x: x["score"], reverse=True)
+    for c in candidates:
+        ul = c["url"].lower()
+        key = f"{c['company']} — {c['title']}"[:95]
+        norm_k = re.sub(r"[^a-z0-9]", "", key.lower())
+        if ul in local_urls or norm_k in seen_names:
+            continue
+        local_urls.add(ul)
+        seen_names.add(norm_k)
+        deduped.append(c)
+        if len(deduped) >= limit:
+            break
+
+    added = 0
+    for c in deduped:
+        pitch = (
+            f"Hi {c['company']} Hiring Team, I am a General Physician (MD, Manizales, Colombia; Spanish native / English B2) "
+            f"with hands-on experience screening 400+ hospital EMR charts (~300 eligible participants identified) and reviewing "
+            f"200+ patient records across a 10-year retrospective institutional archive. I currently lead outpatient Cardiovascular Risk "
+            f"and TB programs (ICH-GCP training in progress) and publish verifiable cardiometabolic RWE syntheses. "
+            f"Portfolio: {PORTFOLIO_URL} | Apply: {c['url']}"
+        )
+        if not dry_run:
+            props: dict[str, Any] = {
+                "Empresa": {"title": [{"type": "text", "text": {"content": f"{c['company']} — {c['title']}"[:100]}}]},
+                "Tipo_Registro": {"select": {"name": "ESTRATEGICO"}},
+                "Pipeline": {"select": {"name": "Empleabilidad Pharma/CRO"}},
+                "Etapa": {"select": {"name": "Identificado"}},
+                "Prioridad": {"select": {"name": "Alta" if c["score"] >= 8 else "Media"}},
+                "Fuente_Lead": {"select": {"name": "Postulación Directa"}},
+                "Rol_o_Oferta": {"rich_text": [{"type": "text", "text": {"content": f"{c['title']} ({c['location']})"[:180]}}]},
+                "Enlace_Propuesta": {"url": c["url"]},
+                "CV_ATS_Usado": {"url": CV_GT_DRIVE_URL},
+                "Notas_Comerciales": {"rich_text": [{"type": "text", "text": {"content": (f"[Score {c['score']} | {c['source']}] " + (f"Sal: {c['sal']} | " if c['sal'] else "") + pitch)[:1900]}}]},
+                "Proxima_Accion": {"rich_text": [{"type": "text", "text": {"content": "Enviar postulación con CV Ground Truth GT2027 (enlazado)"}}]},
+            }
+            notion_request("POST", "/pages", {"parent": {"database_id": CRM_DB_ID}, "properties": props})
+            added += 1
+        print(f"  + [score={c['score']}] {c['company']} | {c['title']} | {c['location']} | {c['url']}")
+    print(f"OK scan-jobs: {len(candidates)} coincidencias crudas, {len(deduped)} nuevas guardadas en DB3 (dry_run={dry_run}).")
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Notion <-> GitHub Pages automation")
+    parser = argparse.ArgumentParser(description="Pharma OS / Pulso RWE — Motor Unificado")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("sync-portfolio")
-    sub.add_parser("weekly-summary")
-    p_scan = sub.add_parser("scan-literature")
+
+    sub.add_parser("sync-portfolio", help="Sincroniza DB2 -> pulso_rwe_deliverables.json e index.html (sin Blindada)")
+    sub.add_parser("weekly-summary", help="Actualiza callout Resumen Semanal 3 Ejes en Notion Root")
+
+    p_auto = sub.add_parser("auto-promote-qa", help="Auto-promueve lotes 'Por Aprobar' con QA OK + Ground Truth a 'Copy Aprobado'")
+    p_auto.add_argument("--dry-run", action="store_true")
+
+    p_scan = sub.add_parser("scan-literature", help="Radar PubMed + ClinicalTrials.gov + Europe PMC OA -> Banco de Temas")
     p_scan.add_argument("--per-query", type=int, default=4)
     p_scan.add_argument("--limit", type=int, default=6)
     p_scan.add_argument("--dry-run", action="store_true")
+
+    p_usd = sub.add_parser("radar-usd-leads", help="Radar global MedComms & HealthTech USD/EUR (Europe PMC OA HTTP 200) -> DB3 + Gmail Drafts")
+    p_usd.add_argument("--limit", type=int, default=15)
+    p_usd.add_argument("--create-drafts", action="store_true")
+    p_usd.add_argument("--dry-run", action="store_true")
+
+    p_fu = sub.add_parser("prepare-fu-drafts", help="Crea borradores Gmail en hilo (FU1/FU2) para leads vencidos DB3")
+    p_fu.add_argument("--dry-run", action="store_true")
+
+    p_snd = sub.add_parser("send-drafts", help="Envía borradores aprobados por ID y actualiza DB3 (requiere --confirm-send)")
+    p_snd.add_argument("--draft-ids", required=True, help="Lista separada por comas")
+    p_snd.add_argument("--confirm-send", action="store_true")
+
+    p_jobs = sub.add_parser("scan-jobs", help="Escanea vacantes remotas CRO/RWE/Medical Affairs/Chart Review -> DB3")
+    p_jobs.add_argument("--limit", type=int, default=8)
+    p_jobs.add_argument("--dry-run", action="store_true")
+
+    p_fetch = sub.add_parser("fetch-approved", help="Extrae lotes 'Copy Aprobado' de DB2")
+    p_fetch.add_argument("--page-id")
+    p_fetch.add_argument("--lote-id")
+    p_fetch.add_argument("--estado", default="Copy Aprobado")
+    p_fetch.add_argument("--output", default="/tmp/pharma_os_phase2/manifest.json")
+
+    p_qa = sub.add_parser("qa-check", help="Valida rigor científico y Ground Truth de DB2")
+    p_qa.add_argument("--page-id")
+    p_qa.add_argument("--lote-id")
+    p_qa.add_argument("--update-notion", action="store_true")
+
+    p_slides = sub.add_parser("render-slides", help="Renderiza PDF LinkedIn EN en Google Slides y sube a Drive")
+    p_slides.add_argument("--manifest", default="/tmp/pharma_os_phase2/manifest.json")
+    p_slides.add_argument("--lote-id")
+    p_slides.add_argument("--template-id", default=SLIDES_TEMPLATE_ID)
+    p_slides.add_argument("--archive-folder", default=ARCHIVE_FOLDER_ID)
+    p_slides.add_argument("--deliverables-folder", default=DELIVERABLES_FOLDER_ID)
+    p_slides.add_argument("--output", default="/tmp/pharma_os_phase2/manifest.json")
+
+    p_canva = sub.add_parser("build-canva-ops", help="Construye operaciones Canva edit-design desde read-design JSON")
+    p_canva.add_argument("--manifest", default="/tmp/pharma_os_phase2/manifest.json")
+    p_canva.add_argument("--lote-id")
+    p_canva.add_argument("--read-json", required=True)
+    p_canva.add_argument("--output-dir", default="/tmp/pharma_os_phase2/canva_ops")
+
+    p_up = sub.add_parser("upload-canva-pdf", help="Sube PDF Canva ES a Drive y actualiza manifiesto")
+    p_up.add_argument("--manifest", default="/tmp/pharma_os_phase2/manifest.json")
+    p_up.add_argument("--lote-id")
+    p_up.add_argument("--pdf-path", required=True)
+    p_up.add_argument("--deliverables-folder", default=DELIVERABLES_FOLDER_ID)
+    p_up.add_argument("--output", default="/tmp/pharma_os_phase2/manifest.json")
+
+    p_sync = sub.add_parser("sync-notion", help="Sincroniza URLs/estado final en DB2 y refresca portafolio")
+    p_sync.add_argument("--manifest", default="/tmp/pharma_os_phase2/manifest.json")
+    p_sync.add_argument("--lote-id")
+    p_sync.add_argument("--estado", default="PDF Generado")
+    p_sync.add_argument("--linkedin-pdf-url")
+    p_sync.add_argument("--canva-edit-url")
+    p_sync.add_argument("--ig-pdf-url")
+    p_sync.add_argument("--nota")
+    p_sync.add_argument("--skip-portfolio", action="store_true")
+    p_sync.add_argument("--skip-github", action="store_true")
+
+    p_oqa = sub.add_parser("outbound-qa", help="Valida asunto y cuerpo outbound pre-envío")
+    p_oqa.add_argument("--subject", default="")
+    p_oqa.add_argument("--body", default="")
+    p_oqa.add_argument("--body-file")
+    p_oqa.add_argument("--email")
+    p_oqa.add_argument("--source-url")
+    p_oqa.add_argument("--check-db3", action="store_true")
+
+    p_drf = sub.add_parser("draft-from-validated", help="Lista temas 'Validado' sin duplicados en DB2")
+    p_drf.add_argument("--limit", type=int, default=2)
+
     args = parser.parse_args()
+    repo_root = Path(__file__).resolve().parents[2]
     if args.cmd == "sync-portfolio":
-        cmd_sync_portfolio(Path(__file__).resolve().parents[2])
+        cmd_sync_portfolio(repo_root)
     elif args.cmd == "weekly-summary":
         cmd_weekly_summary()
+    elif args.cmd == "auto-promote-qa":
+        cmd_auto_promote_qa(dry_run=args.dry_run)
     elif args.cmd == "scan-literature":
         cmd_scan_literature(per_query=args.per_query, limit=args.limit, dry_run=args.dry_run)
+    elif args.cmd == "radar-usd-leads":
+        cmd_radar_usd_leads(limit=args.limit, create_drafts=args.create_drafts, dry_run=args.dry_run)
+    elif args.cmd == "prepare-fu-drafts":
+        cmd_prepare_fu_drafts(dry_run=args.dry_run)
+    elif args.cmd == "send-drafts":
+        cmd_send_drafts(args.draft_ids, confirm_send=args.confirm_send)
+    elif args.cmd == "scan-jobs":
+        cmd_scan_jobs(limit=args.limit, dry_run=args.dry_run)
+    elif args.cmd == "fetch-approved":
+        cmd_fetch_approved(args)
+    elif args.cmd == "qa-check":
+        cmd_qa_check(args)
+    elif args.cmd == "render-slides":
+        cmd_render_slides(args)
+    elif args.cmd == "build-canva-ops":
+        cmd_build_canva_ops(args)
+    elif args.cmd == "upload-canva-pdf":
+        cmd_upload_canva_pdf(args)
+    elif args.cmd == "sync-notion":
+        cmd_sync_notion(args)
+    elif args.cmd == "outbound-qa":
+        cmd_outbound_qa(args)
+    elif args.cmd == "draft-from-validated":
+        cmd_draft_from_validated(args)
 
 
 if __name__ == "__main__":

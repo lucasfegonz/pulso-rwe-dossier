@@ -37,10 +37,12 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Sync deliverables from Notion DB2
+      - name: Auto-promote QA-approved DB2 batches & sync deliverables
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-        run: python3 .github/scripts/notion_sync.py sync-portfolio
+        run: |
+          python3 .github/scripts/notion_sync.py auto-promote-qa
+          python3 .github/scripts/notion_sync.py sync-portfolio
 
       - name: Commit and push if updated
         id: commit

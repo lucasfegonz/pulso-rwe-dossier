@@ -1,0 +1,35 @@
+name: Weekly Revenue Radar (Jobs + USD Leads) -> Notion DB3
+
+on:
+  schedule:
+    # Mondays 06:45 AM COT (11:45 UTC), after literature-radar and before weekly-summary
+    - cron: "45 11 * * 1"
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+permissions:
+  contents: read
+
+jobs:
+  revenue-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scan remote CRO/RWE/Medical Affairs/Chart Review jobs -> DB3
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python3 .github/scripts/notion_sync.py scan-jobs --limit 6
+
+      - name: Scan global USD MedComms & HealthTech leads (Europe PMC OA HTTP 200) -> DB3
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python3 .github/scripts/notion_sync.py radar-usd-leads --limit 10
