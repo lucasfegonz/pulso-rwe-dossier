@@ -2106,6 +2106,47 @@ def _existing_crm_keys() -> tuple[set[str], set[str], set[str]]:
     return emails, domains, names
 
 
+def _norm_company(raw: str) -> str:
+    base = re.split(r"[—–\-|]", raw or "")[0]
+    base = re.sub(r"\b(?:inc\.?|ltd\.?|llc|gmbh|ag|corp\.?|limited|plc|a/s)\b", "", base, flags=re.IGNORECASE)
+    return re.sub(r"[^a-z0-9]", "", base.lower())
+
+
+def _existing_job_companies() -> tuple[set[str], list[str]]:
+    """Restricción cruzada Empleabilidad vs Outbound B2B:
+    Si una empresa tiene vacante activa/rastreada en Empleabilidad Pharma/CRO (Etapa != Descartado),
+    NO se le debe enviar ningún correo comercial outbound para evitar conflicto/discrepancia."""
+    norms: set[str] = set()
+    labels: list[str] = []
+    for row in query_all_db(CRM_DB_ID):
+        p = row.get("properties", {})
+        pipe = get_page_prop_text(p.get("Pipeline", {}))
+        etapa = get_page_prop_text(p.get("Etapa", {}))
+        emp = get_page_prop_text(p.get("Empresa", {})).strip()
+        if pipe == "Empleabilidad Pharma/CRO" and etapa != "Descartado":
+            if "pipeline empleabilidad" in emp.lower():
+                continue
+            nc = _norm_company(emp)
+            if nc and len(nc) >= 3:
+                norms.add(nc)
+                labels.append(emp)
+    return norms, labels
+
+
+def _is_job_conflict(company: str, email_or_domain: str, job_norms: set[str]) -> bool:
+    nc = _norm_company(company)
+    dom_root = ""
+    if email_or_domain:
+        d = email_or_domain.split("@", 1)[-1].lower()
+        dom_root = re.sub(r"[^a-z0-9]", "", d.split(".")[0])
+    for jn in job_norms:
+        if nc and (jn == nc or (len(jn) >= 5 and jn in nc) or (len(nc) >= 5 and nc in jn)):
+            return True
+        if dom_root and len(dom_root) >= 4 and (jn == dom_root or jn in dom_root or dom_root in jn):
+            return True
+    return False
+
+
 def _classify_commercial_lead(email: str, aff: str) -> tuple[str | None, str]:
     dom = email.split("@", 1)[1].lower()
     if ACADEMIC_DOMAIN_RE.search(dom):
@@ -2234,6 +2275,7 @@ def _extract_pairs_from_core_json(it: dict[str, Any]) -> list[tuple[str, str, st
 def cmd_radar_usd_leads(limit: int = 15, create_drafts: bool = False, dry_run: bool = False) -> None:
     """Descubre hasta `limit` agencias MedComms y startups HealthTech globales (USD/EUR/GBP) con correo HTTP 200 verificado en PMC/Europe PMC OA (excluye academia y Big Pharma)."""
     seen_emails, seen_domains, seen_names = _existing_crm_keys()
+    job_norms, _ = _existing_job_companies()
     for bp in BIG_PHARMA_DOMAINS:
         seen_domains.add(bp)
     queries = [
@@ -2331,6 +2373,9 @@ def cmd_radar_usd_leads(limit: int = 15, create_drafts: bool = False, dry_run: b
                     continue
                 norm_name = re.sub(r"[^a-z0-9]", "", comp_name.lower())
                 if norm_name in seen_names:
+                    continue
+                if _is_job_conflict(comp_name, em, job_norms):
+                    print(f"  SKIP JOB CONFLICT -> {comp_name} ({em}) — preferir vacante en Empleabilidad", flush=True)
                     continue
                 # Verificación HTTP 200 literal en fullTextXML
                 if not raw_xml:
@@ -2443,6 +2488,7 @@ def cmd_radar_usd_leads(limit: int = 15, create_drafts: bool = False, dry_run: b
 def cmd_prepare_fu_drafts(dry_run: bool = False) -> None:
     """Crea borradores Gmail en hilo (FU1 / FU2) para leads vencidos en DB3 sin enviar correos externos."""
     today = date.today()
+    job_norms, _ = _existing_job_companies()
     rows = query_all_db(CRM_DB_ID, {"property": "Tipo_Registro", "select": {"equals": "PROSPECTO"}})
     created = 0
     for row in rows:
@@ -2473,6 +2519,16 @@ def cmd_prepare_fu_drafts(dry_run: bool = False) -> None:
         asunto = get_page_prop_text(p.get("Asunto", {})).strip()
         notas_prev = get_page_prop_text(p.get("Notas_Agente", {})).strip()
         fu_tag = "FU1" if estado == "CONTACTADO_1" else "FU2"
+
+        if _is_job_conflict(emp, em, job_norms):
+            print(f"  SKIP JOB CONFLICT -> {emp} ({em}) — preferir vacante en Empleabilidad")
+            if not dry_run:
+                notion_request(
+                    "PATCH",
+                    f"/pages/{row['id']}",
+                    {"properties": {"Proxima_Accion": {"rich_text": [{"type": "text", "text": {"content": "PAUSADO — Conflicto con vacante activa en Empleabilidad (priorizar empleo)"}}]}}},
+                )
+            continue
 
         if not em or f"{fu_tag} Draft ID:" in notas_prev:
             print(f"  SKIP {emp} (sin correo o ya tiene borrador {fu_tag})")
@@ -2575,50 +2631,70 @@ def cmd_prepare_fu_drafts(dry_run: bool = False) -> None:
 
 
 def cmd_send_drafts(draft_ids_csv: str, confirm_send: bool = False) -> None:
-    """Envía borradores pre-aprobados por lote y actualiza DB3 atómicamente. Exige --confirm-send."""
+    """Envía borradores pre-aprobados por lote y actualiza DB3 atómicamente. Exige --confirm-send.
+    Aplica restricción cruzada estricta: bloquea envío si la empresa tiene vacante activa en Empleabilidad Pharma/CRO."""
     if not confirm_send:
         raise SystemExit("BLOCKED: se requiere --confirm-send explícito después de aprobación del usuario.")
     today_iso = date.today().isoformat()
     ids = [x.strip() for x in draft_ids_csv.split(",") if x.strip()]
+    job_norms, _ = _existing_job_companies()
     crm_rows = query_all_db(CRM_DB_ID, {"property": "Tipo_Registro", "select": {"equals": "PROSPECTO"}})
     sent = 0
+    blocked = 0
     for did in ids:
+        matched_row = None
+        for row in crm_rows:
+            notas = get_page_prop_text(row.get("properties", {}).get("Notas_Agente", {}))
+            if did in notas:
+                matched_row = row
+                break
+        if matched_row is not None:
+            mp = matched_row.get("properties", {})
+            emp_name = get_page_prop_text(mp.get("Empresa", {}))
+            emp_email = get_page_prop_text(mp.get("Correo", {}))
+            if _is_job_conflict(emp_name, emp_email, job_norms):
+                blocked += 1
+                notion_request(
+                    "PATCH",
+                    f"/pages/{matched_row['id']}",
+                    {"properties": {"Proxima_Accion": {"rich_text": [{"type": "text", "text": {"content": "BLOQUEADO — Conflicto con vacante activa en Empleabilidad (priorizar empleo)"}}]}}},
+                )
+                print(f"  BLOCKED (JOB CONFLICT) -> draft={did} | {emp_name} ({emp_email})")
+                continue
+
         raw = _run_gmail_cli(["mutate", "send-draft", did, "--json"])
         try:
             res = json.loads(raw)
             tid = str(res.get("threadId") or "")
         except Exception:
-            tid = "" 
-        for row in crm_rows:
-            p = row.get("properties", {})
-            notas = get_page_prop_text(p.get("Notas_Agente", {}))
-            if did in notas:
-                cur_est = get_page_prop_text(p.get("Estado", {}))
-                if cur_est == "CONTACTADO_1":
-                    patch_props = {
-                        "Estado": {"select": {"name": "FOLLOWUP_1"}},
-                        "Fecha_FollowUp_1": {"date": {"start": today_iso}},
-                        "Proxima_Accion": {"rich_text": [{"type": "text", "text": {"content": "Esperar respuesta (FU2 en 6 días hábiles)"}}]},
-                    }
-                elif cur_est == "FOLLOWUP_1":
-                    patch_props = {
-                        "Estado": {"select": {"name": "FOLLOWUP_2"}},
-                        "Fecha_FollowUp_2": {"date": {"start": today_iso}},
-                        "Proxima_Accion": {"rich_text": [{"type": "text", "text": {"content": "Cerrar si no hay respuesta en 14 días hábiles"}}]},
-                    }
-                else:
-                    patch_props = {
-                        "Estado": {"select": {"name": "CONTACTADO_1"}},
-                        "Fecha_Envio_1": {"date": {"start": today_iso}},
-                        "Proxima_Accion": {"rich_text": [{"type": "text", "text": {"content": "Esperar respuesta (FU1 en 4 días hábiles)"}}]},
-                    }
-                if tid and not get_page_prop_text(p.get("Thread_ID", {})):
-                    patch_props["Thread_ID"] = {"rich_text": [{"type": "text", "text": {"content": tid}}]}
-                notion_request("PATCH", f"/pages/{row['id']}", {"properties": patch_props})
-                break
+            tid = ""
+        if matched_row is not None:
+            p = matched_row.get("properties", {})
+            cur_est = get_page_prop_text(p.get("Estado", {}))
+            if cur_est == "CONTACTADO_1":
+                patch_props = {
+                    "Estado": {"select": {"name": "FOLLOWUP_1"}},
+                    "Fecha_FollowUp_1": {"date": {"start": today_iso}},
+                    "Proxima_Accion": {"rich_text": [{"type": "text", "text": {"content": "Esperar respuesta (FU2 en 6 días hábiles)"}}]},
+                }
+            elif cur_est == "FOLLOWUP_1":
+                patch_props = {
+                    "Estado": {"select": {"name": "FOLLOWUP_2"}},
+                    "Fecha_FollowUp_2": {"date": {"start": today_iso}},
+                    "Proxima_Accion": {"rich_text": [{"type": "text", "text": {"content": "Cerrar si no hay respuesta en 14 días hábiles"}}]},
+                }
+            else:
+                patch_props = {
+                    "Estado": {"select": {"name": "CONTACTADO_1"}},
+                    "Fecha_Envio_1": {"date": {"start": today_iso}},
+                    "Proxima_Accion": {"rich_text": [{"type": "text", "text": {"content": "Esperar respuesta (FU1 en 4 días hábiles)"}}]},
+                }
+            if tid and not get_page_prop_text(p.get("Thread_ID", {})):
+                patch_props["Thread_ID"] = {"rich_text": [{"type": "text", "text": {"content": tid}}]}
+            notion_request("PATCH", f"/pages/{matched_row['id']}", {"properties": patch_props})
         sent += 1
-        print(f"  SENT -> draft={did} thread={tid}")
-    print(f"OK send-drafts: {sent} enviados y sincronizados en DB3.")
+        print(f"  SENT -> draft={did} thread={tid}" + (f" ({get_page_prop_text(matched_row.get('properties',{}).get('Empresa',{}))})" if matched_row else ""), flush=True)
+    print(f"OK send-drafts: {sent} enviados, {blocked} bloqueados por conflicto con Empleabilidad.")
 
 
 JOB_FIT_KEYWORDS = re.compile(
