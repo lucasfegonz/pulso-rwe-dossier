@@ -1829,6 +1829,10 @@ def cmd_outbound_qa(args: argparse.Namespace) -> None:
                 est = get_page_prop_text(row.get("properties", {}).get("Estado", {}))
                 errors.append(f"[BLOCK] Correo duplicado en Notion DB3: {emp} (Estado={est}).")
                 break
+        job_norms, _ = _existing_job_companies()
+        job_domains = _existing_job_domains()
+        if _is_job_conflict(target.split("@")[-1], target, job_norms, job_domains):
+            errors.append("[BLOCK] Dominio/empresa reservada para Empleabilidad (prohibido outbound B2B Pulso RWE).")
 
     if args.source_url and args.email:
         if "pubmed.ncbi.nlm.nih.gov" in args.source_url.lower():
@@ -2106,44 +2110,184 @@ def _existing_crm_keys() -> tuple[set[str], set[str], set[str]]:
     return emails, domains, names
 
 
+EMPLOYMENT_RESERVED_PATH = Path(__file__).resolve().parent / "employment_reserved.json"
+
+
 def _norm_company(raw: str) -> str:
     base = re.split(r"[—–\-|]", raw or "")[0]
-    base = re.sub(r"\b(?:inc\.?|ltd\.?|llc|gmbh|ag|corp\.?|limited|plc|a/s)\b", "", base, flags=re.IGNORECASE)
+    base = re.sub(r"\b(?:inc\.?|ltd\.?|llc|gmbh|ag|corp\.?|limited|plc|a/s|s\.?a\.?s\.?|s\.?a\.?|e\.?u\.?)\b", "", base, flags=re.IGNORECASE)
     return re.sub(r"[^a-z0-9]", "", base.lower())
+
+
+def _extract_host(raw: str) -> str:
+    val = (raw or "").strip().lower()
+    if not val:
+        return ""
+    if "@" in val and "://" not in val:
+        val = val.split("@", 1)[1]
+    elif "://" in val:
+        val = urllib.parse.urlparse(val).netloc or ""
+    else:
+        val = val.split("/", 1)[0]
+    val = val.split(":", 1)[0].lstrip("www.").strip(".")
+    return val
+
+
+def _load_employment_reserved() -> tuple[set[str], set[str], list[str]]:
+    """Carga lista corporativa de empresas reservadas para Empleabilidad (sin datos personales)."""
+    norms: set[str] = set()
+    domains: set[str] = set()
+    labels: list[str] = []
+    if not EMPLOYMENT_RESERVED_PATH.exists():
+        return norms, domains, labels
+    try:
+        data = json.loads(EMPLOYMENT_RESERVED_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return norms, domains, labels
+    for item in data.get("reserved_companies", []):
+        comp = str(item.get("company") or "").strip()
+        if comp:
+            labels.append(comp)
+            nc = _norm_company(comp)
+            if nc and len(nc) >= 4:
+                norms.add(nc)
+        for alias in item.get("aliases", []):
+            na = _norm_company(str(alias))
+            if na and len(na) >= 4:
+                norms.add(na)
+        for dom in item.get("domains", []):
+            hd = _extract_host(str(dom))
+            if hd:
+                domains.add(hd)
+    return norms, domains, labels
+
+
+def _existing_job_domains() -> set[str]:
+    _, domains, _ = _load_employment_reserved()
+    try:
+        for row in query_all_db(CRM_DB_ID):
+            p = row.get("properties", {})
+            pipe = get_page_prop_text(p.get("Pipeline", {}))
+            etapa = get_page_prop_text(p.get("Etapa", {}))
+            if pipe == "Empleabilidad Pharma/CRO" and etapa != "Descartado":
+                dom = _extract_host(get_page_prop_text(p.get("Dominio", {})))
+                em = _extract_host(get_page_prop_text(p.get("Correo", {})))
+                if dom:
+                    domains.add(dom)
+                if em:
+                    domains.add(em)
+    except Exception:
+        pass
+    return domains
 
 
 def _existing_job_companies() -> tuple[set[str], list[str]]:
     """Restricción cruzada Empleabilidad vs Outbound B2B:
-    Si una empresa tiene vacante activa/rastreada en Empleabilidad Pharma/CRO (Etapa != Descartado),
-    NO se le debe enviar ningún correo comercial outbound para evitar conflicto/discrepancia."""
-    norms: set[str] = set()
+    Combina vacantes activas/rastreadas en Empleabilidad Pharma/CRO (Etapa != Descartado)
+    con la lista corporativa reservada en employment_reserved.json."""
+    norms, _, labels = _load_employment_reserved()
+    try:
+        for row in query_all_db(CRM_DB_ID):
+            p = row.get("properties", {})
+            pipe = get_page_prop_text(p.get("Pipeline", {}))
+            etapa = get_page_prop_text(p.get("Etapa", {}))
+            emp = get_page_prop_text(p.get("Empresa", {})).strip()
+            if pipe == "Empleabilidad Pharma/CRO" and etapa != "Descartado":
+                if "pipeline empleabilidad" in emp.lower():
+                    continue
+                nc = _norm_company(emp)
+                if nc and len(nc) >= 3:
+                    norms.add(nc)
+                    labels.append(emp)
+    except Exception:
+        pass
+    return norms, labels
+
+
+def _is_job_conflict(
+    company: str,
+    email_or_domain: str,
+    job_norms: set[str],
+    job_domains: set[str] | None = None,
+) -> bool:
+    nc = _norm_company(company)
+    host = _extract_host(email_or_domain)
+    dom_root = re.sub(r"[^a-z0-9]", "", host.split(".")[0]) if host else ""
+    if job_domains is None:
+        _, job_domains, _ = _load_employment_reserved()
+    if host:
+        for jd in job_domains:
+            if host == jd or host.endswith("." + jd):
+                return True
+            jd_root = re.sub(r"[^a-z0-9]", "", jd.split(".")[0])
+            if len(dom_root) >= 5 and len(jd_root) >= 5 and (dom_root == jd_root):
+                return True
+    for jn in job_norms:
+        if nc and (jn == nc or (len(jn) >= 5 and jn in nc) or (len(nc) >= 5 and nc in jn)):
+            return True
+        if dom_root and len(dom_root) >= 5 and len(jn) >= 5 and (jn == dom_root or jn in dom_root or dom_root in jn):
+            return True
+    return False
+
+
+def _existing_pulso_b2b_companies() -> tuple[set[str], set[str], list[str]]:
+    """Firewall inverso (Pulso RWE -> Empleo):
+    Obtiene todas las empresas prospecto/activas en Consultoría Pulso RWE de Notion DB3
+    para bloquear que sean postuladas o rastreadas como empleos."""
+    norms: set[str] = {"fortrea", "jazzpharma"}
+    domains: set[str] = {"fortrea.com", "jazzpharma.com"}
     labels: list[str] = []
     for row in query_all_db(CRM_DB_ID):
         p = row.get("properties", {})
         pipe = get_page_prop_text(p.get("Pipeline", {}))
-        etapa = get_page_prop_text(p.get("Etapa", {}))
+        tipo = get_page_prop_text(p.get("Tipo_Registro", {}))
         emp = get_page_prop_text(p.get("Empresa", {})).strip()
-        if pipe == "Empleabilidad Pharma/CRO" and etapa != "Descartado":
-            if "pipeline empleabilidad" in emp.lower():
+        if tipo == "PROSPECTO" or pipe == "Consultoría Pulso RWE":
+            if "pulso rwe" in emp.lower() and "oferta inicial" in emp.lower():
                 continue
-            nc = _norm_company(emp)
-            if nc and len(nc) >= 3:
-                norms.add(nc)
+            if emp:
                 labels.append(emp)
-    return norms, labels
+                nc = _norm_company(emp)
+                if nc and len(nc) >= 3:
+                    norms.add(nc)
+            dom = _extract_host(get_page_prop_text(p.get("Dominio", {})))
+            em_dom = _extract_host(get_page_prop_text(p.get("Correo", {})))
+            for d in (dom, em_dom):
+                if d:
+                    domains.add(d)
+                    d_root = re.sub(r"[^a-z0-9]", "", d.split(".")[0])
+                    if len(d_root) >= 5:
+                        norms.add(d_root)
+    return norms, domains, labels
 
 
-def _is_job_conflict(company: str, email_or_domain: str, job_norms: set[str]) -> bool:
+def _is_pulso_b2b_conflict(
+    company: str,
+    url_or_domain: str,
+    pulso_norms: set[str],
+    pulso_domains: set[str],
+) -> bool:
     nc = _norm_company(company)
-    dom_root = ""
-    if email_or_domain:
-        d = email_or_domain.split("@", 1)[-1].lower()
-        dom_root = re.sub(r"[^a-z0-9]", "", d.split(".")[0])
-    for jn in job_norms:
-        if nc and (jn == nc or (len(jn) >= 5 and jn in nc) or (len(nc) >= 5 and nc in jn)):
+    host = _extract_host(url_or_domain)
+    dom_root = re.sub(r"[^a-z0-9]", "", host.split(".")[0]) if host else ""
+    if host:
+        for pd in pulso_domains:
+            if host == pd or host.endswith("." + pd):
+                return True
+            pd_root = re.sub(r"[^a-z0-9]", "", pd.split(".")[0])
+            if len(dom_root) >= 5 and len(pd_root) >= 5 and dom_root == pd_root:
+                return True
+    for pn in pulso_norms:
+        if nc and (pn == nc or (len(pn) >= 5 and pn in nc) or (len(nc) >= 5 and nc in pn)):
             return True
-        if dom_root and len(dom_root) >= 4 and (jn == dom_root or jn in dom_root or dom_root in jn):
+        if dom_root and len(dom_root) >= 5 and len(pn) >= 5 and (pn == dom_root or pn in dom_root or dom_root in pn):
             return True
+    # Also detect company slug inside ATS URLs (e.g. boards.greenhouse.io/flatironhealth/...)
+    low_url = (url_or_domain or "").lower()
+    if low_url and any(ats in low_url for ats in ("greenhouse.io/", "lever.co/", "ashbyhq.com/")):
+        for pn in pulso_norms:
+            if len(pn) >= 5 and f"/{pn}" in low_url:
+                return True
     return False
 
 
@@ -2276,6 +2420,9 @@ def cmd_radar_usd_leads(limit: int = 15, create_drafts: bool = False, dry_run: b
     """Descubre hasta `limit` agencias MedComms y startups HealthTech globales (USD/EUR/GBP) con correo HTTP 200 verificado en PMC/Europe PMC OA (excluye academia y Big Pharma)."""
     seen_emails, seen_domains, seen_names = _existing_crm_keys()
     job_norms, _ = _existing_job_companies()
+    job_domains = _existing_job_domains()
+    for jd in job_domains:
+        seen_domains.add(jd)
     for bp in BIG_PHARMA_DOMAINS:
         seen_domains.add(bp)
     queries = [
@@ -2374,7 +2521,7 @@ def cmd_radar_usd_leads(limit: int = 15, create_drafts: bool = False, dry_run: b
                 norm_name = re.sub(r"[^a-z0-9]", "", comp_name.lower())
                 if norm_name in seen_names:
                     continue
-                if _is_job_conflict(comp_name, em, job_norms):
+                if _is_job_conflict(comp_name, em, job_norms, job_domains):
                     print(f"  SKIP JOB CONFLICT -> {comp_name} ({em}) — preferir vacante en Empleabilidad", flush=True)
                     continue
                 # Verificación HTTP 200 literal en fullTextXML
@@ -2489,6 +2636,7 @@ def cmd_prepare_fu_drafts(dry_run: bool = False) -> None:
     """Crea borradores Gmail en hilo (FU1 / FU2) para leads vencidos en DB3 sin enviar correos externos."""
     today = date.today()
     job_norms, _ = _existing_job_companies()
+    job_domains = _existing_job_domains()
     rows = query_all_db(CRM_DB_ID, {"property": "Tipo_Registro", "select": {"equals": "PROSPECTO"}})
     created = 0
     for row in rows:
@@ -2520,7 +2668,7 @@ def cmd_prepare_fu_drafts(dry_run: bool = False) -> None:
         notas_prev = get_page_prop_text(p.get("Notas_Agente", {})).strip()
         fu_tag = "FU1" if estado == "CONTACTADO_1" else "FU2"
 
-        if _is_job_conflict(emp, em, job_norms):
+        if _is_job_conflict(emp, em, job_norms, job_domains):
             print(f"  SKIP JOB CONFLICT -> {emp} ({em}) — preferir vacante en Empleabilidad")
             if not dry_run:
                 notion_request(
@@ -2638,6 +2786,7 @@ def cmd_send_drafts(draft_ids_csv: str, confirm_send: bool = False) -> None:
     today_iso = date.today().isoformat()
     ids = [x.strip() for x in draft_ids_csv.split(",") if x.strip()]
     job_norms, _ = _existing_job_companies()
+    job_domains = _existing_job_domains()
     crm_rows = query_all_db(CRM_DB_ID, {"property": "Tipo_Registro", "select": {"equals": "PROSPECTO"}})
     sent = 0
     blocked = 0
@@ -2652,7 +2801,7 @@ def cmd_send_drafts(draft_ids_csv: str, confirm_send: bool = False) -> None:
             mp = matched_row.get("properties", {})
             emp_name = get_page_prop_text(mp.get("Empresa", {}))
             emp_email = get_page_prop_text(mp.get("Correo", {}))
-            if _is_job_conflict(emp_name, emp_email, job_norms):
+            if _is_job_conflict(emp_name, emp_email, job_norms, job_domains):
                 blocked += 1
                 notion_request(
                     "PATCH",
@@ -2718,16 +2867,16 @@ JOB_BAD_TITLES = re.compile(
 )
 
 GREENHOUSE_BOARDS = [
-    "tempus", "flatironhealth", "komodohealth", "aetion", "veradigm",
-    "concertai", "medidata", "himsandhers", "noom", "omadahealth",
-    "virtahealth", "teladochealth", "evidation", "nference", "science37",
-    "medable", "triomics", "realchemistry", "klickhealth", "openhealth",
-    "trinetx", "calibraterx", "helix", "guardanthealth", "colorhealth",
+    "concertai", "aetion", "medidata", "tempus", "evidation",
+    "medable", "triomics", "klickhealth", "openhealth", "guardanthealth",
+    "colorhealth",
 ]
 
 
 def _score_job(title: str, location: str, desc: str) -> int:
     if JOB_BAD_TITLES.search(title):
+        return 0
+    if re.search(r"\b(?:senior|sr\.?|director|vp\b|vice\s+president|chief|head\s+of|principal|staff)\b", title, re.IGNORECASE):
         return 0
     if not JOB_FIT_KEYWORDS.search(title) and not JOB_FIT_KEYWORDS.search(desc[:500]):
         return 0
@@ -2736,6 +2885,10 @@ def _score_job(title: str, location: str, desc: str) -> int:
         score += 4
     if re.search(r"chart\s+review|abstractor|patient\s+recruitment|medical\s+writer|rwe|real[\s\-]*world|medical\s+affairs|pharmacovigilance|evidence|clinical\s+data|clinical\s+research", title, re.IGNORECASE):
         score += 3
+    if re.search(r"\b(?:junior|jr\.?|associate|assistant|coordinator|trainee|entry|fellow|specialist\s+i\b|sub[\s\-]*investigator|cta\b|crc\b|drug\s+safety|pharmacovigilance|medical\s+information|chart\s+review|abstractor)\b", title, re.IGNORECASE):
+        score += 3
+    if re.search(r"\bmanager\b", title, re.IGNORECASE) and not re.search(r"\b(?:project\s+coordinator|case\s+manager)\b", title, re.IGNORECASE):
+        score -= 4
     if JOB_GEO_OK.search(location):
         score += 3
     if re.search(r"latam|latin\s+america|colombia|worldwide|anywhere|global", location, re.IGNORECASE):
@@ -2748,8 +2901,9 @@ def _score_job(title: str, location: str, desc: str) -> int:
 
 
 def cmd_scan_jobs(limit: int = 8, dry_run: bool = False) -> None:
-    """Escanea APIs públicas (Remotive, Arbeitnow, Himalayas, Greenhouse CRO/HealthTech) para vacantes remotas MD/RWE/Chart Review/MedWriting."""
+    """Escanea APIs públicas (Remotive, Arbeitnow, Greenhouse no-Pulso) para vacantes remotas MD junior/RWE/Drug Safety/Chart Review."""
     _, _, seen_names = _existing_crm_keys()
+    pulso_norms, pulso_domains, _ = _existing_pulso_b2b_companies()
     seen_urls: set[str] = set()
     for row in query_all_db(CRM_DB_ID):
         u = get_page_prop_text(row.get("properties", {}).get("Enlace_Propuesta", {})).strip().lower()
@@ -2789,8 +2943,11 @@ def cmd_scan_jobs(limit: int = 8, dry_run: bool = False) -> None:
     except Exception as exc:
         print(f"WARN Arbeitnow: {exc}", file=sys.stderr)
 
-    # 3. Greenhouse public CRO / HealthTech boards
+    # 3. Greenhouse public CRO / HealthTech boards (excluidos prospectos Pulso RWE B2B)
     for board in GREENHOUSE_BOARDS:
+        if _is_pulso_b2b_conflict(board, f"https://boards.greenhouse.io/{board}/", pulso_norms, pulso_domains):
+            print(f"  SKIP BOARD (PULSO RWE B2B) -> {board}")
+            continue
         try:
             data = _fetch_json(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs")
             for j in data.get("jobs", []):
@@ -2805,12 +2962,17 @@ def cmd_scan_jobs(limit: int = 8, dry_run: bool = False) -> None:
         except Exception:
             continue
 
-    # Deduplicar y ordenar por score (máx. 2 roles por empresa para diversidad)
+    # Deduplicar, aplicar firewall inverso Pulso RWE B2B y ordenar por score (máx. 2 roles por empresa)
     deduped: list[dict[str, Any]] = []
     local_urls: set[str] = set(seen_urls)
     company_counts: dict[str, int] = {}
+    skipped_pulso = 0
     candidates.sort(key=lambda x: x["score"], reverse=True)
     for c in candidates:
+        if _is_pulso_b2b_conflict(c["company"], c["url"], pulso_norms, pulso_domains):
+            skipped_pulso += 1
+            print(f"  SKIP PULSO RWE CONFLICT -> {c['company']} | {c['title']} ({c['url']})")
+            continue
         ul = c["url"].lower()
         key = f"{c['company']} — {c['title']}"[:95]
         norm_k = re.sub(r"[^a-z0-9]", "", key.lower())
@@ -2855,6 +3017,47 @@ def cmd_scan_jobs(limit: int = 8, dry_run: bool = False) -> None:
     print(f"OK scan-jobs: {len(candidates)} coincidencias crudas, {len(deduped)} nuevas guardadas en DB3 (dry_run={dry_run}).")
 
 
+def cmd_check_firewall(company: str = "", domain: str = "", audit_all: bool = False) -> None:
+    """Verifica exclusión mutua bidireccional entre Empleabilidad MD 2027 y Pulso RWE B2B (Notion DB3)."""
+    job_norms, _ = _existing_job_companies()
+    job_domains = _existing_job_domains()
+    pulso_norms, pulso_domains, pulso_labels = _existing_pulso_b2b_companies()
+
+    if audit_all:
+        _, emp_domains, emp_labels = _load_employment_reserved()
+        data = json.loads(EMPLOYMENT_RESERVED_PATH.read_text(encoding="utf-8")) if EMPLOYMENT_RESERVED_PATH.exists() else {}
+        conflicts: list[dict[str, str]] = []
+        for item in data.get("reserved_companies", []):
+            comp = str(item.get("company") or "")
+            doms = item.get("domains", [])
+            hit = False
+            for d in doms:
+                if _is_pulso_b2b_conflict(comp, d, pulso_norms, pulso_domains):
+                    conflicts.append({"company": comp, "domain": d, "reason": "PULSO_RWE_B2B"})
+                    hit = True
+                    break
+            if not hit and not doms and _is_pulso_b2b_conflict(comp, "", pulso_norms, pulso_domains):
+                conflicts.append({"company": comp, "domain": "", "reason": "PULSO_RWE_B2B"})
+        res = {
+            "employment_reserved_count": len(emp_labels),
+            "pulso_b2b_count": len(pulso_labels),
+            "conflicts_count": len(conflicts),
+            "conflicts": conflicts,
+        }
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        if conflicts:
+            raise SystemExit(2)
+        return
+
+    if _is_pulso_b2b_conflict(company, domain, pulso_norms, pulso_domains):
+        print("BLOCKED_BY_PULSO_RWE_B2B")
+        return
+    if _is_job_conflict(company, domain, job_norms, job_domains):
+        print("BLOCKED_BY_EMPLOYMENT")
+        return
+    print("FREE")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Pharma OS / Pulso RWE — Motor Unificado")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -2885,6 +3088,11 @@ def main() -> None:
     p_jobs = sub.add_parser("scan-jobs", help="Escanea vacantes remotas CRO/RWE/Medical Affairs/Chart Review -> DB3")
     p_jobs.add_argument("--limit", type=int, default=8)
     p_jobs.add_argument("--dry-run", action="store_true")
+
+    p_fw = sub.add_parser("check-firewall", help="Verifica exclusión mutua bidireccional Empleabilidad <-> Pulso RWE B2B")
+    p_fw.add_argument("--company", default="")
+    p_fw.add_argument("--domain", default="")
+    p_fw.add_argument("--audit-all", action="store_true")
 
     p_fetch = sub.add_parser("fetch-approved", help="Extrae lotes 'Copy Aprobado' de DB2")
     p_fetch.add_argument("--page-id")
@@ -2958,6 +3166,8 @@ def main() -> None:
         cmd_send_drafts(args.draft_ids, confirm_send=args.confirm_send)
     elif args.cmd == "scan-jobs":
         cmd_scan_jobs(limit=args.limit, dry_run=args.dry_run)
+    elif args.cmd == "check-firewall":
+        cmd_check_firewall(company=args.company, domain=args.domain, audit_all=args.audit_all)
     elif args.cmd == "fetch-approved":
         cmd_fetch_approved(args)
     elif args.cmd == "qa-check":

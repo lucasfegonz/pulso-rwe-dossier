@@ -1,0 +1,202 @@
+{
+  "version": "2026-12-31",
+  "policy": "Mutual exclusion firewall between Employment MD Junior Roster (Manizales / Eje Cafetero / Remote) and Pulso RWE B2B Outbound (Notion DB3). Zero personal CV data stored here.",
+  "reserved_companies": [
+    {
+      "id": "EMP-01",
+      "company": "IPS Médicos Internistas de Caldas — Centro de Investigación Clínica MIC",
+      "aliases": ["IPS MIC", "Centro de Investigación Clínica MIC", "Médicos Internistas de Caldas"],
+      "domains": ["ipsmic.com"],
+      "ring": "Anillo 1 — Manizales"
+    },
+    {
+      "id": "EMP-02",
+      "company": "SES Hospital Universitario de Caldas — CIC-SES HUC",
+      "aliases": ["SES Hospital Universitario de Caldas", "CIC-SES HUC", "Servicios Especiales de Salud"],
+      "domains": ["ses.com.co"],
+      "ring": "Anillo 1 — Manizales"
+    },
+    {
+      "id": "EMP-03",
+      "company": "Confa Salud — Caja de Compensación Familiar de Caldas",
+      "aliases": ["Confa Salud", "Caja de Compensación Familiar de Caldas", "Confa"],
+      "domains": ["confa.co"],
+      "ring": "Anillo 1 — Manizales"
+    },
+    {
+      "id": "EMP-04",
+      "company": "Riesgo de Fractura S.A. — CAYRE IPS",
+      "aliases": ["CAYRE IPS", "Riesgo de Fractura", "Cayre"],
+      "domains": ["cayre.co"],
+      "ring": "Anillo 1 — Manizales"
+    },
+    {
+      "id": "EMP-05",
+      "company": "Audifarma S.A.",
+      "aliases": ["Audifarma", "Fármaco Online Audifarma"],
+      "domains": ["audifarma.com.co"],
+      "ring": "Anillo 1 — Eje Cafetero (Pereira / Manizales)"
+    },
+    {
+      "id": "EMP-06",
+      "company": "Cardiomet Pereira S.A.S.",
+      "aliases": ["Cardiomet Pereira"],
+      "domains": ["cardiometpereira.com"],
+      "ring": "Anillo 1 — Eje Cafetero (Pereira)"
+    },
+    {
+      "id": "EMP-07",
+      "company": "Comfamiliar Risaralda — Ensayos Clínicos",
+      "aliases": ["Comfamiliar Risaralda"],
+      "domains": ["comfamiliar.com"],
+      "ring": "Anillo 1 — Eje Cafetero (Pereira)"
+    },
+    {
+      "id": "EMP-08",
+      "company": "Fundación Cardiomet Cequin",
+      "aliases": ["Cardiomet Cequin", "Fundación Cardiomet Cequin"],
+      "domains": ["cardiometcequin.org"],
+      "ring": "Anillo 1 — Eje Cafetero (Armenia)"
+    },
+    {
+      "id": "EMP-09",
+      "company": "Zentria / Helpharma",
+      "aliases": ["Zentria", "Helpharma", "Helpharma Manizales"],
+      "domains": ["zentria.com.co", "helpharma.com.co"],
+      "ring": "Anillo 1 — Manizales / Nacional"
+    },
+    {
+      "id": "EMP-10",
+      "company": "Medicarte S.A.S.",
+      "aliases": ["Medicarte"],
+      "domains": ["medicarte.com.co"],
+      "ring": "Anillo 1 — Manizales / Eje Cafetero"
+    },
+    {
+      "id": "EMP-11",
+      "company": "ICON plc",
+      "aliases": ["ICON", "ICON plc", "ICON Clinical Research"],
+      "domains": ["iconplc.com"],
+      "ring": "Anillo 2 — Remoto Colombia / LATAM"
+    },
+    {
+      "id": "EMP-12",
+      "company": "IQVIA",
+      "aliases": ["IQVIA", "IQVIA Colombia"],
+      "domains": ["iqvia.com"],
+      "ring": "Anillo 2 — Remoto Colombia / LATAM"
+    },
+    {
+      "id": "EMP-13",
+      "company": "Parexel International",
+      "aliases": ["Parexel", "Parexel International"],
+      "domains": ["parexel.com"],
+      "ring": "Anillo 2 — Remoto Colombia / LATAM"
+    },
+    {
+      "id": "EMP-14",
+      "company": "PPD — Thermo Fisher Scientific",
+      "aliases": ["PPD", "PPD Colombia", "Thermo Fisher Scientific", "Pharmaceutical Product Development"],
+      "domains": ["ppd.com", "thermofisher.com"],
+      "ring": "Anillo 2 — Remoto Colombia / LATAM"
+    },
+    {
+      "id": "EMP-15",
+      "company": "Syneos Health",
+      "aliases": ["Syneos Health", "Syneos"],
+      "domains": ["syneoshealth.com"],
+      "ring": "Anillo 2 — Remoto Colombia / LATAM"
+    },
+    {
+      "id": "EMP-16",
+      "company": "Pro Pharma Research Organization",
+      "aliases": ["Pro Pharma Research Organization", "Pro Pharma Research"],
+      "domains": ["propharmaresearch.com"],
+      "ring": "Anillo 2 — Remoto Colombia / LATAM"
+    },
+    {
+      "id": "EMP-17",
+      "company": "Labcorp Drug Development",
+      "aliases": ["Labcorp", "Labcorp Drug Development", "Covance"],
+      "domains": ["labcorp.com"],
+      "ring": "Anillo 2 — Remoto Colombia / LATAM"
+    },
+    {
+      "id": "EMP-18",
+      "company": "Pharmetique Labs / La Santé",
+      "aliases": ["Pharmetique Labs", "Pharmetique", "La Santé"],
+      "domains": ["pharmetiquelabs.com", "lasante.com.co"],
+      "ring": "Anillo 2 — Remoto / Colombia"
+    },
+    {
+      "id": "EMP-19",
+      "company": "Procaps S.A.",
+      "aliases": ["Procaps", "Procaps Latam", "Sofgen Pharma", "Diabetrics"],
+      "domains": ["procapslatam.com", "diabetrics.com"],
+      "ring": "Anillo 2 — Remoto / Colombia"
+    },
+    {
+      "id": "EMP-20",
+      "company": "bioaccess",
+      "aliases": ["bioaccess", "bioaccessla"],
+      "domains": ["bioaccessla.com"],
+      "ring": "Anillo 3 — Remoto Colombia / LATAM"
+    },
+    {
+      "id": "EMP-21",
+      "company": "Intrials CRO",
+      "aliases": ["Intrials", "Intrials CRO"],
+      "domains": ["intrials.com"],
+      "ring": "Anillo 3 — Remoto LATAM"
+    },
+    {
+      "id": "EMP-22",
+      "company": "PSI CRO",
+      "aliases": ["PSI CRO"],
+      "domains": ["psi-cro.com"],
+      "ring": "Anillo 3 — Remoto Colombia / Global"
+    },
+    {
+      "id": "EMP-23",
+      "company": "Medpace",
+      "aliases": ["Medpace"],
+      "domains": ["medpace.com"],
+      "ring": "Anillo 3 — Remoto LATAM / Global"
+    },
+    {
+      "id": "EMP-24",
+      "company": "Worldwide Clinical Trials",
+      "aliases": ["Worldwide Clinical Trials"],
+      "domains": ["worldwide.com"],
+      "ring": "Anillo 3 — Remoto LATAM / Global"
+    },
+    {
+      "id": "EMP-25",
+      "company": "Premier Research",
+      "aliases": ["Premier Research"],
+      "domains": ["premier-research.com"],
+      "ring": "Anillo 3 — Remoto LATAM / Global"
+    },
+    {
+      "id": "EMP-26",
+      "company": "ConcertAI",
+      "aliases": ["ConcertAI", "Concert AI"],
+      "domains": ["concertai.com"],
+      "ring": "Anillo 3 — Remoto Global"
+    },
+    {
+      "id": "EMP-27",
+      "company": "Aetion",
+      "aliases": ["Aetion"],
+      "domains": ["aetion.com"],
+      "ring": "Anillo 3 — Remoto Global"
+    },
+    {
+      "id": "EMP-28",
+      "company": "Medidata Solutions",
+      "aliases": ["Medidata", "Medidata Solutions"],
+      "domains": ["medidata.com"],
+      "ring": "Anillo 3 — Remoto Global"
+    }
+  ]
+}
